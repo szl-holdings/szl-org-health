@@ -104,7 +104,7 @@ Sources: https://arxiv.org/html/2603.05451 ; https://hazyresearch.stanford.edu/b
 | szl-eval-harness | Python | FlashAttention-4 (arXiv 2603.05451) | QUEUED: FA4/TK-style portability reference + signed benchmark receipts (never speed-as-correctness) | 2026-11-25 |
 | szl-evidence-litellm | Python | FlashAttention-4 (arXiv 2603.05451) | QUEUED: FA4/TK-style portability reference + signed benchmark receipts (never speed-as-correctness) | 2026-11-25 |
 | szl-forge | Python | FlashAttention-4 (arXiv 2603.05451) | LANDED: OIDC enabler PR #819; PyPI publish OWNER-GATED (HF Trusted-Publisher record or HF_ORG_TOKEN) | 2026-11-29 |
-| szl-frontier | Python | FlashAttention-4 (arXiv 2603.05451) | QUEUED: FA4/TK-style portability reference + signed benchmark receipts (never speed-as-correctness) | 2026-11-29 |
+| szl-frontier | Python | FlashAttention-4 (arXiv 2603.05451) | PROPOSE-ONLY: FA4/TK portability reference landed as szl-frontier PR #363 (LAP62); signed benchmark receipts still OWED (never speed-as-correctness) | 2026-11-30 |
 | szl-govsign | Python | FlashAttention-4 (arXiv 2603.05451) | QUEUED: FA4/TK-style portability reference + signed benchmark receipts (never speed-as-correctness) | 2026-11-29 |
 | szl-gpu-bridge | Python | FlashAttention-4 (arXiv 2603.05451) | QUEUED: FA4/TK-style portability reference + signed benchmark receipts (never speed-as-correctness) | 2026-11-29 |
 | szl-guardrail-receipt | Python | FlashAttention-4 (arXiv 2603.05451) | QUEUED: FA4/TK-style portability reference + signed benchmark receipts (never speed-as-correctness) | 2026-11-27 |
