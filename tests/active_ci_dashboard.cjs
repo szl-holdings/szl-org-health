@@ -77,6 +77,8 @@ function collectionBadge(collection_coverage) {
 assert.match(collectionBadge({models: group}), /chip unk.*unknown/);
 assert.match(collectionBadge({models: {...group, missing: ['observed-gap']}}), /chip warn.*gaps/);
 assert.match(collectionBadge({models: group, datasets: group, spaces: group}), /chip ok.*complete/);
+const contradictory = {...group, missing: ['observed-gap']};
+assert.match(collectionBadge({models: contradictory, datasets: group, spaces: group}), /chip warn.*gaps/);
 page=render({ok:true,data:{}},false);
 assert.match(page, /GitHub repositories<\/div><div class="value">UNKNOWN</);
 assert.doesNotMatch(page, /GitHub repositories · 0/);
