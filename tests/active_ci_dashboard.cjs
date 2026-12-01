@@ -51,3 +51,32 @@ for (const github of [{...subset, error: 'stale'}, {...subset, diagnostic_state:
 page = render({ok: true, data: {summary: {ci_green: 5}}}, false);
 assert.match(page, /class="chip unk">unknown/);
 assert.match(page, /CI distribution unavailable/);
+
+function renderHuggingFace(data) {
+  ctx.render({sources: {huggingface: {ok: true, data}}});
+  return elements.get('content').innerHTML;
+}
+for (const value of [undefined, null, true, -1, '2']) {
+  assert.equal(ctx.countClass(value, value), 'unk');
+}
+assert.equal(ctx.countClass(0, 0), 'unk');
+assert.equal(ctx.countClass(3, 2), 'unk');
+assert.equal(ctx.countClass(1, 2), 'warn');
+assert.equal(ctx.countClass(2, 2), 'ok');
+assert.match(ctx.manifestChip(undefined, 2), /chip bad.*2 incomplete/);
+assert.match(ctx.manifestChip(2, 0), /chip ok.*verified/);
+assert.match(ctx.manifestChip(0, 0), /chip unk.*none observed/);
+page = renderHuggingFace({});
+assert.doesNotMatch(page, /chip ok/);
+assert.match(page, /UNKNOWN.*models, datasets, spaces, kernels, collections, buckets/);
+const group = {public_total: 1, covered: 1, missing: []};
+function collectionBadge(collection_coverage) {
+  const html = renderHuggingFace({collection_coverage});
+  return html.split('>Collection coverage<')[1].split('Asset-class coverage')[0];
+}
+assert.match(collectionBadge({models: group}), /chip unk.*unknown/);
+assert.match(collectionBadge({models: {...group, missing: ['observed-gap']}}), /chip warn.*gaps/);
+assert.match(collectionBadge({models: group, datasets: group, spaces: group}), /chip ok.*complete/);
+page=render({ok:true,data:{}},false);
+assert.match(page, /GitHub repositories<\/div><div class="value">UNKNOWN</);
+assert.doesNotMatch(page, /GitHub repositories · 0/);

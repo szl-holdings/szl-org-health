@@ -144,6 +144,16 @@ function assetSection(title,asset,renderer){
   if(!items.length){return html+'<div class="note">Measured zero assets in this class.</div></details></div>'}
   html+=items.map(renderer).join('')+'</details></div>';return html;
 }
+const countKnown=n=>Number.isSafeInteger(n)&&n>=0;
+function countClass(observed,total){
+  if(!countKnown(observed)||!countKnown(total)||observed>total||total===0)return 'unk';
+  return observed===total?'ok':'warn';
+}
+function manifestChip(verified,incomplete){
+  if(countKnown(incomplete)&&incomplete>0)return chip(incomplete+' incomplete','bad');
+  if(!countKnown(verified)||!countKnown(incomplete))return chip('unknown','unk');
+  return verified>0?chip('verified','ok'):chip('none observed','unk');
+}
 function activeCiChart(summary){
   const title='<figure class="ci-chart" aria-labelledby="ci-caption"><figcaption id="ci-caption">Default-branch push CI</figcaption>';
   const states=['success','failure','pending','unknown'];
@@ -173,7 +183,7 @@ function render(data){
   const hf=sourceData(S,'huggingface');
   const legacySpaces=sourceData(S,'spaces');
   let html='<div class="summary">';
-  html+=metric('GitHub repositories',gh&&gh.summary?gh.summary.total:(gh?Object.keys(gh.repos||{}).length:null));
+  html+=metric('GitHub repositories',countKnown(gh?.summary?.total)?gh.summary.total:(gh?.repos&&typeof gh.repos==='object'&&!Array.isArray(gh.repos)?Object.keys(gh.repos).length:null));
   html+=metric('Open pull requests',gh?gh.open_prs:null);
   html+=metric('HF models',hf&&hf.summary?hf.summary.models:null);
   html+=metric('HF datasets',hf&&hf.summary?hf.summary.datasets:null);
@@ -198,27 +208,31 @@ function render(data){
   html+=`<div class="card"><h2>${dot(hf?'ok':'unk')}Hugging Face estate</h2>`;
   if(hf){
     const s=hf.summary||{};
-    html+=itemRow('Operational Spaces',`${known(s.operational_source_bound_spaces)} source-bound | ${known(s.healthz_spaces)} health endpoints | ${known(s.reachable_unverified_spaces)} reachable unverified`,chip(`${known(s.operational_source_bound_spaces)}/${known(s.dynamic_spaces)} dynamic`,s.operational_source_bound_spaces===s.dynamic_spaces?'ok':'warn'));
-    html+=itemRow('Kernel contracts',`${known(s.kernels_with_complete_contracts)} complete | ${known(s.kernels_with_observed_metadata)} metadata records observed`,chip(`${known(s.kernels_with_complete_contracts)}/${known(s.kernels)}`,s.kernels_with_complete_contracts===s.kernels?'ok':'warn'));
-    html+=itemRow('Bucket governance',`${known(s.documented_buckets)} documented buckets`,chip(`${known(s.documented_buckets)}/${known(s.buckets)}`,s.documented_buckets===s.buckets?'ok':'warn'));
-    html+=itemRow('Model contracts',`${known(s.models_with_classified_contracts)} classified · ${known(s.models_with_satisfied_artifact_expectations)} artifact expectations satisfied`,chip(`${known(s.models_with_satisfied_artifact_expectations)}/${known(s.models)}`,s.models_with_satisfied_artifact_expectations===s.models?'ok':'warn'));
+    html+=itemRow('Operational Spaces',`${known(s.operational_source_bound_spaces)} source-bound | ${known(s.healthz_spaces)} health endpoints | ${known(s.reachable_unverified_spaces)} reachable unverified`,chip(`${known(s.operational_source_bound_spaces)}/${known(s.dynamic_spaces)} dynamic`,countClass(s.operational_source_bound_spaces,s.dynamic_spaces)));
+    html+=itemRow('Kernel contracts',`${known(s.kernels_with_complete_contracts)} complete | ${known(s.kernels_with_observed_metadata)} metadata records observed`,chip(`${known(s.kernels_with_complete_contracts)}/${known(s.kernels)}`,countClass(s.kernels_with_complete_contracts,s.kernels)));
+    html+=itemRow('Bucket governance',`${known(s.documented_buckets)} documented buckets`,chip(`${known(s.documented_buckets)}/${known(s.buckets)}`,countClass(s.documented_buckets,s.buckets)));
+    html+=itemRow('Model contracts',`${known(s.models_with_classified_contracts)} classified · ${known(s.models_with_satisfied_artifact_expectations)} artifact expectations satisfied`,chip(`${known(s.models_with_satisfied_artifact_expectations)}/${known(s.models)}`,countClass(s.models_with_satisfied_artifact_expectations,s.models)));
     html+=itemRow('Model artifacts',`${known(s.models_with_observed_weights)} weight-bearing · ${known(s.models_with_observed_estimators)} serialized estimators`,chip(`${known(s.models_with_observed_artifacts)} artifact-bearing`,'info'));
-    html+=itemRow('Payload manifests',`${known(s.models_with_verified_payload_manifests)} verified · ${known(s.models_with_incomplete_payload_manifests)} incomplete`,chip(s.models_with_incomplete_payload_manifests?`${s.models_with_incomplete_payload_manifests} incomplete`:'verified',s.models_with_incomplete_payload_manifests?'bad':'ok'));
+    html+=itemRow('Payload manifests',`${known(s.models_with_verified_payload_manifests)} verified · ${known(s.models_with_incomplete_payload_manifests)} incomplete`,manifestChip(s.models_with_verified_payload_manifests,s.models_with_incomplete_payload_manifests));
     const coverage=hf.collection_coverage;
     if(coverage&&typeof coverage==='object'&&Object.keys(coverage).length){
-      const coverageGap=Object.values(coverage).some(v=>v&&Array.isArray(v.missing)&&v.missing.length);
-      html+=itemRow('Collection coverage',['models','datasets','spaces'].map(k=>`${known(coverage[k]&&coverage[k].covered)}/${known(coverage[k]&&coverage[k].public_total)} ${k}`).join(' | '),chip(coverageGap?'gaps':'complete',coverageGap?'warn':'ok'));
+      const kinds=['models','datasets','spaces'];
+      const coverageGap=kinds.some(k=>Array.isArray(coverage[k]?.missing)&&coverage[k].missing.length>0);
+      const complete=kinds.every(k=>{const v=coverage[k];return countKnown(v?.covered)&&v.covered===v.public_total&&Array.isArray(v.missing)&&v.missing.length===0});
+      const coverageChip=coverageGap?chip('gaps','warn'):complete?chip('complete','ok'):chip('unknown','unk');
+      html+=itemRow('Collection coverage',['models','datasets','spaces'].map(k=>`${known(coverage[k]&&coverage[k].covered)}/${known(coverage[k]&&coverage[k].public_total)} ${k}`).join(' | '),coverageChip);
     }else{
       html+=itemRow('Collection coverage','coverage unavailable (public projection)',chip('unavailable','unk'));
     }
-    const unknown=Object.entries((hf.assets||{})).filter(([,v])=>!v.ok).map(([k])=>k);
+    const expected=['models','datasets','spaces','kernels','collections','buckets'];
+    const unknown=[...new Set([...expected,...Object.keys(hf.assets||{})])].filter(k=>hf.assets?.[k]?.ok!==true);
     html+=itemRow('Asset-class coverage',unknown.length?`UNKNOWN: ${unknown.join(', ')}`:'all listed classes readable',chip(unknown.length?'partial':'complete',unknown.length?'warn':'ok'));
   }else if(legacySpaces){html+=itemRow('Legacy snapshot','Space-only schema',chip('partial','warn'))}
   else html+='<div class="err">Hugging Face source unavailable</div>';
   html+='</div>';
 
-  if(gh){
-    const repos=gh.repos||{};
+  if(gh?.repos&&typeof gh.repos==='object'&&!Array.isArray(gh.repos)){
+    const repos=gh.repos;
     html+='<div class="card wide"><details class="asset-group"><summary><h2>'+dot(publicSubset?'warn':'unk')+`GitHub repositories · ${Object.keys(repos).length}</h2></summary>`;
     Object.keys(repos).sort().forEach(name=>{const r=repos[name];const details=[r.classification,r.visibility,r.default_branch].filter(Boolean).join(' · ');const ci=r.archived===true?'archived':r.ci||'unknown';let chips=chip(ci,ciClass(ci))+chip(r.protected===true?'protected':r.protected===false?'unprotected':'protection unknown',r.protected===true?'ok':r.protected===false?'bad':'unk');html+=itemRow(name,details,chips,r.url)});
     html+='</details></div>';
