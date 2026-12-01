@@ -310,7 +310,7 @@ def _repository_visibility(repo: dict[str, Any]) -> str:
 def classify_repo(repo: dict[str, Any]) -> str:
     """Preliminary deterministic classification; unknown roles stay unclassified."""
     name = str(repo.get("name") or "")
-    if repo.get("archived"):
+    if repo.get("archived") is True:
         return "archive"
     if name in CONTROL_PLANE_REPOS:
         return "control-plane"
@@ -944,7 +944,8 @@ def _repo_census(
 ) -> tuple[str, dict[str, Any]]:
     name = str(repo.get("name") or "unknown")
     default = str(repo.get("default_branch") or "main")
-    archived = bool(repo.get("archived"))
+    archive_flag = repo.get("archived")
+    archived = archive_flag if isinstance(archive_flag, bool) else None
     if archived:
         aggregate: dict[str, Any] = {
             "ci": "archived",
@@ -1228,7 +1229,7 @@ def collect_github(
         },
         "summary": {
             "total": len(repos),
-            "active": sum(1 for repo in repos.values() if not repo["archived"]),
+            "active": sum(1 for repo in repos.values() if repo["archived"] is False),
             "archived": sum(1 for repo in repos.values() if repo["archived"]),
             "ci_green": sum(1 for repo in repos.values() if repo["ci"] == "success"),
             "ci_red": sum(1 for repo in repos.values() if repo["ci"] == "failure"),

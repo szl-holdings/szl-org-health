@@ -538,8 +538,11 @@ def _public_github_data(value: Any) -> dict[str, Any]:
             repos[name] = projected
     repos = dict(sorted(repos.items()))
 
+    active_ci = dict.fromkeys(("success", "failure", "pending", "unknown"), 0)
     classifications: dict[str, int] = {}
     for repo in repos.values():
+        if repo["archived"] is False:
+            active_ci[repo["ci"]] += 1
         key = str(repo["classification"])
         classifications[key] = classifications.get(key, 0) + 1
     return {
@@ -550,9 +553,8 @@ def _public_github_data(value: Any) -> dict[str, Any]:
         },
         "summary": {
             "total": len(repos),
-            "active": sum(
-                1 for repo in repos.values() if repo.get("archived") is False
-            ),
+            "active": sum(active_ci.values()),
+            "active_ci": active_ci,
             "archived": sum(
                 1 for repo in repos.values() if repo.get("archived") is True
             ),
@@ -632,15 +634,14 @@ def _public_source(
         # organization-wide alert totals, so it cannot be a complete source for
         # controls that require the whole estate. Observed failures remain in
         # the projected data and governance can still fail closed on them.
-        subset_observed = (not _error_present(raw.get("error"))
-                          and isinstance(raw.get("data"), Mapping)) and (
-            raw.get("ok") is True or (
-                raw.get("diagnostic_state") == "PUBLIC_SUBSET"
-                and isinstance(raw.get("data"), Mapping)
-            )
+        subset_observed = (
+            not _error_present(raw.get("error"))
+            and isinstance(data.get("repos"), Mapping)
+            and (raw.get("ok") is True or raw.get("diagnostic_state") == "PUBLIC_SUBSET")
         )
         projected = projector(data)
         if not subset_observed:
+            projected["summary"]["active_ci"] = None
             # An error-bearing source wrapper cannot lend its old rows a
             # CURRENT_HEAD_GREEN observation. Preserve historical failures.
             projected["repos"] = {

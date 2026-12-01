@@ -1,8 +1,14 @@
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
 
 class FrontendContractTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "dashboard runtime requires Node")
+    def test_active_ci_dashboard_render(self):
+        subprocess.run(["node", "tests/active_ci_dashboard.cjs"], check=True)
+
     def test_structured_space_hardware_is_rendered_explicitly(self):
         html = Path("static/index.html").read_text(encoding="utf-8")
 
