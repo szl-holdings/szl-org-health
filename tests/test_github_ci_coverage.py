@@ -174,6 +174,43 @@ class WorkflowCoverageTests(unittest.TestCase):
         self.assertEqual(report._public_github_repo("sample", row)["ci"], "pending")
         self.assertEqual(self.control(row), "UNKNOWN")
 
+    def test_public_active_ci_partitions_only_normalized_observed_public_rows(self):
+        row, _ = self.census([page([run(1)], 1)])
+        self.assertIsNone(row["archived"])  # Missing archive metadata at collection.
+        active = {**row, "archived": False}
+        rows = {
+            "pass": active, "fail": {**active, "ci": "failure"},
+            "running": {**active, "ci": "pending"},
+            "partial": {**active, "ci_coverage": "UNAVAILABLE"},
+            "archived": {**active, "archived": True, "ci": "archived"},
+            "archive-unknown": row, "hidden": {**active, "visibility": "private"},
+        }
+        raw = {"ok": True, "data": {"repos": rows, "summary": {"active": 999}}}
+        source = report._public_source("github", raw, report._public_github_data)
+        summary = source["data"]["summary"]
+        self.assertEqual(source["diagnostic_state"], "PUBLIC_SUBSET")
+        self.assertEqual(summary["active_ci"], dict(success=1, failure=1, pending=1, unknown=1))
+        self.assertEqual((summary["total"], summary["archived"], summary["active"]), (6, 1, 4))
+        self.assertEqual(summary["ci_unknown"], 2)  # Legacy combined pending/unknown.
+        self.assertEqual(source, report._public_source("github", source, report._public_github_data))
+
+    def test_ci_distribution_distinguishes_empty_from_unavailable(self):
+        for raw in (
+            {"ok": True, "data": {}},
+            {"ok": True, "error": "stale", "data": {"repos": {}}},
+            {"ok": False, "data": {"repos": {}}},
+        ):
+            with self.subTest(raw=raw):
+                source = report._public_source("github", raw, report._public_github_data)
+                self.assertEqual(source["diagnostic_state"], "SOURCE_UNAVAILABLE")
+                self.assertIsNone(source["data"]["summary"]["active_ci"])
+                self.assertEqual(source, report._public_source("github", source, report._public_github_data))
+        observed = {"ok": True, "data": {"repos": {}}}
+        source = report._public_source("github", observed, report._public_github_data)
+        self.assertEqual(source["data"]["summary"]["active_ci"], dict.fromkeys(
+            ("success", "failure", "pending", "unknown"), 0
+        ))
+
     def test_archived_history_is_not_measured_zero(self):
         with patch.object(github, "request_json") as request:
             _, row = github._repo_census({"name": "old", "archived": True},
