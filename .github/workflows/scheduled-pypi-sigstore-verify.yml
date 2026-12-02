@@ -1,0 +1,106 @@
+name: Scheduled PyPI sigstore verification
+
+
+# Authoritative daily cryptographic verification (sigstore: DSSE signature,
+# Fulcio chain, Rekor inclusion, GitHub repository/workflow identity) of the
+# PEP 740 publish attestations of every published package in
+# governance/pypi/pypi-packages.v1.json against live PyPI distribution bytes,
+# including private release repositories, through the estate's short-lived
+# organization reader. Cross-repository credentials remain on a fixed provider
+# schedule. Shares the exact-live verifier with the pull-request-facing
+# workflow; this scheduled companion is the authoritative run. Fail-closed:
+# the job fails on any FAILED or UNKNOWN.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions: {}
+
+concurrency:
+  group: scheduled-pypi-sigstore-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: verify / fail-closed (private-capable)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
+        with:
+          egress-policy: audit
+
+      - name: Check out exact verification source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate provider-scheduled verification source
+        env:
+          AUDIT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: python
+        run: |
+          import os
+          import subprocess
+
+          if os.environ["GITHUB_EVENT_NAME"] != "schedule":
+              raise SystemExit("verification requires provider-scheduled execution")
+          if os.environ["GITHUB_REF"] != f"refs/heads/{os.environ['AUDIT_DEFAULT_BRANCH']}":
+              raise SystemExit("verification requires the repository default branch")
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if head != os.environ["GITHUB_SHA"]:
+              raise SystemExit("verification checkout does not match exact workflow source")
+
+      - name: Mint short-lived organization reader
+        id: org-reader
+        if: vars.QILLQAQ_CLIENT_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.QILLQAQ_CLIENT_ID }}
+          private-key: ${{ secrets.QILLQAQ_PRIVATE_KEY }}
+          owner: szl-holdings
+          permission-contents: read
+
+      - name: Report organization reader availability
+        if: always()
+        run: |
+          case "${{ steps.org-reader.outcome }}" in
+            failure|skipped)
+              echo "::warning::organization reader unavailable (outcome: ${{ steps.org-reader.outcome }}); repository-token fallback applies. Private release repositories remain UNKNOWN and this job fails closed."
+              ;;
+          esac
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate verification boundaries
+        run: python -m unittest tests.test_pypi_sigstore_verify tests.test_pypi_distribution_verification -q
+
+      - name: Install pinned verification tooling
+        run: python -m pip install --quiet "sigstore==4.5.1" "pypi-attestations==0.0.31"
+
+      - name: Verify publish attestations (PEP 740), private-capable
+        env:
+          GITHUB_TOKEN: ${{ steps.org-reader.outputs.token || github.token }}
+        run: |
+          set -euo pipefail
+          python tools/pypi_sigstore_verify.py --report pypi-sigstore-report.json --summary pypi-sigstore-summary.md
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pypi-sigstore-report-private
+          path: |
+            pypi-sigstore-report.json
+            pypi-sigstore-summary.md
+          if-no-files-found: error

@@ -180,6 +180,7 @@ class SecretWorkflowBoundaryTests(unittest.TestCase):
                 "autonomic-sre.yml",
                 "scheduled-estate-census.yml",
                 "scheduled-pypi-release-audit.yml",
+                "scheduled-pypi-sigstore-verify.yml",
             ],
         )
 
