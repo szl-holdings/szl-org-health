@@ -1,9 +1,9 @@
 """Every PyPI publisher mapping, rendered by the REAL canonical generator.
 
-governance/pypi/pypi-packages.v1.json declares 43 releasable packages (42
+governance/pypi/pypi-packages.v1.json declares 43 releasable packages (43
 published: the 2026-11-15 release wave plus szl-atelier and szl-drift,
-measured live on PyPI on 2026-11-16; szl-cram queued 2026-11-17, held pending
-PyPI pending-publisher registration) in 42 repositories, each releasing through exactly one
+measured live on PyPI on 2026-11-16; szl-cram queued 2026-11-17 then promoted
+published 2026-12-02 after its measured PyPI 0.1.0 release went live) in 42 repositories, each releasing through exactly one
 `.github/workflows/publish-pypi.yml`. CONSUMER_SPECS is the exact SZL_PACKAGES
 line of each of those 42 committed workflows, read at each repository's HEAD (36 on
 2026-10-14, all then byte-identical to this renderer at org-health 9bf5447;
@@ -266,7 +266,7 @@ class PublisherMappingCensusTests(unittest.TestCase):
         self.assertEqual(len({(m["repo"], m["workflow"]) for m in packages}), 42)
         self.assertEqual(
             collections.Counter(m["status"] for m in packages),
-            {"published": 42, "queued": 1},
+            {"published": 43},
         )
         self.assertEqual({m["workflow"] for m in packages}, {WORKFLOW})
         self.assertEqual(WORKFLOW, ".github/workflows/publish-pypi.yml")
@@ -591,9 +591,9 @@ class ReleaseGateIdentityTests(unittest.TestCase):
 
 class QueuedPublisherInertTests(unittest.TestCase):
     def test_queued_publishers_pass_only_while_pypi_has_no_project(self):
-        # szl-cram was queued on 2026-11-17 (first tag held pending PyPI
-        # pending-publisher registration), so the census holds a real queued
-        # subject; a published entry is additionally synthesized so the
+        # szl-cram was queued on 2026-11-17 and promoted published on
+        # 2026-12-02 (measured PyPI 0.1.0 live), so the census no longer holds a
+        # real queued subject; a published entry is synthesized as queued so the
         # fail-closed inertness contract stays covered regardless of census state.
         queued = [m for m in releasable() if m["status"] == "queued"]
         queued += [dict(m, status="queued") for m in releasable() if m["status"] == "published"][:1]
