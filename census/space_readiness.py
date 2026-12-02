@@ -19,12 +19,10 @@ SHA40 = re.compile(r"^[0-9a-f]{40}$")
 CONTRACTS = {
     "SZLHOLDINGS/a11oy": ("/readyz", "SERVING_PROCESS"),
     "SZLHOLDINGS/szl-second-brain": ("/readyz", "PUBLIC_RETRIEVAL_REVIEW"),
-    "SZLHOLDINGS/anatomy": ("/api/anatomy/v1/frontier/status", "SOURCE_FEED"),
     "SZLHOLDINGS/szl-router-control": ("/readyz/inference", "INFERENCE_CONFIGURATION"),
     "SZLHOLDINGS/immune-lattice": ("/readyz", "ACTION_AUTHORITY"),
     "SZLHOLDINGS/szl-frontier": ("/api/ready", "OPERATOR_PLANE"),
     "SZLHOLDINGS/szl-brand-campaign": ("/", "STATIC_CONTENT"),
-    "SZLHOLDINGS/szl-router-control": ("/readyz/inference", "INFERENCE_CONFIGURATION"),
     "SZLHOLDINGS/llm-router-live": ("/readyz/inference", "PUBLIC_ROUTER_STATUS"),
     "SZLHOLDINGS/anatomy": ("/evidence", "RELEASE_EVIDENCE"),
 }
@@ -414,10 +412,6 @@ def collect_space_readiness(
         return _a11oy(root_url, route, scope, source_binding)
     if repo_id == "SZLHOLDINGS/szl-second-brain":
         return _second_brain(root_url, route, scope)
-    if repo_id == "SZLHOLDINGS/anatomy":
-        return _anatomy(root_url, route, scope)
-    if repo_id == "SZLHOLDINGS/szl-router-control":
-        return _router_inference(root_url, route, scope)
     if repo_id == "SZLHOLDINGS/immune-lattice":
         return _immune_lattice(root_url, route, scope)
     if repo_id == "SZLHOLDINGS/szl-frontier":
