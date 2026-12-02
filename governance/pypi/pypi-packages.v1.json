@@ -23,11 +23,11 @@
                      },
     "counts":  {
                    "hold":  5,
-                   "published":  42,
+                   "published":  43,
                    "internal":  51,
                    "never":  9,
                    "third-party":  1,
-                   "queued":  1
+                   "queued":  0
                },
     "packages":  [
                      {
@@ -1412,11 +1412,15 @@
                          "name":  "szl-cram",
                          "repo":  "szl-cram",
                          "path":  "pyproject.toml",
-                         "status":  "queued",
+                         "status":  "published",
                          "github_environment":  "pypi",
                          "workflow":  ".github/workflows/publish-pypi.yml",
                          "tag_pattern":  "v\u003cversion\u003e",
-                         "reason":  "queued 2026-11-17 (owner order): CRAM classical-energy reasoning package (arXiv:2611.17309 audit line); first tag v0.1.0 deferred pending PyPI pending-publisher registration, pypi environment, tag ruleset",
+                         "pypi_url":  "https://pypi.org/project/szl-cram/",
+                         "pypi_version":  "0.1.0",
+                         "pypi_releases": ["0.1.0"],
+                         "pypi_latest_provenance":  "13a38eaff191629045988556732a3f31788eeeb4",
+                         "pypi_latest_source_ref":  "refs/tags/v0.1.0",
                          "source":  "https://github.com/szl-holdings/szl-cram"
                      },
                      {
@@ -1459,6 +1463,10 @@
                     {
                         "at":  "2026-11-19T08:36:14Z",
                         "event":  "szl-inference-gateway published 2026-11-19: SaladCloud x402 inference gateway tooling open-sourced (repo public, README live receipts); pending publisher registered by owner on pypi.org (GitHub OIDC, publish-pypi.yml, environment pypi); GitHub Release v0.1.0 (tag v0.1.0 at dee2ac5c15d721a275712449d23569f8aa2469f8) published the project via Trusted Publishing with PEP 740 provenance; publish-pypi.yml measured canonical (szl.pypi-release.v2 render); CI pytest 3.12/3.13 green on main"
+                    },
+                    {
+                        "at":  "2026-12-02T02:28:22Z",
+                        "event":  "szl-cram published 2026-12-02: promoted from queued (release-path audit drift fix: scheduled PyPI release evidence failing since >=2026-11-30 on pypi:not-yet-published while PyPI 0.1.0 was already live); measured on PyPI 0.1.0 (wheel szl_cram-0.1.0-py3-none-any.whl + sdist szl_cram-0.1.0.tar.gz uploaded 2026-11-24T21:00:24Z, PEP 740 provenance bundles present on both via pypi.org/integrity); GitHub Release v0.1.0 published 2026-11-24T20:59:35Z, tag refs/tags/v0.1.0 at 13a38eaff191629045988556732a3f31788eeeb4"
                     }
                 ]
 }
