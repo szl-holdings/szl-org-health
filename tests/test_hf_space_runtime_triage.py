@@ -1,5 +1,7 @@
 """Offline adversarial tests for bounded public Space runtime triage."""
 import json
+from email.message import Message
+from io import BytesIO
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -138,6 +140,35 @@ class TriageTests(unittest.TestCase):
             for server in (origin, target):
                 server.shutdown()
                 server.server_close()
+
+    def test_short_listing_with_link_fails_closed(self):
+        url = f"{BASE}/api/spaces?author=SZLHOLDINGS&limit={LIMIT}&full=true"
+
+        class Response(BytesIO):
+            status = 200
+            def __init__(self, links):
+                super().__init__(json.dumps([row()]).encode())
+                self.headers = Message()
+                for link in links:
+                    self.headers.add_header("Link", link)
+
+        for links in (
+            ['<https://huggingface.co/api/spaces?cursor=abc>; rel="next"'],
+            ["malformed"],
+            [""],
+            ["", '<https://example.com/>; rel="next"'],
+        ):
+            with self.subTest(links=links):
+                with patch("urllib.request.build_opener") as opener:
+                    opener.return_value.open.return_value = Response(links)
+                    with self.assertRaisesRegex(
+                        CensusUnavailable, "LISTING_PAGINATION_UNVERIFIED"
+                    ):
+                        fetch_json(url)
+                    opener.return_value.open.assert_called_once()
+        with patch("urllib.request.build_opener") as opener:
+            opener.return_value.open.return_value = Response([])
+            self.assertEqual(fetch_json(url), [row()])
 
     def test_url_allowlist(self):
         for url in ("https://example.com/", BASE + "/api/whoami-v2",

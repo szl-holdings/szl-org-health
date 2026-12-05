@@ -68,6 +68,10 @@ def fetch_json(url: str) -> Any:
         with opener.open(request, timeout=8) as response:
             if response.status != 200:
                 raise CensusUnavailable("HTTP_UNAVAILABLE")
+            # A short page alone cannot prove completion. Do not follow any
+            # listing Link header: this tool deliberately has a single-page cap.
+            if url == listing and response.headers.get_all("Link"):
+                raise CensusUnavailable("LISTING_PAGINATION_UNVERIFIED")
             raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             raise CensusUnavailable("RESPONSE_TOO_LARGE")
