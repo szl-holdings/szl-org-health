@@ -1,0 +1,77 @@
+{
+  "schema": "szl.inference-route-readback.v1",
+  "base_url": "https://inference.a-11-oy.com",
+  "method": "GET",
+  "sample_count": 5,
+  "observed_by": "Desktop Commander on ubuntu-128gb-ash-1",
+  "routes": {
+    "/health": {
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latency_ms_range": [
+        87.7,
+        135.7
+      ]
+    },
+    "/v1/models": {
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latency_ms_range": [
+        52.7,
+        156.4
+      ]
+    },
+    "/models": {
+      "statuses": [
+        404,
+        404,
+        404,
+        404,
+        404
+      ],
+      "interpretation": "expected non-canonical route"
+    },
+    "/v1/completions": {
+      "statuses": [
+        402,
+        402,
+        402,
+        402,
+        402
+      ],
+      "payment_required_header": true
+    },
+    "/v1/chat/completions": {
+      "statuses": [
+        402,
+        402,
+        402,
+        402,
+        402
+      ],
+      "payment_required_header": true
+    },
+    "/v1/responses": {
+      "statuses": [
+        402,
+        402,
+        402,
+        402,
+        402
+      ],
+      "payment_required_header": true
+    }
+  },
+  "interpretation": "Current 5-sample readback is healthy for public health/model discovery and fail-closed for unpaid paid routes. This does not erase the historical x402_revenue HTTP 530 pocket; retain route-level synthetic monitoring and investigate intermittent upstream/guard/tracker failures before broader paid traffic.",
+  "authority": "Readback evidence only; no deployment or monetization authority."
+}
