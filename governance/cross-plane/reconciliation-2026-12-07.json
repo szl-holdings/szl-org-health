@@ -1,0 +1,85 @@
+{
+  "schema": "szl.cross-plane-reconciliation.v1",
+  "generated_at": "2026-12-07T15:55:00Z",
+  "status": "REVIEW_REQUIRED",
+  "authority": "Audit receipt only; no publish, deploy, merge, or promotion authority.",
+  "github": {
+    "graphql_total": 250,
+    "bounded_connector_total": 247,
+    "active": 223,
+    "archived": 27,
+    "ci": {
+      "SUCCESS": 154,
+      "FAILURE": 11,
+      "PENDING": 6,
+      "NO_ROLLUP": 52
+    },
+    "reconciliation_required": true
+  },
+  "huggingface_public_api": {
+    "author": "SZLHOLDINGS",
+    "models": 91,
+    "datasets": 172,
+    "spaces": 77,
+    "all_observed_assets_have_revision_sha": true,
+    "earlier_hub_library_snapshot": {
+      "models": 202,
+      "datasets": 196,
+      "spaces": 83
+    },
+    "reconciliation_required": true
+  },
+  "hf_space_lineage": {
+    "github_reference_in_readme": 74,
+    "explicit_source_repo_frontmatter": 4,
+    "explicit_40_char_source_commit": 1,
+    "missing_deterministic_producer_lineage": 73,
+    "disposition": "HOLD"
+  },
+  "pypi": {
+    "declared_published": 43,
+    "live_visible": 43,
+    "wheel_and_sdist_complete": 43,
+    "manifest_live_version_drifts": 19,
+    "cryptographic_provenance": "UNKNOWN_PERMISSION_ERROR",
+    "disposition": "HOLD"
+  },
+  "cloudflare": {
+    "workers": 17,
+    "pages_projects": 1,
+    "r2": 5,
+    "d1": 2,
+    "kv": 1,
+    "queues": 2,
+    "ai_gateways": 1,
+    "healthy_tunnels": 2,
+    "x402_revenue_request_observations_7d": 86579,
+    "x402_revenue_http_530_share": 0.148,
+    "x402_revenue_hot_route": "/v1/models",
+    "generic_szl_revenue_events_rows_7d": 0,
+    "settlement_ledger_verified": false,
+    "pages_latest": {
+      "deployment": "b0a676c0",
+      "trigger": "ad_hoc",
+      "commit_dirty": true,
+      "commit": "e1b0f01602de5a6b1af9166b0bd0dbb149250f57"
+    },
+    "disposition": "HOLD"
+  },
+  "parity": {
+    "surface": "SZLHOLDINGS/szl-second-brain",
+    "matching": 43,
+    "missing": 4,
+    "divergent": 8,
+    "extra": 13,
+    "disposition": "HOLD"
+  },
+  "required_next_steps": [
+    "Freeze and diff both GitHub enumerations before claiming exact org completeness.",
+    "Freeze and diff both Hugging Face enumerations before claiming exact asset completeness.",
+    "Pilot source_repo + source_commit + HF revision + runtime evidence on seven named Spaces.",
+    "Reconcile 19 PyPI version drifts and rerun pinned cryptographic verification in writable isolation.",
+    "Add route-level probes and root-cause evidence for historical /v1/models 530s.",
+    "Replace ad_hoc dirty Pages deployment with source-pinned reproducible build receipt."
+  ]
+}
