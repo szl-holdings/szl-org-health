@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/szl-holdings/szl-org-health/blob/main/schemas/szl.repository-wiring.v1.schema.json",
+  "title": "SZL repository wiring receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "repo",
+    "source_commit",
+    "signals",
+    "decision",
+    "reasons",
+    "evidence",
+    "authority"
+  ],
+  "properties": {
+    "schema": {
+      "const": "szl.repository-wiring.v1"
+    },
+    "repo": {
+      "type": "string",
+      "minLength": 3
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ci_rollup",
+        "source_identity",
+        "runtime_identity",
+        "hf_linkage",
+        "pypi_linkage",
+        "cloudflare_linkage",
+        "python",
+        "rust",
+        "lean",
+        "coffeescript",
+        "material_frontend"
+      ],
+      "properties": {
+        "ci_rollup": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "source_identity": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "runtime_identity": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "hf_linkage": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "pypi_linkage": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "cloudflare_linkage": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "python": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "rust": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "lean": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "coffeescript": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "material_frontend": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "WIRED",
+        "PARTIAL",
+        "UNWIRED",
+        "UNKNOWN"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "authority": {
+      "const": "evidence_only; no merge, deploy, publish, training, or promotion authority"
+    }
+  }
+}
