@@ -649,6 +649,14 @@ def semantic_sha256(value: Any) -> str:
 def _parse_timestamp(value: Any) -> dt.datetime | None:
     if not isinstance(value, str) or RFC3339.fullmatch(value) is None:
         return None
+    # datetime.fromisoformat accepts the non-contract hour 24 by
+    # normalizing it to the following day. RFC 3339 timestamps in this
+    # compiler use the ordinary 00..23 clock-hour form, so reject the
+    # value before handing it to the permissive parser.
+    hour = int(value[11:13])
+    minute = int(value[14:16])
+    if hour > 23 or minute > 59:
+        return None
     normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
     try:
         parsed = dt.datetime.fromisoformat(normalized)
