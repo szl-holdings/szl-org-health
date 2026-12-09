@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/szl-holdings/szl-org-health/blob/main/schemas/szl.repository-wiring.v1.schema.json",
+  "title": "SZL role-aware repository wiring signal receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "repo",
+    "source_commit",
+    "role",
+    "additional_required",
+    "required_signals",
+    "signals",
+    "decision",
+    "reasons",
+    "evidence",
+    "verification_scope",
+    "authority"
+  ],
+  "properties": {
+    "schema": {
+      "const": "szl.repository-wiring.v1"
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^szl-holdings/(?!\\.{1,2}$)[A-Za-z0-9_.-]{1,100}$"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "role": {
+      "enum": [
+        "UNCLASSIFIED",
+        "GOVERNANCE",
+        "PYTHON_LIBRARY",
+        "PYTHON_PACKAGE",
+        "PYTHON_SERVICE",
+        "HF_PYTHON_SPACE",
+        "HF_STATIC_SPACE",
+        "RUST_KERNEL",
+        "LEAN_PROOF",
+        "COFFEE_MATERIAL_UI",
+        "STATIC_SITE",
+        "CLOUDFLARE_WORKER",
+        "MODEL_PRODUCER",
+        "DATASET_PRODUCER"
+      ]
+    },
+    "additional_required": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "ci_rollup",
+          "source_identity",
+          "runtime_identity",
+          "hf_linkage",
+          "pypi_linkage",
+          "cloudflare_linkage",
+          "python",
+          "rust",
+          "lean",
+          "coffeescript",
+          "material_frontend"
+        ]
+      }
+    },
+    "required_signals": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 2,
+      "items": {
+        "enum": [
+          "ci_rollup",
+          "source_identity",
+          "runtime_identity",
+          "hf_linkage",
+          "pypi_linkage",
+          "cloudflare_linkage",
+          "python",
+          "rust",
+          "lean",
+          "coffeescript",
+          "material_frontend"
+        ]
+      }
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ci_rollup",
+        "source_identity",
+        "runtime_identity",
+        "hf_linkage",
+        "pypi_linkage",
+        "cloudflare_linkage",
+        "python",
+        "rust",
+        "lean",
+        "coffeescript",
+        "material_frontend"
+      ],
+      "properties": {
+        "ci_rollup": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "source_identity": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "runtime_identity": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "hf_linkage": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "pypi_linkage": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "cloudflare_linkage": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "python": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "rust": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "lean": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "coffeescript": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        },
+        "material_frontend": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "UNKNOWN",
+            "UNAVAILABLE"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "WIRED",
+        "PARTIAL",
+        "UNWIRED",
+        "UNKNOWN"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "verification_scope": {
+      "const": "DECLARED_SIGNAL_CLASSIFICATION_ONLY"
+    },
+    "authority": {
+      "const": "evidence_only; no merge, deploy, publish, training, or promotion authority"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "const": "UNCLASSIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "const": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "WIRED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "signals": {
+            "properties": {
+              "ci_rollup": {
+                "const": "PRESENT"
+              },
+              "source_identity": {
+                "const": "PRESENT"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
