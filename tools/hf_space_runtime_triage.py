@@ -92,6 +92,8 @@ def _one(item: dict[str, Any], fetch: Callable[[str], Any]) -> dict[str, str]:
         response = fetch(f"{BASE}/api/spaces/{name}?expand%5B%5D=runtime")
         if not isinstance(response, dict):
             raise CensusUnavailable("INVALID_DETAIL")
+        if response.get("id") != name:
+            raise CensusUnavailable("RUNTIME_IDENTITY_MISMATCH")
         runtime = response.get("runtime")
         if not isinstance(runtime, dict):
             raise CensusUnavailable("INVALID_RUNTIME")
