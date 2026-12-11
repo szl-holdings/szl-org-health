@@ -22,7 +22,7 @@ def fake(rows, stages=None):
             return rows
         name = url.split("/api/spaces/", 1)[1].split("?")[0]
         stage, sha = stages.get(name, ("RUNNING", "a" * 40))
-        return {"runtime": {"stage": stage, "sha": sha}}
+        return {"id": name, "runtime": {"stage": stage, "sha": sha}}
     return fetch
 
 
@@ -85,6 +85,27 @@ class TriageTests(unittest.TestCase):
     def test_unknown_stage_denied(self):
         r = audit(fake([row()], {"SZLHOLDINGS/a11oy": ("MAGIC_READY", "a" * 40)}))
         self.assertEqual(r["counts"], {"UNAVAILABLE": 1})
+
+
+    def test_runtime_identity_required_for_every_lifecycle(self):
+        missing = object()
+        for stage in ("RUNNING", "SLEEPING", "PAUSED", "RUNTIME_ERROR", "BUILDING"):
+            for identity in (missing, None, 17, "OTHER/a11oy", "SZLHOLDINGS/other", "SZLHOLDINGS/a11oy"):
+                with self.subTest(stage=stage, identity=identity):
+                    def fetch(url):
+                        if "?author=" in url:
+                            return [row()]
+                        payload = {"runtime": {"stage": stage, "sha": "a" * 40}}
+                        if identity is not missing:
+                            payload["id"] = identity
+                        return payload
+                    report = audit(fetch)
+                    expected = ("RUNNING_REVISION_MATCHED" if stage == "RUNNING" else stage)
+                    if identity != "SZLHOLDINGS/a11oy":
+                        expected = "UNAVAILABLE"
+                    self.assertEqual(report["counts"], {expected: 1})
+                    self.assertFalse(report["production_authorized"])
+                    self.assertEqual(report["source_binding"], "UNVERIFIED")
 
     def test_duplicate_json_keys_denied(self):
         with self.assertRaises(CensusUnavailable):
