@@ -1582,31 +1582,36 @@ def normalize_space(item: dict[str, Any]) -> dict[str, Any]:
     repo_id = str(item.get("id") or "unknown")
     runtime = item.get("runtime") if isinstance(item.get("runtime"), dict) else {}
     root_url = space_runtime_url(item)
+    stage = runtime.get("stage") or "unknown"
+    probe_allowed = stage == "RUNNING" and bool(root_url)
     root_probe = (
         http_probe(root_url)
-        if root_url
-        else {"http": 0, "error": "runtime URL unavailable"}
+        if probe_allowed
+        else {"http": 0, "error": (
+            "provider not running" if stage != "RUNNING" else "runtime URL unavailable"
+        )}
     )
     sdk = item.get("sdk")
     dynamic = sdk not in {None, "static"}
     healthz_probe = (
         http_probe(urllib.parse.urljoin(root_url, "healthz"))
-        if dynamic and root_url
+        if dynamic and probe_allowed
         else {}
     )
     healthz = healthz_probe.get("http")
     source_binding = (
         _resolve_space_source_binding(item, root_url)
-        if dynamic and root_url
+        if dynamic and probe_allowed
         else _binding_result(
             "UNAVAILABLE" if dynamic else "NOT_APPLICABLE",
-            error="runtime URL unavailable" if dynamic else None,
+            error=(
+                "provider not running" if stage != "RUNNING" else "runtime URL unavailable"
+            ) if dynamic else None,
         )
     )
     source_revision = source_binding.get("source_revision")
     source_binding_state = source_binding["source_binding_state"]
     readiness = collect_space_readiness(item, root_url, source_binding)
-    stage = runtime.get("stage") or "unknown"
     reachable = 200 <= int(root_probe.get("http") or 0) < 400
     if stage != "RUNNING" or not reachable:
         operational_state = "DEGRADED"

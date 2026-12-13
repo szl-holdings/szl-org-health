@@ -24,6 +24,27 @@ def item(name, *, sdk="docker", stage="RUNNING", hub_sha=HUB_SHA, runtime_sha=HU
 
 
 class SpaceReadinessTests(unittest.TestCase):
+    def test_normalize_never_probes_nonrunning_spaces(self):
+        from census.space_readiness import CONTRACTS
+        with (
+            patch("census.huggingface.http_probe") as probe,
+            patch("census.huggingface._resolve_space_source_binding") as binding,
+            patch("census.space_readiness.request_json") as readiness_json,
+            patch("census.space_readiness.request_bytes") as readiness_bytes,
+        ):
+            for repo_id in CONTRACTS:
+                name = repo_id.split("/", 1)[1]
+                for stage in ("SLEEPING", "PAUSED", "RUNTIME_ERROR", "BUILDING",
+                              "STOPPED", "RUNNING_APP_STARTING", None, "FUTURE_STAGE"):
+                    with self.subTest(space=name, stage=stage):
+                        sdk = "static" if name == "szl-brand-campaign" else "docker"
+                        result = normalize_space(item(name, sdk=sdk, stage=stage))
+                        self.assertEqual(result["operational_state"], "DEGRADED")
+                        self.assertEqual(result["http"], 0)
+                        self.assertIsNone(result["readiness_http"])
+            for call in (probe, binding, readiness_json, readiness_bytes):
+                call.assert_not_called()
+
     @patch("census.space_readiness.request_json")
     def test_a11oy_old_runtime_200_during_new_head_is_transitioning(self, request_json):
         space = item(
