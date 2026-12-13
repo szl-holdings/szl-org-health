@@ -17,6 +17,10 @@ Live, fail-closed census and health dashboard for the SZL Holdings GitHub and Hu
 
 Every displayed value is either a reading collected during the current request or an explicit `UNKNOWN`. Authorization failures, timeouts, incomplete pagination, and unavailable APIs are never converted into zero, healthy, protected, or operational states.
 
+## Scope and data boundary
+
+Clinical status is UNKNOWN: the excerpt does not state that the repository is not a clinical tool, and it gives no patient-data or PHI policy. The stated scope is a live, fail-closed census and health dashboard for the SZL Holdings GitHub and Hugging Face estates, with sites, DNS, and a Series-A diligence artifact. Every displayed value is a reading collected during the current request or an explicit `UNKNOWN`.
+
 ## What it inventories
 
 | Source | Dynamically discovered evidence |
@@ -515,6 +519,16 @@ Dockerfile              pinned container runtime
 ```
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
+
+## What this is NOT
+
+- Authorization failures, timeouts, incomplete pagination, and unavailable APIs are not converted into zero, healthy, protected, or operational states.
+- GitHub inventory is limited to repositories visible to the runtime credential. Collection-visible bucket references remain partial evidence and never become successful direct bucket inventory.
+- The three additional public Space contracts are read-only and source-scoped. They introduce no new publisher, API credentials, arbitrary inference call, GPU work, or external model controller.
+- `SZLHOLDINGS/szl-second-brain` does not assert generation or an exact cloud Khipu tag.
+- Matching handles-only source feeds in `SZLHOLDINGS/anatomy` do not prove WebGL, an authorized-browser view, signed deployment provenance, or current protected-main parity.
+- For `SZLHOLDINGS/szl-router-control`, HTTP 503 means unconfigured/default-deny inference. An HTTP 200 configuration claim is not a verified model completion or DSSE receipt.
+- The Series-A diligence artifact is deterministic and network-free, is compiled from one supplied public census, and retains explicit gaps.
 
 ## License
 
