@@ -17,6 +17,10 @@ Live, fail-closed census and health dashboard for the SZL Holdings GitHub and Hu
 
 Every displayed value is either a reading collected during the current request or an explicit `UNKNOWN`. Authorization failures, timeouts, incomplete pagination, and unavailable APIs are never converted into zero, healthy, protected, or operational states.
 
+## Scope and data boundary
+
+The repository is a live, fail-closed census and health dashboard. Its sources cover GitHub, Hugging Face, sites and DNS, and a deterministic, network-free Series-A diligence artifact. Every displayed value is either a reading collected during the current request or an explicit `UNKNOWN`. Clinical use and data-acceptance scope are UNKNOWN; no PHI, patient-data, or synthetic-only policy is stated in the excerpt.
+
 ## What it inventories
 
 | Source | Dynamically discovered evidence |
@@ -515,6 +519,15 @@ Dockerfile              pinned container runtime
 ```
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
+
+## What this is NOT
+
+- Its GitHub inventory is not a hand-written repository subset; the collector follows pagination.
+- It does not convert authorization failures, timeouts, incomplete pagination, or unavailable APIs into zero, healthy, protected, or operational states.
+- It does not turn collection-visible bucket references into successful direct bucket inventory; they remain separate partial evidence in the internal collector.
+- Its three additional public Space contracts are read-only and introduce no new publisher, API credentials, arbitrary inference call, GPU work, or external model controller.
+- An HTTP 200 configuration claim from `szl-router-control` is not a verified model completion or DSSE receipt.
+- Matching handles-only `anatomy` source feeds do not prove WebGL, an authorized-browser view, signed deployment provenance, or current protected-main parity.
 
 ## License
 
