@@ -1010,8 +1010,19 @@ def _repo_census(
     }
 
 
-def _code_alert_path(organization: Any) -> str | None:
-    """Reuse discovery's validated identity so GitHub's numeric next path stays exact."""
+_ORG_ALERT_KINDS = ("code-scanning", "dependabot", "secret-scanning")
+
+
+def _org_alert_path(organization: Any, kind: str) -> str | None:
+    """Reuse discovery's validated identity so GitHub's numeric next path stays exact.
+
+    GitHub answers /orgs/<login>/<kind>/alerts with a Link rel=next that points at
+    /organizations/<id>/<kind>/alerts. The strict next-path equality guard in
+    paginate_json is kept; the first request is simply made on the canonical
+    numeric resource so page 2 is the same path.
+    """
+    if kind not in _ORG_ALERT_KINDS:
+        raise ValueError(f"unsupported organization alert kind: {kind}")
     if not isinstance(organization, dict):
         return None
     identifier = organization.get("id")
@@ -1021,10 +1032,11 @@ def _code_alert_path(organization: Any) -> str | None:
         or not isinstance(login, str) or login.casefold() != ORG.casefold()
     ):
         return None
-    return (
-        f"/organizations/{identifier}/code-scanning/alerts"
-        "?state=open&per_page=100"
-    )
+    return f"/organizations/{identifier}/{kind}/alerts?state=open&per_page=100"
+
+
+def _code_alert_path(organization: Any) -> str | None:
+    return _org_alert_path(organization, "code-scanning")
 
 
 def _all_alerts(
@@ -1171,14 +1183,15 @@ def collect_github(
 
     alert_paths = {
         "code": _code_alert_path(organization),
-        "secret": f"/orgs/{ORG}/secret-scanning/alerts?state=open&per_page=100",
-        "dependabot": f"/orgs/{ORG}/dependabot/alerts?state=open&per_page=100",
+        "secret": _org_alert_path(organization, "secret-scanning"),
+        "dependabot": _org_alert_path(organization, "dependabot"),
     }
     alerts: dict[str, list[dict[str, Any]] | None] = {}
     alert_errors: dict[str, str | None] = {}
-    if alert_paths["code"] is None:
-        alerts["code"] = None
-        alert_errors["code"] = "organization identity unavailable"
+    for name, path in alert_paths.items():
+        if path is None:
+            alerts[name] = None
+            alert_errors[name] = "organization identity unavailable"
     with cf.ThreadPoolExecutor(max_workers=3) as executor:
         future_map = {
             executor.submit(

@@ -15,6 +15,9 @@ NEXT = (
     "<https://api.github.com/organizations/273360816/code-scanning/alerts"
     '?state=open&per_page=100&after=opaque-test-cursor>; rel="next"'
 )
+DEPENDABOT = "/organizations/273360816/dependabot/alerts?state=open&per_page=100"
+SECRET = "/organizations/273360816/secret-scanning/alerts?state=open&per_page=100"
+DEPENDABOT_NEXT = NEXT.replace("/code-scanning/alerts", "/dependabot/alerts")
 ITEM = {"rule": {"security_severity_level": "high"}}
 
 
@@ -64,6 +67,44 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
             github._code_alert_path({"id": 321, "login": "SZL-HOLDINGS"}),
             "/organizations/321/code-scanning/alerts?state=open&per_page=100",
         )
+
+    def test_dependabot_and_secret_paths_use_the_same_numeric_resource(self):
+        self.assertEqual(github._org_alert_path(IDENTITY, "dependabot"), DEPENDABOT)
+        self.assertEqual(github._org_alert_path(IDENTITY, "secret-scanning"), SECRET)
+        with self.assertRaises(ValueError):
+            github._org_alert_path(IDENTITY, "unknown")
+
+    def test_dependabot_named_path_reproduces_native_next_path_failure(self):
+        named = "/orgs/szl-holdings/dependabot/alerts?state=open&per_page=100"
+        (items, error), request = self.observe_pages(
+            named, [([ITEM], {"link": DEPENDABOT_NEXT}, None)]
+        )
+        self.assertIsNone(items)
+        self.assertEqual(error, "pagination next path changed")
+        self.assertEqual(request.call_count, 1)
+
+    def test_dependabot_numeric_path_follows_githubs_next_link(self):
+        (items, error), request = self.observe_pages(
+            DEPENDABOT,
+            [([ITEM], {"link": DEPENDABOT_NEXT}, None), ([ITEM], {}, None)],
+        )
+        self.assertIsNone(error)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(request.call_count, 2)
+
+    def test_dependabot_next_link_to_another_resource_remains_blocked(self):
+        for link in [
+            DEPENDABOT_NEXT.replace("/273360816/", "/999/"),
+            DEPENDABOT_NEXT.replace("/dependabot/alerts", "/secret-scanning/alerts"),
+            DEPENDABOT_NEXT.replace("/organizations/273360816", "/orgs/szl-holdings"),
+        ]:
+            with self.subTest(link=link):
+                (items, error), request = self.observe_pages(
+                    DEPENDABOT, [([ITEM], {"link": link}, None)]
+                )
+                self.assertIsNone(items)
+                self.assertEqual(error, "pagination next path changed")
+                self.assertEqual(request.call_count, 1)
 
     def test_missing_or_invalid_identity_is_not_converted_into_a_route(self):
         invalid = [
@@ -230,8 +271,8 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
         self.assertEqual(discover.call_count, 1)
         self.assertEqual(set(paths), {
             CANONICAL,
-            "/orgs/szl-holdings/secret-scanning/alerts?state=open&per_page=100",
-            "/orgs/szl-holdings/dependabot/alerts?state=open&per_page=100",
+            SECRET,
+            DEPENDABOT,
         })
         self.assertEqual(result["alerts"]["code_scanning_open"], 1)
         self.assertEqual(result["alerts"]["code_scanning_high"], 1)
@@ -244,8 +285,8 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
             with self.subTest(identity=identity):
                 result, paths, discover = self.collect(identity)
                 self.assertEqual(discover.call_count, 1)
-                self.assertEqual(len(paths), 2)
-                self.assertFalse(any("/code-scanning/" in path for path in paths))
+                # No validated identity: no alert endpoint is requested at all.
+                self.assertEqual(paths, [])
                 self.assertIsNone(result["alerts"]["code_scanning_open"])
                 self.assertIsNone(result["alerts"]["code_scanning_high"])
                 self.assertFalse(result["alerts"]["complete"])
@@ -255,6 +296,13 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
                 self.assertEqual(
                     result["alerts"]["errors"]["code"], "organization identity unavailable"
                 )
+                for name in ("secret", "dependabot"):
+                    self.assertFalse(
+                        result["alerts"]["endpoint_reads"][name]["collection_complete"]
+                    )
+                    self.assertEqual(
+                        result["alerts"]["errors"][name], "organization identity unavailable"
+                    )
 
 
 if __name__ == "__main__":
