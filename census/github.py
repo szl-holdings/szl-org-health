@@ -1010,8 +1010,19 @@ def _repo_census(
     }
 
 
-def _code_alert_path(organization: Any) -> str | None:
-    """Reuse discovery's validated identity so GitHub's numeric next path stays exact."""
+_ORG_ALERT_ENDPOINTS = ("code-scanning", "secret-scanning", "dependabot")
+
+
+def _org_alert_path(organization: Any, endpoint: str) -> str | None:
+    """Reuse discovery's validated identity so GitHub's numeric next path stays exact.
+
+    GitHub answers /orgs/{login}/<endpoint>/alerts with a Link rel="next" that
+    points at /organizations/{id}/<endpoint>/alerts. The strict exact-path
+    paginator correctly refuses that switch, so every multi-page org alert read
+    must start on the numeric path GitHub itself paginates on.
+    """
+    if endpoint not in _ORG_ALERT_ENDPOINTS:
+        return None
     if not isinstance(organization, dict):
         return None
     identifier = organization.get("id")
@@ -1022,9 +1033,14 @@ def _code_alert_path(organization: Any) -> str | None:
     ):
         return None
     return (
-        f"/organizations/{identifier}/code-scanning/alerts"
+        f"/organizations/{identifier}/{endpoint}/alerts"
         "?state=open&per_page=100"
     )
+
+
+def _code_alert_path(organization: Any) -> str | None:
+    """Reuse discovery's validated identity so GitHub's numeric next path stays exact."""
+    return _org_alert_path(organization, "code-scanning")
 
 
 def _all_alerts(
@@ -1171,8 +1187,12 @@ def collect_github(
 
     alert_paths = {
         "code": _code_alert_path(organization),
-        "secret": f"/orgs/{ORG}/secret-scanning/alerts?state=open&per_page=100",
-        "dependabot": f"/orgs/{ORG}/dependabot/alerts?state=open&per_page=100",
+        # Without a validated identity, keep the named path: a single page still
+        # reads, and a multi-page answer still fails closed as NEXT_PATH_CHANGED.
+        "secret": _org_alert_path(organization, "secret-scanning")
+        or f"/orgs/{ORG}/secret-scanning/alerts?state=open&per_page=100",
+        "dependabot": _org_alert_path(organization, "dependabot")
+        or f"/orgs/{ORG}/dependabot/alerts?state=open&per_page=100",
     }
     alerts: dict[str, list[dict[str, Any]] | None] = {}
     alert_errors: dict[str, str | None] = {}
