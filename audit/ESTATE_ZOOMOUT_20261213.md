@@ -59,9 +59,10 @@ Nothing here is a claim about a training run. No GPU was used. No rung was fired
   `w27z-egress-probe-m1`, `test-results`, `legacy-archive`, `szl-runs`, `vault-artifacts`.
   They are not a leak (nothing secret in the names), but they are noise in a storefront.
 - A **Space literally named `README`** exists (`SZLHOLDINGS/README`). It is a stray repo, not a card.
-- `models/SZLHOLDINGS/wave-logs` is public and contains only a `mesh/` pointer and a 227-byte
+- `models/SZLHOLDINGS/wave-logs` was public at audit time and contained only a `mesh/` pointer and a 227-byte
   README; the real receipts live in the **private** `datasets/SZLHOLDINGS/wave-logs`. Two repos,
-  one name, different visibility: easy to cite the wrong one in a public post.
+  one name, different visibility: easy to cite the wrong one in a public post. *(Update 2026-12-14:
+  the model repo is now private too, by owner decision; neither repo is publicly resolvable.)*
 - `szl-cosmos` vs `szl-cosmos-holo` and `szl-marketing` vs `szl-marketing-1-1` are duplicate-name
   families across repo/space types.
 
