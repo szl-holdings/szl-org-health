@@ -830,10 +830,10 @@ def main(argv):
 def _entry():
     try:
         code = main(sys.argv[1:])
-    except BaseException as e:  # fail closed: any unexpected exception is an internal error
+    except (Exception, KeyboardInterrupt, SystemExit) as e:  # fail closed: any unexpected exception, interrupt or exit is an internal error
         try:
             print(f"repo_hygiene_check: internal error: {type(e).__name__}: {e}", file=sys.stderr)
-        except BaseException:
+        except (Exception, KeyboardInterrupt, SystemExit):
             pass  # stderr itself is unusable; still fail closed with exit 2 below
         return 2
     return code if code in (0, 1, 2) else 2
