@@ -1,0 +1,5909 @@
+{
+  "counts": {
+    "by_kind_status": {
+      "datasets": {
+        "candidate": 6,
+        "linked": 120,
+        "proposed": 0,
+        "unmapped": 17
+      },
+      "models": {
+        "candidate": 36,
+        "linked": 34,
+        "proposed": 35,
+        "unmapped": 24
+      },
+      "spaces": {
+        "candidate": 0,
+        "linked": 49,
+        "proposed": 3,
+        "unmapped": 3
+      }
+    },
+    "github_public_repos": 231,
+    "hf_public_artifacts": 327
+  },
+  "entries": [
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/frontier-54-runs",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-frontier"
+      ],
+      "downloads": 70437,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/killinchu-osint-corpus",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "killinchu"
+      ],
+      "downloads": 63277,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "killinchu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/readiness-runs",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "governed-receipt-spec",
+        "platform",
+        "szl-papers"
+      ],
+      "downloads": 16079,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Khipu-1.5B-GGUF",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge",
+        "szl-serve"
+      ],
+      "downloads": 15476,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy-verifiable-corpus",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "governed-receipt-spec",
+        "lutar-lean",
+        "szl-papers"
+      ],
+      "downloads": 9212,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/wink-observatory-data",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "wink-observatory"
+      ],
+      "downloads": 6644,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-lake",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "lutar-lean",
+        "szl-lake",
+        "szl-papers"
+      ],
+      "downloads": 6011,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "lutar-lean",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/mesh-liveness",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-mesh"
+      ],
+      "downloads": 3862,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/frontier-rewards",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 2992,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "datasets",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/thesis-v18-formal-verification",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "hatun-mcp",
+        "lutar-lean",
+        "szl-papers"
+      ],
+      "downloads": 2228,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/uds-spans-receipts",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "governed-receipt-spec",
+        "hatun-mcp",
+        "lutar-lean",
+        "szl-papers",
+        "vsp-otel"
+      ],
+      "downloads": 1831,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Khipu-1.5B",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github",
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 1592,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/uds-bundles-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "szl-papers",
+        "uds-bundles"
+      ],
+      "downloads": 1549,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "szl-papers",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lean-proof-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "lutar-lean"
+      ],
+      "downloads": 1490,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lean-proofs-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "governed-receipt-spec",
+        "szl-papers"
+      ],
+      "downloads": 1390,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/rag-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-papers"
+      ],
+      "downloads": 1328,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/uds-governance-receipts",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "hatun-mcp",
+        "lutar-lean",
+        "szl-mesh",
+        "szl-papers",
+        "uds-bundles"
+      ],
+      "downloads": 1324,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ancient-math-reasoning-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1305,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-artifacts",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "hatun-mcp",
+        "lutar-lean",
+        "szl-papers"
+      ],
+      "downloads": 1296,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Khipu-1.5B-abstain",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-atelier"
+      ],
+      "downloads": 1284,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-atelier",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/formula-proving-ground",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1281,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/measurement-honesty-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1276,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "training-ledger-explorer",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/training-ledger",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 1252,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "datasets",
+      "proposed_repo": "szl-ledger",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/physics-tutor-sft-api-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1244,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-quant-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-quant"
+      ],
+      "downloads": 1232,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/abstention-doctrine-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1179,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/thesis-corpus-v18",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-papers"
+      ],
+      "downloads": 1165,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/energy-attested-runs",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "governed-receipt-spec",
+        "szl-papers"
+      ],
+      "downloads": 1145,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-frontier-evaluation-receipts",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "governed-receipt-spec",
+        "szl-forge"
+      ],
+      "downloads": 1132,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/creativity-sft-api-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1115,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/free-energy-reasoning-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1113,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/canonical-formulas-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-papers"
+      ],
+      "downloads": 1109,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ring-curriculum-v3",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 1094,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lean-theorem-tree",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "hatun-mcp",
+        "lutar-lean",
+        "szl-papers"
+      ],
+      "downloads": 1089,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-distill-4b-sft-v3",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1084,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 1081,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-1-doctrine-sft",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-forge"
+      ],
+      "downloads": 1081,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-receipts-bench",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "governed-receipt-spec",
+        "szl-papers"
+      ],
+      "downloads": 1057,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/model-bom",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1049,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/clinical-abstention-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1047,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 1023,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/clinical-abstention-sft-api-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1021,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Qwen2.5-7B-Instruct-GGUF",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 1008,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1003,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-training-receipts",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 1003,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ouroboros-arxiv-preprint",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "hatun-mcp",
+        "lutar-lean",
+        "szl-papers"
+      ],
+      "downloads": 1000,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/provenance-native-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 998,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/doctrine-v10-v11",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-papers"
+      ],
+      "downloads": 996,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZLHOLDINGS",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 987,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/why-we-lead",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 981,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/physics-bench-micro",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 975,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-frontier-covenant",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-frontier"
+      ],
+      "downloads": 950,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lean-invariants-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 938,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/k-verify-benchmark-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-papers"
+      ],
+      "downloads": 935,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-science-forum-corpus",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-science-forum-corpus"
+      ],
+      "downloads": 927,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-forge"
+      ],
+      "downloads": 923,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-estate-graph",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-constellation"
+      ],
+      "downloads": 919,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/physics-curriculum-train",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 916,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/receipted-unsloth",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-forge"
+      ],
+      "downloads": 914,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/absrl-reward-squad2-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 911,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/A11OY-MINI",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy"
+      ],
+      "downloads": 910,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy-code-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards"
+      ],
+      "downloads": 908,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/abstention-curriculum-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 908,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/alloy-sovereign-eval-runs",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "governed-receipt-spec",
+        "szl-papers"
+      ],
+      "downloads": 908,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/brain-synthesized-corpus",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 906,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/killinchu-osint-sft-api-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 906,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-frontier-sft-mix-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 905,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/quant-curriculum-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 902,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/acoustic-governance-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 901,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 900,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/world-science-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 897,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/test-results",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "hatun-mcp"
+      ],
+      "downloads": 892,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/acoustic-governance-sft-api-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 891,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-distill-4b-sft-v3-topup",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 890,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-second-brain-inrepo",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 887,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-x402-seller-card",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 885,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/papers-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-papers"
+      ],
+      "downloads": 883,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/verticals-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 882,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 874,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/axiom-invariant-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "lutar-lean"
+      ],
+      "downloads": 868,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/creativity-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 862,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-second-brain-frontier-candidates",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-second-brain"
+      ],
+      "downloads": 860,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "szl-second-brain",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-distill-abstention-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 855,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/estate-graph",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 854,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/kamachikuna",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 852,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/prime-principle",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 851,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/release-assets",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 849,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/kernel-receipt-regression-attn-maskmod-blockkv-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 844,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-marketing-factbase",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 839,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-skills-ci-evidence",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-skills"
+      ],
+      "downloads": 831,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/certified-puzzles-frontier-bank-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "puzzle-frontier"
+      ],
+      "downloads": 824,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/world-science-sft-api-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 823,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 820,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/rag-corpus-v2",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 804,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vgl-sweep-cd-20261116",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 802,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vgl-triang-20261116",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 799,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vgl-repro-cd-20261116",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 793,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/estate-release-cards",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 792,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-v2-abstention-curriculum",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 789,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vgl-repro-ga-20261116",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 789,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 784,
+      "evidence": [
+        "artifact and repo names share a prefix"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-receipt",
+      "repo_archived": false,
+      "score": 1,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/muhu-methodology-sft-v3",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-muhu-frontier"
+      ],
+      "downloads": 778,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/unified-corpus-v2",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 776,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vgl-sweep-ga-20261116",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 774,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/anatomy-alive-harness",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "hatun-mcp",
+        "lutar-lean"
+      ],
+      "downloads": 751,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/frontier-mix-v6-rebalanced",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 750,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "datasets",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 747,
+      "evidence": [
+        "variant of szl-forge-1.5b-receiptagent, whose card links this repo",
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-receipt",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 740,
+      "evidence": [
+        "variant of szl-receiptagent-qwen35-0.8b-v2, whose card links this repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-agentic-reflex-v1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 725,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/muhu-methodology-sft-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 716,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 713,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/stack400-runs",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 710,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-structure-eval-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 707,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "datasets",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-grounded-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 695,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lutar-axioms-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "lean-rlvr-proving-ground",
+        "lutar-lean"
+      ],
+      "downloads": 689,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 689,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lean-math-sft-v2",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 688,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/cram-sudoku-extreme",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-cram"
+      ],
+      "downloads": 676,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-structure-sft-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 673,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/cram-sudoku-extreme-sft-v1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 672,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-distill-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 668,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lean-math-sft-v1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 665,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ring-curriculum-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 661,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/materials-frontier-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 645,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/willay-r1-GGUF",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 643,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-scholars-sft-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 636,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-structure-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 635,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/sorry-discharge-challenges-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "lutar-lean"
+      ],
+      "downloads": 634,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/anatomy-brain-datasets-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 632,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-distill-4b-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 630,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ring-curriculum-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 626,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/governed-distill-4b-sft-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 624,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/axiom-invariants-sft-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 623,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-khipu",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/khipu-yachay-research-v0",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 615,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "datasets",
+      "proposed_repo": "khipu-yachay",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/axiom-invariants-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 609,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ring-ouro-curriculum-v1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 609,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-khipu-scholar",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/khipu-scholar-eval-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 604,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "datasets",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 598,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/axiom-invariant-corpus-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 595,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski-5050-GGUF",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 595,
+      "evidence": [
+        "variant of chaski-5050, whose card links this repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/yuyay-v3-axis-labels-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 595,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-heritage-eval-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 588,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/doctrine-corpus-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 585,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/high-value-systems-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 584,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/model-eval-receipts",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 583,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/estate-knowledge-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 582,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/specialized-domains-corpus-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 581,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski-5050",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 578,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski-r2-GGUF",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 575,
+      "evidence": [
+        "variant of chaski-r2, whose card links this repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/doctrine-abstention-dpo-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 573,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/thesis-formula-index",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards",
+        "hatun-mcp",
+        "lutar-lean"
+      ],
+      "downloads": 571,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/cookie-dpo-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 566,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-papers-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 564,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-quant-abstention-sft-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 563,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/doctrine-abstention-dpo-v1",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 552,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/estate-receipts-index",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 543,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski-GGUF",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 499,
+      "evidence": [
+        "variant of chaski, whose card links this repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 479,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/brain-navigator-r2-GGUF",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 471,
+      "evidence": [
+        "variant of brain-navigator-r2, whose card links this repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 469,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-r3-GGUF",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 380,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/willay-r1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 343,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-second-brain-holo-card",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-second-brain"
+      ],
+      "downloads": 324,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 315,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 299,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 287,
+      "evidence": [
+        "artifact and repo names share a prefix"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-receipt",
+      "repo_archived": false,
+      "score": 1,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/chaski-r4",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 284,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy-code-r1-candidate",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 276,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "a11oy",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/brain-navigator-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 274,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-r3",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 274,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 270,
+      "evidence": [
+        "artifact and repo names share a prefix"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-receipt",
+      "repo_archived": false,
+      "score": 1,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 265,
+      "evidence": [
+        "artifact and repo names share a prefix"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-receipt",
+      "repo_archived": false,
+      "score": 1,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ai-mindmeld-study",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "lip-core",
+        "szl-mesh"
+      ],
+      "downloads": 259,
+      "evidence": [],
+      "kind": "datasets",
+      "proposed_repo": "lip-core",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 259,
+      "evidence": [
+        "artifact and repo names share a prefix"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-receipt",
+      "repo_archived": false,
+      "score": 1,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Acoustic-Governance-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 248,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/sentra-r1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 239,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "sentra",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/counsel-r1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 229,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "counsel",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/finance-r1",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 227,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "finance",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/killinchu-r1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 224,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "killinchu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/terra-r1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 223,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "terra",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lyte-r1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 216,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/KHIPU-R2",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 215,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy-r1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 214,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "a11oy",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/WILLAY",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 212,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-kernels",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "lutar-lean",
+        "szl-govsign",
+        "szl-kernels",
+        "szl-papers"
+      ],
+      "downloads": 157,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "lutar-lean",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 152,
+      "evidence": [
+        "github README links this artifact"
+      ],
+      "kind": "models",
+      "proposed_repo": "formal-ai-underwriting",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Puzzle-Reasoner-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 148,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Lean-Invariants-1.7B",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 139,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-invariants",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Math-Honesty-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 135,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Triage-0.8B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 132,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-ouroboros",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 129,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "ouroboros",
+      "repo_archived": true,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Quant-Research-1.7B",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 127,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-quant",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-MiniEmbed-0.8B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 125,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-ScienceQA-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 123,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Paper-Reader-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 122,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy",
+        "szl-asset-registry"
+      ],
+      "downloads": 122,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Measurement-Honesty-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 117,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Creative-1.7B",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 112,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/sentra-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "sentra",
+        "szl-asset-registry"
+      ],
+      "downloads": 112,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "sentra",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Doctrine-Abstain-1.7B",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 110,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-doctrine",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/finance-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-asset-registry",
+        "szl-vertical-forge"
+      ],
+      "downloads": 108,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-asset-registry",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/killinchu-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "killinchu",
+        "szl-asset-registry"
+      ],
+      "downloads": 108,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "killinchu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lyte-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "lyte-services",
+        "szl-asset-registry"
+      ],
+      "downloads": 107,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "lyte-services",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/counsel-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "counsel",
+        "szl-asset-registry"
+      ],
+      "downloads": 106,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "counsel",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/terra-r2",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-asset-registry",
+        "szl-vertical-forge"
+      ],
+      "downloads": 100,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-asset-registry",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 71,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 47,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 46,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-khipu",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/SZL-Khipu-1.5B-estate-sft-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 43,
+      "evidence": [
+        "github README links this artifact"
+      ],
+      "kind": "models",
+      "proposed_repo": "formal-ai-underwriting",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/KHIPU-R2-estate-sft-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 41,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Khipu-1.5B-sft-v2",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 41,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-forge",
+          "score": 2
+        },
+        {
+          "repo": "szl-cosmos",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/cosmos3-nano-vlm-forge-run2",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 41,
+      "evidence": [
+        "artifact and repo names share a prefix",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "cosmos",
+      "repo_archived": true,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/WILLAY-estate-sft-v1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 37,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Doctrine-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 36,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-doctrine",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/Nemotron-Mini-4B-Instruct-st",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 34,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 33,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-khipu-scholar",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/salad-khipu-scholar-4b-v2",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 30,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ChaskaLLM",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 29,
+      "evidence": [
+        "github README links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "ChaskaLLM",
+      "repo_archived": false,
+      "score": 7,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/MiniEmbed-Nano",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/Moons-Nano",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ReceiptAgent-Nano",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge",
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/SZLHOLDINGS",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/TinyKhipu-Nano",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-forge",
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "yarqa",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/YARQA-ATTN",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "YARQA-ATTN",
+      "repo_archived": false,
+      "score": 9,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy",
+        "a11oy-factory",
+        "developers",
+        "killinchu",
+        "lutar-lean",
+        "szl-cookbook"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/a11oy-factory",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-substrate",
+          "score": 2
+        },
+        {
+          "repo": "szl-kernels",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/a11oy-v19-substrate",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "a11oy",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/amaru",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name"
+      ],
+      "kind": "spaces",
+      "proposed_repo": "amaru",
+      "repo_archived": false,
+      "score": 8,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/anatomy",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github",
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "anatomy",
+        "governed-receipt-spec",
+        "hatun-mcp",
+        "khipu-consensus",
+        "killinchu",
+        "lutar-lean",
+        "szl-khipu",
+        "szl-mesh",
+        "szl-organ-integrity",
+        "szl-papers"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/anatomy-tutor-r1",
+      "confidence": "medium",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "anatomy",
+      "repo_archived": false,
+      "score": 3,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/ayllu",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "ayllu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "ayllu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-cosmos",
+          "score": 4
+        },
+        {
+          "repo": "szl-cosmos-holo",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/cosmos",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "cosmos",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/counsel",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "a11oy"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/counsel-assurance",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/curation-atlas",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "curation-atlas",
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "curation-atlas",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-energy-attest",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/energy-attest-holo",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "energy-attest-holo",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/estate-holo",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/evidence-studio",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "evidence-studio",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/finance",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "a11oy"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-frontier",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/frontier-bench",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "frontier-bench",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/frontier-console",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "frontier-console"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/frontier-showcase",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-kernels",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/governed-inference-meter",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "governed-inference-meter",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-governed-norm",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/governed-norm-holo",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "governed-norm-holo",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/hatun-mcp",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "hatun-mcp",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-hologram",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-khipu",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/khipu-lab",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "khipu-lab",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-playground",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-proof-loom",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/khipu-yachay",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/killinchu",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github",
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "governed-receipt-spec",
+        "khipu-consensus",
+        "killinchu",
+        "lutar-lean",
+        "platform"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "governed-receipt-spec",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-lambda-gate",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/lambda-gate-holo",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "lambda-gate-holo",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/living-anatomy",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-mesh"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/llm-router-live",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-router"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-router",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lyte",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "lyte-services"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "lyte-services",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lyte-lattice",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "lyte-lattice",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/lyte-services",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "lyte-services",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/nexus",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "nexus"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/oac-ops-health-v2",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github README links this artifact"
+      ],
+      "kind": "models",
+      "proposed_repo": "oac-system-health-lab",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-forge",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/oac-system-health-v1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github README links this artifact"
+      ],
+      "kind": "models",
+      "proposed_repo": "oac-system-health-lab",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/prove-it",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github"
+      ],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/puriq-markets",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-receipt",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/receipt-chain-live",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "receipt-chain-live",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-retrieval-bench",
+          "score": 4
+        }
+      ],
+      "artifact": "SZLHOLDINGS/retrieval-bench",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "retrieval-bench",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/rosie",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name"
+      ],
+      "kind": "spaces",
+      "proposed_repo": "rosie",
+      "repo_archived": false,
+      "score": 8,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-best-khipu-r4",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-chaski-frontier-4b-narrow1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-chaski-frontier-4b-op1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-chaski-frontier-9b-narrow1",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-frontier",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/salad-flagship55-v2",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/sda",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/sentra",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "a11oy"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-atelier",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-atelier"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-bench-suite",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "frontier-bench",
+        "quant-curve",
+        "retrieval-bench"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "frontier-bench",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-block-kv",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-block-kv",
+      "repo_archived": false,
+      "score": 9,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-blocked",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-blocked"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-blocked",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-brand-campaign",
+      "confidence": "none",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-command-center",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-command-lab",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "szl-command-lab",
+        "yarqa"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-command-lab",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-constellation",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "lutar-lean",
+        "szl-constellation"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "lutar-lean",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-cram",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-cram",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-cram-demo",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-cram"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "energy-attest-holo",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-energy-attest",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-energy-attest",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-energy-hologram",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-experiments",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-experiments",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-forge-lab",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github",
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "estate-cards",
+        "szl-forge"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-formulas",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-formulas"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-formulas",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-foundation-confirmation",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-frontier",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "immune",
+        "lutar-lean",
+        "szl-frontier",
+        "szl-second-brain"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-frontier-deck",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "governed-inference-meter",
+          "score": 2
+        },
+        {
+          "repo": "governed-norm-holo",
+          "score": 1
+        },
+        {
+          "repo": "szl-kernels",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-governed-norm",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github README links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-governed-norm",
+      "repo_archived": true,
+      "score": 7,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-govsign",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-govsign"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-govsign",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-infra-bins",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-invariants",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-invariants"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-invariants",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-kernels",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-kernels-live",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-kernels-live",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-khipu",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-khipu-kernels",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-khipu"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-khipu",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "lambda-gate-holo",
+          "score": 1
+        },
+        {
+          "repo": "szl-kernels",
+          "score": 1
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-lambda-gate",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github README links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-lambda-gate",
+      "repo_archived": false,
+      "score": 7,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-marketing",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-marketing-1-1",
+      "confidence": "none",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-maskmod",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-maskmod"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-maskmod",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-model-inference-lab",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        ".github",
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-muhu-frontier",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-nemo",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-forge",
+        "szl-nemo"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-forge",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-ouroboros",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "platform",
+        "szl-ouroboros"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "platform",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-provctl",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-provctl"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": "szl-provctl",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-provctl",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-provctl-live",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-provctl-live",
+      "repo_archived": true,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-provenance-pitch",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-real-estate",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-real-estate",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-constellation",
+          "score": 2
+        },
+        {
+          "repo": "szl-receipt",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-receipt-constellation",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "spaces",
+      "proposed_repo": "szl-receipt-constellation",
+      "repo_archived": false,
+      "score": 9,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-router-control",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "szl-router"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "szl-router",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-science-gate-studio",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "scientific-evidence-gate"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "scientific-evidence-gate",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-sovereign-os",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-sovereign-os",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [
+        {
+          "repo": "szl-serve",
+          "score": 2
+        }
+      ],
+      "artifact": "SZLHOLDINGS/szl-specdecode",
+      "confidence": "high",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-specdecode",
+      "repo_archived": false,
+      "score": 5,
+      "status": "proposed"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora",
+      "confidence": "none",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "models",
+      "proposed_repo": null,
+      "repo_archived": null,
+      "score": null,
+      "status": "unmapped"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora-study5",
+      "confidence": "low",
+      "current_generic_links": [],
+      "current_specific_links": [],
+      "downloads": 0,
+      "evidence": [
+        "github README links this artifact"
+      ],
+      "kind": "models",
+      "proposed_repo": "szl-skills",
+      "repo_archived": false,
+      "score": 2,
+      "status": "candidate"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/szlholdings-si",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/terra",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "a11oy",
+        "szl-real-estate",
+        "szl-vertical-forge"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/terra-assurance",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "a11oy",
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "a11oy",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/the-grid",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "the-grid"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "the-grid",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/training-ledger-explorer",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/truth-router",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/vertical-services",
+      "confidence": "existing-link",
+      "current_generic_links": [
+        "szl-brand"
+      ],
+      "current_specific_links": [
+        "vertical-services"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "vertical-services",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/wink-observatory",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "wink-observatory"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "wink-observatory",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    },
+    {
+      "alternatives": [],
+      "artifact": "SZLHOLDINGS/yarqa",
+      "confidence": "existing-link",
+      "current_generic_links": [],
+      "current_specific_links": [
+        "estate-cards",
+        "yarqa"
+      ],
+      "downloads": 0,
+      "evidence": [],
+      "kind": "spaces",
+      "proposed_repo": "estate-cards",
+      "repo_archived": null,
+      "score": null,
+      "status": "linked"
+    }
+  ],
+  "generated_utc": "2026-12-15T03:05Z",
+  "method": "evidence-only; no artifact is mapped without at least one forward link, name-affinity match or card mention. Low-confidence rows are candidates for review, never proposed edits.",
+  "proposed_card_edits_top20": [
+    {
+      "artifact": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
+      "confidence": "high",
+      "downloads": 747,
+      "evidence": [
+        "variant of szl-forge-1.5b-receiptagent, whose card links this repo",
+        "repo name is a token sequence inside the artifact name"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/szl-forge",
+      "repo": "szl-forge"
+    },
+    {
+      "artifact": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+      "confidence": "medium",
+      "downloads": 740,
+      "evidence": [
+        "variant of szl-receiptagent-qwen35-0.8b-v2, whose card links this repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/szl-forge",
+      "repo": "szl-forge"
+    },
+    {
+      "artifact": "SZLHOLDINGS/chaski-5050-GGUF",
+      "confidence": "medium",
+      "downloads": 595,
+      "evidence": [
+        "variant of chaski-5050, whose card links this repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/szl-forge",
+      "repo": "szl-forge"
+    },
+    {
+      "artifact": "SZLHOLDINGS/chaski-r2-GGUF",
+      "confidence": "medium",
+      "downloads": 575,
+      "evidence": [
+        "variant of chaski-r2, whose card links this repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/szl-forge",
+      "repo": "szl-forge"
+    },
+    {
+      "artifact": "SZLHOLDINGS/chaski-GGUF",
+      "confidence": "medium",
+      "downloads": 499,
+      "evidence": [
+        "variant of chaski, whose card links this repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/szl-forge",
+      "repo": "szl-forge"
+    },
+    {
+      "artifact": "SZLHOLDINGS/brain-navigator-r2-GGUF",
+      "confidence": "medium",
+      "downloads": 471,
+      "evidence": [
+        "variant of brain-navigator-r2, whose card links this repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/szl-forge",
+      "repo": "szl-forge"
+    },
+    {
+      "artifact": "SZLHOLDINGS/finance-r1",
+      "confidence": "medium",
+      "downloads": 227,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/finance",
+      "repo": "finance"
+    },
+    {
+      "artifact": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
+      "confidence": "medium",
+      "downloads": 129,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/ouroboros",
+      "repo": "ouroboros"
+    },
+    {
+      "artifact": "SZLHOLDINGS/ChaskaLLM",
+      "confidence": "high",
+      "downloads": 29,
+      "evidence": [
+        "github README links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/ChaskaLLM",
+      "repo": "ChaskaLLM"
+    },
+    {
+      "artifact": "SZLHOLDINGS/YARQA-ATTN",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/YARQA-ATTN",
+      "repo": "YARQA-ATTN"
+    },
+    {
+      "artifact": "SZLHOLDINGS/amaru",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "github homepage links this artifact",
+        "artifact name equals repo name"
+      ],
+      "kind": "spaces",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/amaru",
+      "repo": "amaru"
+    },
+    {
+      "artifact": "SZLHOLDINGS/anatomy-tutor-r1",
+      "confidence": "medium",
+      "downloads": 0,
+      "evidence": [
+        "repo name is a token sequence inside the artifact name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/anatomy",
+      "repo": "anatomy"
+    },
+    {
+      "artifact": "SZLHOLDINGS/cosmos",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/cosmos",
+      "repo": "cosmos"
+    },
+    {
+      "artifact": "SZLHOLDINGS/energy-attest-holo",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/energy-attest-holo",
+      "repo": "energy-attest-holo"
+    },
+    {
+      "artifact": "SZLHOLDINGS/evidence-studio",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/evidence-studio",
+      "repo": "evidence-studio"
+    },
+    {
+      "artifact": "SZLHOLDINGS/frontier-bench",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/frontier-bench",
+      "repo": "frontier-bench"
+    },
+    {
+      "artifact": "SZLHOLDINGS/governed-inference-meter",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/governed-inference-meter",
+      "repo": "governed-inference-meter"
+    },
+    {
+      "artifact": "SZLHOLDINGS/governed-norm-holo",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/governed-norm-holo",
+      "repo": "governed-norm-holo"
+    },
+    {
+      "artifact": "SZLHOLDINGS/hatun-mcp",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/hatun-mcp",
+      "repo": "hatun-mcp"
+    },
+    {
+      "artifact": "SZLHOLDINGS/khipu-lab",
+      "confidence": "high",
+      "downloads": 0,
+      "evidence": [
+        "artifact name equals repo name",
+        "card text names the repo"
+      ],
+      "kind": "models",
+      "line_to_add": "**Source repository:** https://github.com/szl-holdings/khipu-lab",
+      "repo": "khipu-lab"
+    }
+  ],
+  "schema": "szl.estate.hf-backlink-registry/v1",
+  "weights": {
+    "card_mention": 1,
+    "fwd_homepage": 4,
+    "fwd_readme": 2,
+    "fwd_readme_catalog": 1,
+    "high_at": 5,
+    "medium_at": 3,
+    "name_exact": 4,
+    "name_prefix": 1,
+    "name_token_sequence": 2,
+    "variant_of_linked": 3
+  }
+}
