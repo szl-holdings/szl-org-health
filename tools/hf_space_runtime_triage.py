@@ -154,6 +154,7 @@ def audit(fetch: Callable[[str], Any] = fetch_json) -> dict[str, Any]:
         "checked": len(results),
         "denominator": len(listing),
         "counts": counts,
+        "public_space_ids": sorted(seen),
         "nonmatching_public_spaces": nonmatching,
         "application_readiness": "UNAVAILABLE",
         "source_binding": "UNVERIFIED",

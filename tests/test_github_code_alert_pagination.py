@@ -230,8 +230,8 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
         self.assertEqual(discover.call_count, 1)
         self.assertEqual(set(paths), {
             CANONICAL,
-            "/orgs/szl-holdings/secret-scanning/alerts?state=open&per_page=100",
-            "/orgs/szl-holdings/dependabot/alerts?state=open&per_page=100",
+            "/organizations/273360816/secret-scanning/alerts?state=open&per_page=100",
+            "/organizations/273360816/dependabot/alerts?state=open&per_page=100",
         })
         self.assertEqual(result["alerts"]["code_scanning_open"], 1)
         self.assertEqual(result["alerts"]["code_scanning_high"], 1)
@@ -244,7 +244,10 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
             with self.subTest(identity=identity):
                 result, paths, discover = self.collect(identity)
                 self.assertEqual(discover.call_count, 1)
-                self.assertEqual(len(paths), 2)
+                self.assertEqual(set(paths), {
+                    "/orgs/szl-holdings/secret-scanning/alerts?state=open&per_page=100",
+                    "/orgs/szl-holdings/dependabot/alerts?state=open&per_page=100",
+                })
                 self.assertFalse(any("/code-scanning/" in path for path in paths))
                 self.assertIsNone(result["alerts"]["code_scanning_open"])
                 self.assertIsNone(result["alerts"]["code_scanning_high"])
@@ -255,6 +258,51 @@ class GitHubCodeAlertPaginationTests(unittest.TestCase):
                 self.assertEqual(
                     result["alerts"]["errors"]["code"], "organization identity unavailable"
                 )
+
+
+class GitHubOrgAlertPathTests(unittest.TestCase):
+    def test_dependabot_and_secret_start_on_numeric_path_and_paginate(self):
+        for endpoint in ["dependabot", "secret-scanning"]:
+            with self.subTest(endpoint=endpoint):
+                path = github._org_alert_path(IDENTITY, endpoint)
+                self.assertEqual(
+                    path,
+                    f"/organizations/273360816/{endpoint}/alerts?state=open&per_page=100",
+                )
+                link = NEXT.replace("/code-scanning/alerts", f"/{endpoint}/alerts")
+                with (
+                    mock.patch.object(
+                        github, "github_headers",
+                        return_value={"Authorization": "Bearer test-only"},
+                    ),
+                    mock.patch(
+                        "census.common.request_json",
+                        side_effect=[([ITEM], {"link": link}, None), ([ITEM], {}, None)],
+                    ) as request,
+                ):
+                    items, error = github._all_alerts(path, request_timeout=1, retries=0)
+                self.assertIsNone(error)
+                self.assertEqual(items, [ITEM, ITEM])
+                self.assertEqual(request.call_count, 2)
+
+    def test_named_dependabot_path_still_fails_closed_on_numeric_next(self):
+        named = "/orgs/szl-holdings/dependabot/alerts?state=open&per_page=100"
+        link = NEXT.replace("/code-scanning/alerts", "/dependabot/alerts")
+        with (
+            mock.patch.object(
+                github, "github_headers", return_value={"Authorization": "Bearer test-only"}
+            ),
+            mock.patch(
+                "census.common.request_json", side_effect=[([ITEM], {"link": link}, None)]
+            ),
+        ):
+            items, error = github._all_alerts(named, request_timeout=1, retries=0)
+        self.assertIsNone(items)
+        self.assertEqual(error, "pagination next path changed")
+
+    def test_unknown_endpoint_or_identity_has_no_numeric_path(self):
+        self.assertIsNone(github._org_alert_path(IDENTITY, "issues"))
+        self.assertIsNone(github._org_alert_path({"id": 1, "login": "other"}, "dependabot"))
 
 
 if __name__ == "__main__":

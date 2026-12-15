@@ -35,6 +35,29 @@ class TriageTests(unittest.TestCase):
         self.assertEqual(r["application_readiness"], "UNAVAILABLE")
         self.assertEqual(r["source_binding"], "UNVERIFIED")
 
+    def test_public_identity_manifest_retains_all_states_in_sorted_order(self):
+        rows = [row("zeta"), row("alpha"), row("middle")]
+        f = fake(rows, {"SZLHOLDINGS/middle": ("PAUSED", None)})
+        report = audit(f)
+        self.assertEqual(report["public_space_ids"], [
+            "SZLHOLDINGS/alpha", "SZLHOLDINGS/middle", "SZLHOLDINGS/zeta",
+        ])
+        self.assertEqual(len(report["public_space_ids"]), report["denominator"])
+
+    def test_same_count_identity_substitution_is_observable(self):
+        first = audit(fake([row("alpha"), row("beta")]))
+        second = audit(fake([row("alpha"), row("gamma")]))
+        self.assertEqual(first["counts"], second["counts"])
+        self.assertEqual(first["denominator"], second["denominator"])
+        self.assertEqual(
+            set(first["public_space_ids"]) - set(second["public_space_ids"]),
+            {"SZLHOLDINGS/beta"},
+        )
+        self.assertEqual(
+            set(second["public_space_ids"]) - set(first["public_space_ids"]),
+            {"SZLHOLDINGS/gamma"},
+        )
+
     def test_paused_and_sleeping_preserved(self):
         rows = [row("a11oy"), row("paused"), row("sleep")]
         f = fake(rows, {"SZLHOLDINGS/paused": ("PAUSED", None),
