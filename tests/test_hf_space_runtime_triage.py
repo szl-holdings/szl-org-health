@@ -75,6 +75,24 @@ class TriageTests(unittest.TestCase):
         r = audit(fake([row(sha=None)]))
         self.assertEqual(r["counts"], {"RUNNING_REVISION_UNKNOWN": 1})
 
+    def test_unknown_revision_reports_missing_evidence_axis(self):
+        for hub, runtime, expected in (
+            (None, "a" * 40, "HUB_SHA_UNAVAILABLE"),
+            ("a" * 40, None, "RUNTIME_SHA_UNAVAILABLE"),
+            ("invalid", "invalid", "BOTH_SHA_UNAVAILABLE"),
+        ):
+            with self.subTest(hub=hub, runtime=runtime):
+                report = audit(fake([row(sha=hub)], {
+                    "SZLHOLDINGS/a11oy": ("RUNNING", runtime)
+                }))
+                self.assertEqual(report["counts"], {"RUNNING_REVISION_UNKNOWN": 1})
+                self.assertEqual(report["nonmatching_public_spaces"], [{
+                    "space": "SZLHOLDINGS/a11oy",
+                    "state": "RUNNING_REVISION_UNKNOWN",
+                    "revision_unknown_reason": expected,
+                }])
+                self.assertFalse(report["production_authorized"])
+
     def test_private_visibility_denied(self):
         with self.assertRaises(CensusUnavailable):
             audit(fake([row(private=True)]))

@@ -88,6 +88,7 @@ def _sha(value: Any) -> str | None:
 
 def _one(item: dict[str, Any], fetch: Callable[[str], Any]) -> dict[str, str]:
     name = item["id"]
+    revision_unknown_reason = None
     try:
         response = fetch(f"{BASE}/api/spaces/{name}?expand%5B%5D=runtime")
         if not isinstance(response, dict):
@@ -102,17 +103,24 @@ def _one(item: dict[str, Any], fetch: Callable[[str], Any]) -> dict[str, str]:
             raise CensusUnavailable("UNKNOWN_STAGE")
         if stage == "RUNNING":
             hub_sha, runtime_sha = _sha(item.get("sha")), _sha(runtime.get("sha"))
-            state = (
-                "RUNNING_REVISION_UNKNOWN" if hub_sha is None or runtime_sha is None
-                else "RUNNING_REVISION_MATCHED" if hub_sha == runtime_sha
-                else "RUNNING_REVISION_DRIFT"
-            )
+            if hub_sha is None or runtime_sha is None:
+                state = "RUNNING_REVISION_UNKNOWN"
+                revision_unknown_reason = (
+                    "BOTH_SHA_UNAVAILABLE" if hub_sha is None and runtime_sha is None
+                    else "HUB_SHA_UNAVAILABLE" if hub_sha is None
+                    else "RUNTIME_SHA_UNAVAILABLE"
+                )
+            else:
+                state = "RUNNING_REVISION_MATCHED" if hub_sha == runtime_sha else "RUNNING_REVISION_DRIFT"
         else:
             state = stage
     except Exception:
         # Never echo provider exceptions, URL, headers, or identity details.
         state = "UNAVAILABLE"
-    return {"space": name, "state": state}
+    result = {"space": name, "state": state}
+    if state == "RUNNING_REVISION_UNKNOWN" and revision_unknown_reason is not None:
+        result["revision_unknown_reason"] = revision_unknown_reason
+    return result
 
 
 def audit(fetch: Callable[[str], Any] = fetch_json) -> dict[str, Any]:
