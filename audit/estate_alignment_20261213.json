@@ -1,0 +1,6955 @@
+{
+ "schema": "szl.estate.alignment/v1",
+ "generated_utc": "2026-12-13T19:5xZ",
+ "generator": "Vibe CTO seat G105 (dc_e8b5 betterwithage)",
+ "github": {
+  "org": "szl-holdings",
+  "repo_count": 256,
+  "private": 31,
+  "archived": 35,
+  "repos": [
+   {
+    "name": "szl-cosmos-holo",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:47:19Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-mesh",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:49:55Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-gpu-bridge",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/datasets/SZLHOLDINGS/szl-quant-sft-v1",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:24:16Z",
+    "hf_target": "datasets/szl-quant-sft-v1"
+   },
+   {
+    "name": "wink-observatory",
+    "private": false,
+    "archived": false,
+    "homepage": "https://szlholdings-wink-observatory.static.hf.space",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:06:01Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-openshell-receipts",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T17:33:31Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-runbook-catalog",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T17:33:29Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-scientific-ml-curriculum",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Jupyter Notebook",
+    "pushed": "2026-12-13T17:32:30Z",
+    "hf_target": null
+   },
+   {
+    "name": "a11oy",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:48:11Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-lake",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T18:48:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "pentagi",
+    "private": true,
+    "archived": false,
+    "homepage": "https://pentagi.com",
+    "lang": "Go",
+    "pushed": "2026-12-13T19:06:01Z",
+    "hf_target": null
+   },
+   {
+    "name": "a11oy-net",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a11oy.net",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:39:52Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-abstention-frontier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:39:32Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-eval-harness",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:39:22Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "estate-cards",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:39:13Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-verified-frontier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:37:46Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-model-inference-lab",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-model-inference-lab",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:36:56Z",
+    "hf_target": "spaces/szl-model-inference-lab"
+   },
+   {
+    "name": "killinchu",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com/killinchu",
+    "lang": "Python",
+    "pushed": "2026-12-13T11:26:19Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-frontier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-frontier",
+    "lang": "Python",
+    "pushed": "2026-12-13T18:47:05Z",
+    "hf_target": "spaces/szl-frontier"
+   },
+   {
+    "name": "szl-energy-hologram",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-energy-hologram",
+    "lang": "CSS",
+    "pushed": "2026-12-12T23:43:04Z",
+    "hf_target": "spaces/szl-energy-hologram"
+   },
+   {
+    "name": "szl-chief-engineer",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-chief-engineer",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T23:42:51Z",
+    "hf_target": "spaces/szl-chief-engineer"
+   },
+   {
+    "name": "szl-receipts-chain",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-receipts-chain",
+    "lang": "CSS",
+    "pushed": "2026-12-12T23:42:42Z",
+    "hf_target": "spaces/szl-receipts-chain"
+   },
+   {
+    "name": "szl-skills",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T21:50:45Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-evidence-core",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T21:49:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-bench-suite",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-bench-suite",
+    "lang": "CSS",
+    "pushed": "2026-12-12T21:49:08Z",
+    "hf_target": "spaces/szl-bench-suite"
+   },
+   {
+    "name": "scientific-evidence-gate",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T21:48:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "llm-router-live",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/llm-router-live",
+    "lang": "CSS",
+    "pushed": "2026-12-12T21:48:20Z",
+    "hf_target": "spaces/llm-router-live"
+   },
+   {
+    "name": "governed-agent-bench",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/governed-agent-bench",
+    "lang": "CSS",
+    "pushed": "2026-12-12T21:48:03Z",
+    "hf_target": "spaces/governed-agent-bench"
+   },
+   {
+    "name": "frontier-54-runs",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs",
+    "lang": "Python",
+    "pushed": "2026-12-12T21:47:42Z",
+    "hf_target": "datasets/frontier-54-runs"
+   },
+   {
+    "name": "szl-inference-gateway",
+    "private": false,
+    "archived": false,
+    "homepage": "https://inference.a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T00:13:23Z",
+    "hf_target": null
+   },
+   {
+    "name": "governed-receipt-spec",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T21:23:25Z",
+    "hf_target": null
+   },
+   {
+    "name": "frontier-console",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/frontier-console",
+    "lang": "Python",
+    "pushed": "2026-12-12T17:50:14Z",
+    "hf_target": "spaces/frontier-console"
+   },
+   {
+    "name": "szl-safe-stack",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T15:58:04Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-nedo",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "",
+    "pushed": "2026-12-12T15:57:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-evidence-mandate",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T15:24:38Z",
+    "hf_target": null
+   },
+   {
+    "name": "yarqa",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T15:23:36Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-constellation-staging",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-constellation-staging",
+    "lang": "Python",
+    "pushed": "2026-12-12T15:20:42Z",
+    "hf_target": "spaces/szl-constellation-staging"
+   },
+   {
+    "name": "szl-pref-arena-private",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-pref-arena-private",
+    "lang": "Python",
+    "pushed": "2026-12-12T15:20:26Z",
+    "hf_target": "spaces/szl-pref-arena-private"
+   },
+   {
+    "name": "gdw-frontier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/gdw-frontier",
+    "lang": "Python",
+    "pushed": "2026-12-12T15:14:04Z",
+    "hf_target": "spaces/gdw-frontier"
+   },
+   {
+    "name": "lyte-lattice",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com/lyte",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T14:55:57Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-adversarial-arena",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:42:22Z",
+    "hf_target": null
+   },
+   {
+    "name": "terra",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/terra",
+    "lang": "HTML",
+    "pushed": "2026-12-12T14:36:25Z",
+    "hf_target": "spaces/terra"
+   },
+   {
+    "name": "szl-research-council",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-research-council",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:35:29Z",
+    "hf_target": "spaces/szl-research-council"
+   },
+   {
+    "name": "szl-receipt-constellation",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-receipt-constellation",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T14:35:22Z",
+    "hf_target": "spaces/szl-receipt-constellation"
+   },
+   {
+    "name": "szl-provenance-pitch",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-provenance-pitch",
+    "lang": "CSS",
+    "pushed": "2026-12-12T14:35:08Z",
+    "hf_target": "spaces/szl-provenance-pitch"
+   },
+   {
+    "name": "szl-marketing",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-marketing",
+    "lang": "CSS",
+    "pushed": "2026-12-12T14:34:18Z",
+    "hf_target": "spaces/szl-marketing"
+   },
+   {
+    "name": "szl-infra-warden",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-infra-warden",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:34:09Z",
+    "hf_target": "spaces/szl-infra-warden"
+   },
+   {
+    "name": "szl-frontier-deck",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-frontier-deck",
+    "lang": "CSS",
+    "pushed": "2026-12-12T14:33:49Z",
+    "hf_target": "spaces/szl-frontier-deck"
+   },
+   {
+    "name": "szl-forge-lab",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab",
+    "lang": "CSS",
+    "pushed": "2026-12-12T14:33:41Z",
+    "hf_target": "spaces/szl-forge-lab"
+   },
+   {
+    "name": "szl-energy-ledger",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-energy-ledger",
+    "lang": "CSS",
+    "pushed": "2026-12-12T14:33:04Z",
+    "hf_target": "spaces/szl-energy-ledger"
+   },
+   {
+    "name": "szl-cyber-shield",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-cyber-shield",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:32:36Z",
+    "hf_target": "spaces/szl-cyber-shield"
+   },
+   {
+    "name": "lyte",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/lyte",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:30:14Z",
+    "hf_target": "spaces/lyte"
+   },
+   {
+    "name": "finance",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/finance",
+    "lang": "HTML",
+    "pushed": "2026-12-12T14:29:09Z",
+    "hf_target": "spaces/finance"
+   },
+   {
+    "name": "counsel-assurance",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/counsel-assurance",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:28:49Z",
+    "hf_target": "spaces/counsel-assurance"
+   },
+   {
+    "name": "szl-solvability-margins",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:28:46Z",
+    "hf_target": null
+   },
+   {
+    "name": "amaru",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/amaru",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:41:42Z",
+    "hf_target": "spaces/amaru"
+   },
+   {
+    "name": "rosie",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/rosie",
+    "lang": "Python",
+    "pushed": "2026-12-12T12:06:57Z",
+    "hf_target": "spaces/rosie"
+   },
+   {
+    "name": "sentra",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/sentra",
+    "lang": "Python",
+    "pushed": "2026-12-12T12:06:54Z",
+    "hf_target": "spaces/sentra"
+   },
+   {
+    "name": "szl-portal",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-portal",
+    "lang": "Python",
+    "pushed": "2026-12-13T17:41:16Z",
+    "hf_target": "spaces/szl-portal"
+   },
+   {
+    "name": "vgl-cold-replay",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T12:04:13Z",
+    "hf_target": null
+   },
+   {
+    "name": "registry-mirror",
+    "private": false,
+    "archived": false,
+    "homepage": "https://hub.docker.com/u/szlholdings",
+    "lang": "Python",
+    "pushed": "2026-12-12T12:03:54Z",
+    "hf_target": null
+   },
+   {
+    "name": "evidence-doctrine",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T12:03:43Z",
+    "hf_target": null
+   },
+   {
+    "name": "lutar-lean",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Lean",
+    "pushed": "2026-12-12T14:30:04Z",
+    "hf_target": null
+   },
+   {
+    "name": "lyte-services",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:30:26Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-typesafe-triage",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:36:17Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-forge",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:41:47Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-defensive-control-plane",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:32:47Z",
+    "hf_target": null
+   },
+   {
+    "name": "vsp-otel",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:36:32Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-substrate",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:35:53Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-router",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com/code",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:55:03Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-retrieval-bench",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:35:38Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-receipt-attn",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-receipt-attn",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:35:16Z",
+    "hf_target": "models/szl-receipt-attn"
+   },
+   {
+    "name": "szl-platform",
+    "private": false,
+    "archived": false,
+    "homepage": "https://dev.a-11-oy.com/",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:35:00Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-papers",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "TeX",
+    "pushed": "2026-12-12T14:34:53Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-ouroboros",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-ouroboros",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:34:45Z",
+    "hf_target": "models/szl-ouroboros"
+   },
+   {
+    "name": "szl-org-health",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:41:50Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-nemo",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-nemo",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:34:27Z",
+    "hf_target": "models/szl-nemo"
+   },
+   {
+    "name": "szl-brand",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:32:26Z",
+    "hf_target": null
+   },
+   {
+    "name": "hatun-mcp",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:29:31Z",
+    "hf_target": null
+   },
+   {
+    "name": "governance-as-code",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:29:24Z",
+    "hf_target": null
+   },
+   {
+    "name": "formal-ai-underwriting",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:29:18Z",
+    "hf_target": null
+   },
+   {
+    "name": "evidence-studio",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:29:01Z",
+    "hf_target": null
+   },
+   {
+    "name": "YARQA-ATTN",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/YARQA-ATTN",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:28:40Z",
+    "hf_target": "models/YARQA-ATTN"
+   },
+   {
+    "name": "uds-bundles",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a11oy.net",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:48:37Z",
+    "hf_target": null
+   },
+   {
+    "name": "training-ledger-explorer",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/training-ledger-explorer",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:48:29Z",
+    "hf_target": "spaces/training-ledger-explorer"
+   },
+   {
+    "name": "szlholdings.com",
+    "private": false,
+    "archived": false,
+    "homepage": "https://szlholdings.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:48:14Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-wave1-report",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:48:06Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-vertical-portal",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-vertical-portal",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:47:57Z",
+    "hf_target": "spaces/szl-vertical-portal"
+   },
+   {
+    "name": "szl-vertical-forge",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:47:50Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-v14",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:47:41Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-trust",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:41:34Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-specdecode",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:41:17Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-sovereign-os",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:41:09Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-serve",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:40:42Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-seismic-review",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:40:33Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-second-brain",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-second-brain",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:40:23Z",
+    "hf_target": "spaces/szl-second-brain"
+   },
+   {
+    "name": "szl-science-gate-studio",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-science-gate-studio",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:40:05Z",
+    "hf_target": "spaces/szl-science-gate-studio"
+   },
+   {
+    "name": "szl-receipt",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:39:06Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-real-estate",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:38:57Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-quant-bench",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:38:48Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-provctl",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-provctl",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:38:31Z",
+    "hf_target": "models/szl-provctl"
+   },
+   {
+    "name": "szl-pin",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:38:04Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-muhu-frontier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:37:20Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-maskmod",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-maskmod",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:36:55Z",
+    "hf_target": "models/szl-maskmod"
+   },
+   {
+    "name": "szl-lineage-ledger",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:08:35Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-ledger",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:36:31Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-lambda-gate",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:36:22Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-khipu-scholar",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:36:14Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-khipu",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/SZL-Khipu-1.5B",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:36:07Z",
+    "hf_target": "models/SZL-Khipu-1.5B"
+   },
+   {
+    "name": "szl-kernels",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-kernels",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:35:57Z",
+    "hf_target": "models/szl-kernels"
+   },
+   {
+    "name": "szl-kernel-attest",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:35:41Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-invariants",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-invariants",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:35:33Z",
+    "hf_target": "models/szl-invariants"
+   },
+   {
+    "name": "szl-humanitarian-causal-twin",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:35:09Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-guardrail-receipt",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:35:01Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-govsign",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-govsign",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:34:52Z",
+    "hf_target": "models/szl-govsign"
+   },
+   {
+    "name": "szl-gov",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:34:43Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-formulas",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-formulas",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:34:14Z",
+    "hf_target": "models/szl-formulas"
+   },
+   {
+    "name": "szl-evidence-litellm",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:33:23Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-engine-bench",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:33:05Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-energy-mcp",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:32:55Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-energy-attest",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:32:31Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-eclipse",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:32:23Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-drift",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:32:13Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-dream-architect",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-dream-architect",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:32:04Z",
+    "hf_target": "spaces/szl-dream-architect"
+   },
+   {
+    "name": "szl-data-core",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:31:48Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-crosscheck",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:31:32Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-cram-demo",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-cram-demo",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:31:23Z",
+    "hf_target": "spaces/szl-cram-demo"
+   },
+   {
+    "name": "szl-cram",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:31:15Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-cosmos",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:31:07Z",
+    "hf_target": "spaces/szl-cosmos"
+   },
+   {
+    "name": "szl-ci-witness",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T18:55:10Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-carbon-pnl",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:08:42Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-calibration",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:30:33Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-blocked",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-blocked",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:30:15Z",
+    "hf_target": "models/szl-blocked"
+   },
+   {
+    "name": "szl-block-kv",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS/szl-block-kv",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:30:07Z",
+    "hf_target": "models/szl-block-kv"
+   },
+   {
+    "name": "szl-atelier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-atelier",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:06:02Z",
+    "hf_target": "spaces/szl-atelier"
+   },
+   {
+    "name": "szl-armor",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:29:36Z",
+    "hf_target": null
+   },
+   {
+    "name": "retrieval-bench",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:28:47Z",
+    "hf_target": null
+   },
+   {
+    "name": "quant-curve",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:28:31Z",
+    "hf_target": null
+   },
+   {
+    "name": "puzzle-frontier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:28:22Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "puriq-markets",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/puriq-markets",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:28:15Z",
+    "hf_target": "spaces/puriq-markets"
+   },
+   {
+    "name": "prove-it",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/prove-it",
+    "lang": "JavaScript",
+    "pushed": "2026-12-13T19:08:30Z",
+    "hf_target": "spaces/prove-it"
+   },
+   {
+    "name": "oac-system-health-lab",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/oac-system-health-lab",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:28:00Z",
+    "hf_target": "spaces/oac-system-health-lab"
+   },
+   {
+    "name": "newton-trust-upgrade",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/newton-trust-upgrade",
+    "lang": "HTML",
+    "pushed": "2026-12-12T11:27:53Z",
+    "hf_target": "spaces/newton-trust-upgrade"
+   },
+   {
+    "name": "memory-covenant-spec",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:27:45Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "measured-honesty-census",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:27:37Z",
+    "hf_target": "spaces/measured-honesty-census"
+   },
+   {
+    "name": "living-anatomy",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/living-anatomy",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:26:48Z",
+    "hf_target": "spaces/living-anatomy"
+   },
+   {
+    "name": "lean-rlvr-proving-ground",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:26:40Z",
+    "hf_target": null
+   },
+   {
+    "name": "khipu-yachay",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/khipu-yachay",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:26:22Z",
+    "hf_target": "spaces/khipu-yachay"
+   },
+   {
+    "name": "khipu-x1",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:26:14Z",
+    "hf_target": null
+   },
+   {
+    "name": "khipu-sda-core",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:26:06Z",
+    "hf_target": null
+   },
+   {
+    "name": "khipu-proof-loom",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:25:58Z",
+    "hf_target": "spaces/khipu-proof-loom"
+   },
+   {
+    "name": "khipu-playground",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/khipu-playground",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:25:51Z",
+    "hf_target": "spaces/khipu-playground"
+   },
+   {
+    "name": "khipu-hologram",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/khipu-hologram",
+    "lang": "",
+    "pushed": "2026-12-12T11:25:44Z",
+    "hf_target": "spaces/khipu-hologram"
+   },
+   {
+    "name": "khipu-consensus",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:25:35Z",
+    "hf_target": null
+   },
+   {
+    "name": "immune",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com/immune",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T11:25:27Z",
+    "hf_target": null
+   },
+   {
+    "name": "governed-receipt-verifier",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/governed-receipt-verifier",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:25:12Z",
+    "hf_target": "spaces/governed-receipt-verifier"
+   },
+   {
+    "name": "frontier-unification",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:24:34Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "frontier-55-runs",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/datasets/SZLHOLDINGS/frontier-55-runs",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:24:19Z",
+    "hf_target": "datasets/frontier-55-runs"
+   },
+   {
+    "name": "foundation-confirmation-v2",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/foundation-confirmation-v2",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:24:03Z",
+    "hf_target": "spaces/foundation-confirmation-v2"
+   },
+   {
+    "name": "eternal-auditor",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/eternal-auditor",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:23:25Z",
+    "hf_target": "spaces/eternal-auditor"
+   },
+   {
+    "name": "estate-receipt-kernel",
+    "private": false,
+    "archived": false,
+    "homepage": "",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:23:17Z",
+    "hf_target": null
+   },
+   {
+    "name": "estate-holo",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/estate-holo",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:23:10Z",
+    "hf_target": "spaces/estate-holo"
+   },
+   {
+    "name": "estate-gardener",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/estate-gardener",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:23:02Z",
+    "hf_target": "spaces/estate-gardener"
+   },
+   {
+    "name": "counsel",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/counsel",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:22:40Z",
+    "hf_target": "spaces/counsel"
+   },
+   {
+    "name": "ci-witness-action",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a11oy.net",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:22:32Z",
+    "hf_target": null
+   },
+   {
+    "name": "alloyscape-sandbox-pliny",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Shell",
+    "pushed": "2026-12-12T11:22:16Z",
+    "hf_target": null
+   },
+   {
+    "name": "alloyscape-sandbox-artifex",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:22:09Z",
+    "hf_target": null
+   },
+   {
+    "name": "aifor-science-protocol",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:22:01Z",
+    "hf_target": null
+   },
+   {
+    "name": "abstention-receipt-wall",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/abstention-receipt-wall",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:21:54Z",
+    "hf_target": "spaces/abstention-receipt-wall"
+   },
+   {
+    "name": "a11oy-factory",
+    "private": false,
+    "archived": false,
+    "homepage": "https://github.com/szl-holdings/a11oy",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T11:21:46Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-quant-witness",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T14:18:47Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-quant",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com/signals",
+    "lang": "JavaScript",
+    "pushed": "2026-12-13T18:31:20Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-holdings.github.io",
+    "private": false,
+    "archived": false,
+    "homepage": "https://holdings.a-11-oy.com",
+    "lang": "HTML",
+    "pushed": "2026-12-12T11:19:34Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-constellation",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-constellation",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:19:30Z",
+    "hf_target": "spaces/szl-constellation"
+   },
+   {
+    "name": "szl-build-env",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:19:26Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-asset-registry",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:19:22Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "nexus",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/nexus",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T11:19:18Z",
+    "hf_target": "spaces/nexus"
+   },
+   {
+    "name": "frontier-bench",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:19:14Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-doctrine",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T14:32:55Z",
+    "hf_target": null
+   },
+   {
+    "name": "ChaskaLLM",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:19:08Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-repo-template",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:17:42Z",
+    "hf_target": null
+   },
+   {
+    "name": "vertical-services",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/vertical-services",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:09:01Z",
+    "hf_target": "spaces/vertical-services"
+   },
+   {
+    "name": "the-grid",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/the-grid",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:08:53Z",
+    "hf_target": "spaces/the-grid"
+   },
+   {
+    "name": "szl-science-forum-corpus",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/datasets/SZLHOLDINGS/szl-science-forum-corpus",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:08:37Z",
+    "hf_target": "datasets/szl-science-forum-corpus"
+   },
+   {
+    "name": "szl-microscopy-pilot",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:08:12Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-command-lab",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T11:07:30Z",
+    "hf_target": "spaces/szl-command-lab"
+   },
+   {
+    "name": "sda",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "CSS",
+    "pushed": "2026-12-12T11:07:07Z",
+    "hf_target": null
+   },
+   {
+    "name": "qedrank-salad-port",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "",
+    "pushed": "2026-12-12T11:06:58Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "puriq-live",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:06:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "lip-core",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Rust",
+    "pushed": "2026-12-12T11:06:34Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "holographic-unify",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T11:06:26Z",
+    "hf_target": null
+   },
+   {
+    "name": "frontier-compass",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:06:18Z",
+    "hf_target": null
+   },
+   {
+    "name": "curation-atlas",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/curation-atlas",
+    "lang": "TypeScript",
+    "pushed": "2026-12-12T11:06:01Z",
+    "hf_target": "spaces/curation-atlas"
+   },
+   {
+    "name": "ayllu-hf-space",
+    "private": false,
+    "archived": false,
+    "homepage": "https://github.com/szl-holdings/ayllu",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:05:52Z",
+    "hf_target": null
+   },
+   {
+    "name": "ayllu",
+    "private": false,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/ayllu",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:05:45Z",
+    "hf_target": "spaces/ayllu"
+   },
+   {
+    "name": "anatomy",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "JavaScript",
+    "pushed": "2026-12-12T11:05:36Z",
+    "hf_target": null
+   },
+   {
+    "name": "acoustic-validation",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T11:05:28Z",
+    "hf_target": null
+   },
+   {
+    "name": "platform",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "TypeScript",
+    "pushed": "2026-12-13T19:22:39Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-estate-os",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-12T02:35:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "david-leads",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/david-leads",
+    "lang": "Python",
+    "pushed": "2026-12-12T02:14:16Z",
+    "hf_target": "spaces/david-leads"
+   },
+   {
+    "name": "szl-governed-norm",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-11T15:46:14Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-command-center",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-11T14:52:49Z",
+    "hf_target": null
+   },
+   {
+    "name": ".github",
+    "private": false,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "HTML",
+    "pushed": "2026-12-13T19:36:28Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-capability-ledger",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-10T00:17:37Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "agents-studio",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/agents-studio",
+    "lang": "Python",
+    "pushed": "2026-12-09T02:08:26Z",
+    "hf_target": "spaces/agents-studio"
+   },
+   {
+    "name": "terra-assurance",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/terra-assurance",
+    "lang": "",
+    "pushed": "2026-12-07T03:52:41Z",
+    "hf_target": "spaces/terra-assurance"
+   },
+   {
+    "name": "szl-router-control",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-router-control",
+    "lang": "",
+    "pushed": "2026-12-07T03:51:32Z",
+    "hf_target": "spaces/szl-router-control"
+   },
+   {
+    "name": "frontier-showcase",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/frontier-showcase",
+    "lang": "",
+    "pushed": "2026-12-07T03:51:10Z",
+    "hf_target": "spaces/frontier-showcase"
+   },
+   {
+    "name": "szl-brand-campaign",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-brand-campaign",
+    "lang": "",
+    "pushed": "2026-12-07T03:50:47Z",
+    "hf_target": "spaces/szl-brand-campaign"
+   },
+   {
+    "name": "szl-marketing-1-1",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-marketing-1-1",
+    "lang": "",
+    "pushed": "2026-12-07T03:50:42Z",
+    "hf_target": "spaces/szl-marketing-1-1"
+   },
+   {
+    "name": "szl-foundation-confirmation",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szl-foundation-confirmation",
+    "lang": "",
+    "pushed": "2026-12-07T03:50:36Z",
+    "hf_target": "spaces/szl-foundation-confirmation"
+   },
+   {
+    "name": "truth-router",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/truth-router",
+    "lang": "",
+    "pushed": "2026-12-07T03:50:31Z",
+    "hf_target": "spaces/truth-router"
+   },
+   {
+    "name": "szl-billing",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "TypeScript",
+    "pushed": "2026-12-06T23:54:11Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "alloyscape-sandbox-forge",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "HTML",
+    "pushed": "2026-12-06T23:52:13Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-attestation",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-08T03:06:04Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szlholdings-si",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/szlholdings-si",
+    "lang": "Python",
+    "pushed": "2026-12-04T17:16:10Z",
+    "hf_target": "spaces/szlholdings-si"
+   },
+   {
+    "name": "szl-live-eval",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-04T04:24:43Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-redteam",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-03T20:24:13Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-paskay",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-03T20:24:04Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "conformance-corpus",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-03T20:23:34Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-warehouse",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-02T01:32:04Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-hatun-conformance",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-01T12:19:41Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-tinkuy",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-01T12:19:31Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "alloyscape-estate-backup",
+    "private": true,
+    "archived": false,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-12-01T12:15:51Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-acoustic-research",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "",
+    "pushed": "2026-12-01T12:15:17Z",
+    "hf_target": null
+   },
+   {
+    "name": "release-gate-fixture",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-01T12:14:20Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-ops-runbook",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-12-13T19:06:03Z",
+    "hf_target": null
+   },
+   {
+    "name": "immune-lattice",
+    "private": false,
+    "archived": true,
+    "homepage": "",
+    "lang": "TypeScript",
+    "pushed": "2026-12-01T06:00:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "lambda-gate-holo",
+    "private": false,
+    "archived": true,
+    "homepage": "https://szlholdings-lambda-gate-holo.static.hf.space",
+    "lang": "Python",
+    "pushed": "2026-12-01T06:00:43Z",
+    "hf_target": null
+   },
+   {
+    "name": "governed-norm-holo",
+    "private": false,
+    "archived": true,
+    "homepage": "https://szlholdings-governed-norm-holo.static.hf.space",
+    "lang": "Python",
+    "pushed": "2026-12-01T06:00:36Z",
+    "hf_target": null
+   },
+   {
+    "name": "energy-attest-holo",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/energy-attest-holo",
+    "lang": "Python",
+    "pushed": "2026-12-01T06:00:29Z",
+    "hf_target": "spaces/energy-attest-holo"
+   },
+   {
+    "name": "receipt-chain-live",
+    "private": false,
+    "archived": true,
+    "homepage": "https://szlholdings-receipt-chain-live.static.hf.space",
+    "lang": "Python",
+    "pushed": "2026-12-01T06:00:22Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-provctl-live",
+    "private": false,
+    "archived": true,
+    "homepage": "https://szlholdings-szl-provctl-live.static.hf.space",
+    "lang": "Python",
+    "pushed": "2026-12-01T06:00:15Z",
+    "hf_target": null
+   },
+   {
+    "name": "cosmos",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/cosmos",
+    "lang": "JavaScript",
+    "pushed": "2026-12-01T04:59:59Z",
+    "hf_target": "spaces/cosmos"
+   },
+   {
+    "name": "khipu-pages",
+    "private": false,
+    "archived": true,
+    "homepage": "https://holdings.a-11-oy.com/khipu/",
+    "lang": "HTML",
+    "pushed": "2026-12-01T04:58:51Z",
+    "hf_target": null
+   },
+   {
+    "name": "fail-closed-governed-ai-services",
+    "private": false,
+    "archived": true,
+    "homepage": "",
+    "lang": "",
+    "pushed": "2026-12-01T04:58:47Z",
+    "hf_target": null
+   },
+   {
+    "name": "evidence-typed-formula-governance",
+    "private": false,
+    "archived": true,
+    "homepage": "",
+    "lang": "",
+    "pushed": "2026-12-01T04:58:43Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-hf-frontier",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-11-29T18:48:16Z",
+    "hf_target": null
+   },
+   {
+    "name": "pitch-collateral",
+    "private": true,
+    "archived": false,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-11-26T06:09:02Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-showcase",
+    "private": true,
+    "archived": false,
+    "homepage": "https://showcase.a-11-oy.com/",
+    "lang": "JavaScript",
+    "pushed": "2026-11-24T19:21:32Z",
+    "hf_target": null
+   },
+   {
+    "name": "a-11-oy.github.io",
+    "private": false,
+    "archived": true,
+    "homepage": "",
+    "lang": "JavaScript",
+    "pushed": "2026-11-17T20:07:35Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-kernels-live",
+    "private": false,
+    "archived": true,
+    "homepage": "https://szlholdings-szl-kernels-live.static.hf.space",
+    "lang": "Python",
+    "pushed": "2026-10-28T19:02:37Z",
+    "hf_target": null
+   },
+   {
+    "name": "ouroboros",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "TypeScript",
+    "pushed": "2026-10-28T19:02:23Z",
+    "hf_target": null
+   },
+   {
+    "name": "docs-site",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "JavaScript",
+    "pushed": "2026-10-28T19:01:59Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-uds-deployment",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a11oy.net",
+    "lang": "Shell",
+    "pushed": "2026-10-28T17:34:53Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-cookbook",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "TypeScript",
+    "pushed": "2026-08-31T01:32:26Z",
+    "hf_target": null
+   },
+   {
+    "name": "governed-inference-meter",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-08-30T13:35:31Z",
+    "hf_target": null
+   },
+   {
+    "name": "khipu-lab",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/spaces/SZLHOLDINGS/khipu-lab",
+    "lang": "TypeScript",
+    "pushed": "2026-08-29T17:20:40Z",
+    "hf_target": "spaces/khipu-lab"
+   },
+   {
+    "name": "szl-experiments",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-08-29T16:16:52Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-telemetry",
+    "private": false,
+    "archived": true,
+    "homepage": "https://huggingface.co/SZLHOLDINGS",
+    "lang": "Python",
+    "pushed": "2026-08-29T06:37:05Z",
+    "hf_target": "models"
+   },
+   {
+    "name": "szl-organ-integrity",
+    "private": false,
+    "archived": true,
+    "homepage": "https://szl-holdings.github.io/szl-organ-integrity/",
+    "lang": "HTML",
+    "pushed": "2026-08-29T03:11:59Z",
+    "hf_target": null
+   },
+   {
+    "name": "lean-kernel",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-08-28T04:49:20Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-fleet-overlay",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a11oy.net",
+    "lang": "Python",
+    "pushed": "2026-08-26T14:25:23Z",
+    "hf_target": null
+   },
+   {
+    "name": "developers",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "HTML",
+    "pushed": "2026-07-29T23:07:25Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-formula-ledger",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Python",
+    "pushed": "2026-07-22T03:31:12Z",
+    "hf_target": null
+   },
+   {
+    "name": "warhacker-demo",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a-11-oy.com",
+    "lang": "Shell",
+    "pushed": "2026-07-21T03:28:30Z",
+    "hf_target": null
+   },
+   {
+    "name": "szl-otel-mesh",
+    "private": false,
+    "archived": true,
+    "homepage": "https://a11oy.net",
+    "lang": "Python",
+    "pushed": "2026-07-17T15:11:02Z",
+    "hf_target": null
+   }
+  ]
+ },
+ "huggingface": {
+  "org": "SZLHOLDINGS",
+  "counts": {
+   "models": 234,
+   "datasets": 204,
+   "spaces": 92,
+   "kernels": 14
+  },
+  "models": [
+   {
+    "id": "SZLHOLDINGS/salad-flagship54-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-13T19:25:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/kimi-estate-ops",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-13T19:24:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-20261213",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-13T19:24:23.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/m_salad-chaski-frontier-9b-r62-amd1-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-13T19:19:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/wave-logs",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-13T19:08:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/m_salad-chaski-frontier-9b-r62-full-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-13T18:50:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ouroboros-r62-archive",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-13T17:01:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lane-g109-artifacts",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-13T16:30:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/A11OY-MINI",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T21:04:49.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r49",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r40",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/cosmos3-nano-vlm-forge-run2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r39dpo",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r39",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r38rs",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r35cei",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r34",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r35",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r37opc",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-frontier-r37opc-challenger-lora",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-specdecode",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:31.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-specdecode"
+   },
+   {
+    "id": "SZLHOLDINGS/salad-frontier-r33-challenger-lora",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r36",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/nemotron-evolved-r1-lora",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-frontier-9b-champion-r20shrink25-lora",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v3",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r33",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r30f",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r30e",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:26.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r30c",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:25.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r30d",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:25.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r20-shrink50",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r20-shrink25",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r29",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:23.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r27",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r28",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r26",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:21.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r22-merge",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:21.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r24",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:20.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r25",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:20.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r23",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r21",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r22",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r20",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:17.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19b",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-flagship55-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r17",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r18",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:19:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-r3-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:19:00.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski-r2-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:58.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski-5050-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/brain-navigator-r2-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/willay-r1-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/hamutaq-0p8b-y6-sft-localonly",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:44.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/hamutaq-0p8b-y3-sft-localonly",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:44.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/hamutaq-0p8b-y4-sft-localonly",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:43.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/hamutaq-0p8b-y5-sft-localonly",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:43.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/hamutaq-0p8b-y2-sft-localonly",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r16",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/WILLAY-estate-sft-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:39.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Qwen2.5-7B-Instruct-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:39.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Doctrine-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-DPO-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-estate-sft-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-sft-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl1-experimental-massed-20261104",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/Nemotron-Mini-4B-Instruct-st",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl1-experimental-estate-sft-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chakana-r1-candidate",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/KHIPU-R2-estate-sft-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r15",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/finance-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/counsel-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/sentra-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lyte-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/killinchu-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/terra-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r14",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-khipu-kernels",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:25.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-governed-norm",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:24.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-governed-norm"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-khipu",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:24.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-khipu"
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-v19-substrate",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-inference-meter",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:22.000Z",
+    "github_repo": null,
+    "name_match_repo": "governed-inference-meter"
+   },
+   {
+    "id": "SZLHOLDINGS/WILLAY",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:21.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ReceiptAgent-Nano",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:20.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/TinyKhipu-Nano",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:20.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/MiniEmbed-Nano",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/Moons-Nano",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/KHIPU-R2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Triage-0.8B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:17.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-kernels",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:17.000Z",
+    "github_repo": "szl-kernels",
+    "name_match_repo": "szl-kernels"
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-MiniEmbed-0.8B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Measurement-Honesty-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Puzzle-Reasoner-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Acoustic-Governance-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Lean-Invariants-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Creative-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-ScienceQA-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Paper-Reader-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Ouroboros-Auditor-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Doctrine-Abstain-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Math-Honesty-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Quant-Research-1.7B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/counsel-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-governed-grounded-0p8b-p1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lyte-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/finance-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/sentra-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/terra-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/killinchu-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-4b-narrow1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-narrow1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-best-khipu-r4",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:02.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r9",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r11",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T16:18:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-khipu-scholar-4b-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:18:00.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-governed-distill-27b-qlora-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:59.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-4b-op1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:58.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-v3",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:57.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-serve-mistral1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-serve-llama1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-v1b",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-axiom-invariants-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:53.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-code-r1-candidate",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-x402-frontier-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen25-1.5b-experimental-20261104",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-candidate",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski-r4",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:49.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-r3",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:47.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/brain-navigator-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:46.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski-5050",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:44.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-abstain",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/chaski",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/willay-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-abstain-retrain-1.5b-r2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:39.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Khipu-1.5B-GGUF",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Khipu-1.5B",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:35.000Z",
+    "github_repo": "szl-khipu",
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZL-Forge-1.5B-ReceiptAgent",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T16:17:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-flagship55-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T15:01:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-54-doctrine-math-r1-candidate",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T02:24:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/storage-probe-public",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:52:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/storage-probe-private",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r20-shrink25-eval",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r20-shrink50-eval",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r20-reval1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-train-puzzles-1p5b-v3",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-r2-lakebuild",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-train-puzzles-1p5b-v2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-eval-r2a-puzzles-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-train-puzzles-r2a-05b-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-train-puzzles-1p5b-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-r1-lip-infer",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc3",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-train-puzzles-7b-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:52:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-patternagent-qwen35-0.8b-m1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-posthoc1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:52:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-qlora-smoke-7b-v1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:58.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19smoke",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ChaskaLLM",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:51.000Z",
+    "github_repo": null,
+    "name_match_repo": "chaskallm"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v3-salad-r1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:49.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/w27z-heavy-boot-canary-m2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/w27z-heavy-boot-canary-m1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:47.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/w27z-egress-probe-m1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ou30-seed-qw35b-r1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:44.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ou30-seed-ra-15b-r1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ou30-seed-ra-v2m-r1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/Chaski-Qwen35-0.8B-ou30",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ou30-seed-ra-v2-r1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/oac-ops-health-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ou30-seed-ra-v3-r1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/oac-system-health-v1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ChaskiR2-Qwen35-0.8B-ou30",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/Chaski5050-Qwen35-0.8B-ou30",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ChaskiR4-Qwen35-0.8B-ou30",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/anatomy-tutor-r1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/Willay-Qwen25-0.5B-ou30",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/paskay-p1-runs",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:25.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3c",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2-merged",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:21.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ReceiptAgent-Qwen35-0.8B-v3",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/Khipu-Nano-v2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ReceiptAgent-Nano-v2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:51:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora-study5",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-triage-qwen3.5-0.8b-lora",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-provctl",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:08.000Z",
+    "github_repo": "szl-provctl",
+    "name_match_repo": "szl-provctl"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receipt-attn",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:06.000Z",
+    "github_repo": "szl-receipt-attn",
+    "name_match_repo": "szl-receipt-attn"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-nemo",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:05.000Z",
+    "github_repo": "szl-nemo",
+    "name_match_repo": "szl-nemo"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-maskmod",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:03.000Z",
+    "github_repo": "szl-maskmod",
+    "name_match_repo": "szl-maskmod"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ouroboros",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:02.000Z",
+    "github_repo": "szl-ouroboros",
+    "name_match_repo": "szl-ouroboros"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-lambda-gate",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:51:00.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-lambda-gate"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-invariants",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:59.000Z",
+    "github_repo": "szl-invariants",
+    "name_match_repo": "szl-invariants"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-govsign",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:58.000Z",
+    "github_repo": "szl-govsign",
+    "name_match_repo": "szl-govsign"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-formulas",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:55.000Z",
+    "github_repo": "szl-formulas",
+    "name_match_repo": "szl-formulas"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-energy-attest",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:53.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-energy-attest"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-blocked",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:52.000Z",
+    "github_repo": "szl-blocked",
+    "name_match_repo": "szl-blocked"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-block-kv",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:51.000Z",
+    "github_repo": "szl-block-kv",
+    "name_match_repo": "szl-block-kv"
+   },
+   {
+    "id": "SZLHOLDINGS/YARQA-ATTN",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:48.000Z",
+    "github_repo": "YARQA-ATTN",
+    "name_match_repo": "yarqa-attn"
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r13",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r12",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:43.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r3",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1-r2",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:39.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-scratch-frontier-canary-r4",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:38.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-ouro-l13b",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-frontier-9b-op1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:35.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-chaski-r4-mix1",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-ouro-l18",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-ouro-l17",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-ouro-l16",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-ouro-l15",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-ouro-l12",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:26.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-flagship54-v2",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:50:25.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-ring-serve-gemma1",
+    "kind": "models",
+    "private": true,
+    "updated": "2026-12-12T00:50:23.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-infra-bins",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-12T00:36:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receiptagent-qwen35-0.8b-v2-merged",
+    "kind": "models",
+    "private": false,
+    "updated": "2026-12-01T11:22:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   }
+  ],
+  "datasets": [
+   {
+    "id": "SZLHOLDINGS/wave-logs",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-13T19:47:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/wink-observatory-data",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-13T19:47:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-state",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-13T19:47:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/killinchu-osint-corpus",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-13T19:45:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/commander-bridge",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-13T19:44:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/readiness-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-13T19:41:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-54-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-13T19:21:11.000Z",
+    "github_repo": "frontier-54-runs",
+    "name_match_repo": "frontier-54-runs"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-evidence",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-13T18:30:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/premise-boundary-train-v2-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-13T17:20:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/david-leads-data",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-13T06:19:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-chaski-heldout-results-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-13T03:42:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-covenant",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T21:35:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-55-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T21:04:31.000Z",
+    "github_repo": "frontier-55-runs",
+    "name_match_repo": "frontier-55-runs"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-solvability-margins",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:17:33.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-solvability-margins"
+   },
+   {
+    "id": "SZLHOLDINGS/lutar-lean",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:17:02.000Z",
+    "github_repo": null,
+    "name_match_repo": "lutar-lean"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-receipts-holo",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:16:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-evidence-schemas",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:16:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-negative-results-2026-12",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:16:00.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ai-mindmeld-study",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-second-brain-holo-card",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/estate-receipts-index",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-scholars-sft-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/stack400-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-agentic-reflex-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:26.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/rag-corpus-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:15:25.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-grounded-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:14:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-distill-v4-calib",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:14:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-openprob-mix-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:13:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-open-problems-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:13:53.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-distill-abstention-v3-calib",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:13:23.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/cram-sudoku-extreme-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/distill-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-yachay-research-v0",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/training-ledger",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-heritage-eval-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/proving-ground-54h-mesh",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:49.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/materials-frontier-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-54-v2-receipts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-distill-abstention-v2-sft",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:12:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-rewards",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:11:47.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/w29-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:11:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/cram-sudoku-extreme",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:11:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/certified-puzzles-frontier-bank-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:11:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/flagship55-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:11:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ring-curriculum-v3",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:11:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-mix-v6-rebalanced",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:10:44.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vgl-sft-certified-puzzles-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:10:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ring-ouro-curriculum-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:10:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-scholar-eval-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:09:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-structure-eval-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:09:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-structure-sft-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:09:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/muhu-methodology-sft-v3",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lutar-axioms-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-structure-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-scholars-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-scholars-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-scholar-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-v2-abstention-curriculum",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/muhu-methodology-sft-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/axiom-invariant-corpus-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/axiom-invariants-sft-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ring-curriculum-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/estate-telemetry",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:08:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ring-curriculum-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:07:34.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-distill-abstention-v1-sft",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:07:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vgl-triang-20261116",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:07:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/unified-corpus-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:07:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-distill-abstention-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:07:02.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lean-math-sft-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:06:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vgl-sweep-cd-20261116",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:06:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vgl-repro-cd-20261116",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:06:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vgl-sweep-ga-20261116",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:05:59.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vgl-repro-ga-20261116",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:05:58.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/unified-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:05:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/absrl-reward-pool-v2-1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:04:57.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/absrl-doubt-claude-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:04:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/world-science-sft-api-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:04:26.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/acoustic-governance-sft-api-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:03:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/estate-release-cards",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:03:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/axiom-invariants-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:03:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/absrl-reward-pool-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:03:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/killinchu-osint-sft-api-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:02:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/creativity-sft-api-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:02:53.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/axiom-invariant-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:02:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/physics-tutor-sft-api-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:01:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/clinical-abstention-sft-api-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:01:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/clinical-abstention-sft-api-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:01:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/x402-protocol-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:01:20.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/provenance-native-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:00:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-mix-v5-all-estates",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T16:00:19.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/absrl-reward-squad2-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:59:49.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lean-math-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:59:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-x402-seller-card",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:58:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/receipt-of-doubt-math-unanswerables-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:58:47.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/clinical-abstention-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:58:17.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/sorry-discharge-challenges-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:57:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lean-proof-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:57:17.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v4",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:56:47.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/measurement-honesty-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:56:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/quant-curriculum-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:56:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/mesh-liveness",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:55:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/physics-curriculum-train",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:55:44.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/abstention-curriculum-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:55:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/brain-synthesized-corpus",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:55:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/physics-bench-micro",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:55:13.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/prime-principle",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:55:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/creativity-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/kamachikuna",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/papers-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/world-science-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/formula-proving-ground",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/verticals-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lean-invariants-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-code-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/estate-graph",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:54:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/cookie-dpo-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/abstention-doctrine-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-distill-4b-sft-v3-topup",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-papers-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-distill-4b-sft-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-distill-4b-sft-v3",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-distill-4b-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:53:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-distill-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:52:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v3",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:52:33.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ancient-math-reasoning-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:52:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/reasoning-puzzles-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:52:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/free-energy-reasoning-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:52:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/high-value-systems-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:52:00.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/specialized-domains-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:59.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/anatomy-brain-datasets-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:59.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-quant-abstention-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:58.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/doctrine-abstention-dpo-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:57.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/estate-knowledge-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:57.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/model-eval-receipts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/doctrine-corpus-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:51:26.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/doctrine-abstention-dpo-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:50:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-sft-mix-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:50:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-sft-mix-v2",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:50:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/kernel-receipt-regression-attn-maskmod-blockkv-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:50:23.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-skills-ci-evidence",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:50:22.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-second-brain-frontier-candidates",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:49:52.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-science-forum-corpus",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:49:21.000Z",
+    "github_repo": "szl-science-forum-corpus",
+    "name_match_repo": "szl-science-forum-corpus"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-marketing-factbase",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:48:51.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-evaluation-receipts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:48:50.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/oac-clinical-transport-observability-synthetic",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:48:49.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-estate-graph",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:48:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/release-assets",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:47:48.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/model-bom",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:46:47.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/receipted-unsloth",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:46:46.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-training-receipts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:46:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-agent-bench",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:46:44.000Z",
+    "github_repo": null,
+    "name_match_repo": "governed-agent-bench"
+   },
+   {
+    "id": "SZLHOLDINGS/test-results",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:46:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-quant-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:45:43.000Z",
+    "github_repo": "szl-gpu-bridge",
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-second-brain-inrepo",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:45:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-1-doctrine-sft",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:45:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/alloy-sovereign-eval-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:44:41.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/energy-attested-runs",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:44:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-receipts-bench",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:44:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/legacy-archive",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:44:08.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-lake",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:37.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-lake"
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-verifiable-corpus",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/uds-bundles-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/k-verify-benchmark-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/yuyay-v3-axis-labels-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/doctrine-v10-v11",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:04.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/canonical-formulas-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/thesis-corpus-v18",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:03.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lean-proofs-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:02.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/rag-corpus-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:43:01.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lean-theorem-tree",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:42:30.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/thesis-formula-index",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:42:00.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/anatomy-alive-harness",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:41:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-artifacts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:40:58.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/ouroboros-arxiv-preprint",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:40:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/why-we-lead",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:40:27.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/SZLHOLDINGS",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:39:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-org-infra",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:39:55.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/uds-spans-receipts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:39:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/uds-governance-receipts",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:39:24.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/thesis-v18-formal-verification",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T15:38:54.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-artifacts",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:27:16.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/reasoning-puzzles-sft-v2",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:27:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-eval-go32-puzzles-strict-v1",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:27:15.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-eval-r2a-puzzles-strict-v1",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:27:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-eval-go28-puzzles-strict-v1",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:27:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/lutar-sorry-tasks-v1",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:26:43.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-heldout-rotation-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:26:42.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-runs",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:26:12.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-structure-sft-v3",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:26:11.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/puriq-market-data",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:26:10.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-seismic-review-state",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:26:09.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vault-artifacts",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T15:25:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-eval-harness-contamination-fixtures",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T01:14:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-armor-deterministic-null-fixtures",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T01:14:14.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/salad-lpb117-smoke",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T01:13:05.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-openprob-mix-v2",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:11:28.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/vidal-handoff-20261129",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:10:56.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/evalten-results-20261129",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:10:18.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/nan-navigator-sft-v1-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:09:53.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/rikchaq-embed-pairs-v1-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:09:40.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-code-sft-v1-q6-split-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:09:39.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-chaski-heldout-private",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:09:07.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-private-fleet-curricula",
+    "kind": "datasets",
+    "private": true,
+    "updated": "2026-12-12T01:09:06.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/acoustic-governance-sft-v1",
+    "kind": "datasets",
+    "private": false,
+    "updated": "2026-12-12T00:47:45.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   }
+  ],
+  "spaces": [
+   {
+    "id": "SZLHOLDINGS/szl-cosmos-holo",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T19:48:54.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-cosmos-holo"
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T19:28:39.000Z",
+    "github_repo": null,
+    "name_match_repo": "a11oy"
+   },
+   {
+    "id": "SZLHOLDINGS/gate-replay",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T19:06:32.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/killinchu",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T11:26:53.000Z",
+    "github_repo": null,
+    "name_match_repo": "killinchu"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T04:48:45.000Z",
+    "github_repo": "szl-frontier",
+    "name_match_repo": "szl-frontier"
+   },
+   {
+    "id": "SZLHOLDINGS/anatomy",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T04:28:34.000Z",
+    "github_repo": null,
+    "name_match_repo": "anatomy"
+   },
+   {
+    "id": "SZLHOLDINGS/lyte",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-13T00:29:11.000Z",
+    "github_repo": "lyte",
+    "name_match_repo": "lyte"
+   },
+   {
+    "id": "SZLHOLDINGS/finance",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T21:43:47.000Z",
+    "github_repo": "finance",
+    "name_match_repo": "finance"
+   },
+   {
+    "id": "SZLHOLDINGS/counsel",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T21:43:25.000Z",
+    "github_repo": "counsel",
+    "name_match_repo": "counsel"
+   },
+   {
+    "id": "SZLHOLDINGS/terra",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T21:43:04.000Z",
+    "github_repo": "terra",
+    "name_match_repo": "terra"
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-proof-loom",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T21:34:36.000Z",
+    "github_repo": "khipu-proof-loom",
+    "name_match_repo": "khipu-proof-loom"
+   },
+   {
+    "id": "SZLHOLDINGS/yarqa",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T21:05:16.000Z",
+    "github_repo": null,
+    "name_match_repo": "yarqa"
+   },
+   {
+    "id": "SZLHOLDINGS/rosie",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:39.000Z",
+    "github_repo": "rosie",
+    "name_match_repo": "rosie"
+   },
+   {
+    "id": "SZLHOLDINGS/amaru",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:38.000Z",
+    "github_repo": "amaru",
+    "name_match_repo": "amaru"
+   },
+   {
+    "id": "SZLHOLDINGS/trace-receipts",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/commander-bridge",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:37.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/leanproof-heatmap",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:36.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/abstention-receipt-wall",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:35.000Z",
+    "github_repo": "abstention-receipt-wall",
+    "name_match_repo": "abstention-receipt-wall"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-pref-arena-private",
+    "kind": "spaces",
+    "private": true,
+    "updated": "2026-12-12T16:20:34.000Z",
+    "github_repo": "szl-pref-arena-private",
+    "name_match_repo": "szl-pref-arena-private"
+   },
+   {
+    "id": "SZLHOLDINGS/training-ledger-explorer",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:33.000Z",
+    "github_repo": "training-ledger-explorer",
+    "name_match_repo": "training-ledger-explorer"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receipt-constellation",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:33.000Z",
+    "github_repo": "szl-receipt-constellation",
+    "name_match_repo": "szl-receipt-constellation"
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-yachay",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:32.000Z",
+    "github_repo": "khipu-yachay",
+    "name_match_repo": "khipu-yachay"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-cram-demo",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:31.000Z",
+    "github_repo": "szl-cram-demo",
+    "name_match_repo": "szl-cram-demo"
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-console",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:31.000Z",
+    "github_repo": "frontier-console",
+    "name_match_repo": "frontier-console"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-command-center",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:30.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-command-center"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-muhu-frontier",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:29.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-muhu-frontier"
+   },
+   {
+    "id": "SZLHOLDINGS/wink-observatory",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:28.000Z",
+    "github_repo": null,
+    "name_match_repo": "wink-observatory"
+   },
+   {
+    "id": "SZLHOLDINGS/estate-holo",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:27.000Z",
+    "github_repo": "estate-holo",
+    "name_match_repo": "estate-holo"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-provenance-pitch",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:26.000Z",
+    "github_repo": "szl-provenance-pitch",
+    "name_match_repo": "szl-provenance-pitch"
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-hologram",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:25.000Z",
+    "github_repo": "khipu-hologram",
+    "name_match_repo": "khipu-hologram"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-energy-ledger",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:25.000Z",
+    "github_repo": "szl-energy-ledger",
+    "name_match_repo": "szl-energy-ledger"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-marketing",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:24.000Z",
+    "github_repo": "szl-marketing",
+    "name_match_repo": "szl-marketing"
+   },
+   {
+    "id": "SZLHOLDINGS/khipu-playground",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:23.000Z",
+    "github_repo": "khipu-playground",
+    "name_match_repo": "khipu-playground"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-dream-architect",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:22.000Z",
+    "github_repo": "szl-dream-architect",
+    "name_match_repo": "szl-dream-architect"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-receipts-chain",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:22.000Z",
+    "github_repo": "szl-receipts-chain",
+    "name_match_repo": "szl-receipts-chain"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-research-council",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:21.000Z",
+    "github_repo": "szl-research-council",
+    "name_match_repo": "szl-research-council"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-cyber-shield",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:20.000Z",
+    "github_repo": "szl-cyber-shield",
+    "name_match_repo": "szl-cyber-shield"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-chief-engineer",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:19.000Z",
+    "github_repo": "szl-chief-engineer",
+    "name_match_repo": "szl-chief-engineer"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-infra-warden",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:19.000Z",
+    "github_repo": "szl-infra-warden",
+    "name_match_repo": "szl-infra-warden"
+   },
+   {
+    "id": "SZLHOLDINGS/estate-gardener",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:18.000Z",
+    "github_repo": "estate-gardener",
+    "name_match_repo": "estate-gardener"
+   },
+   {
+    "id": "SZLHOLDINGS/eternal-auditor",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:17.000Z",
+    "github_repo": "eternal-auditor",
+    "name_match_repo": "eternal-auditor"
+   },
+   {
+    "id": "SZLHOLDINGS/truth-router",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:16.000Z",
+    "github_repo": "truth-router",
+    "name_match_repo": "truth-router"
+   },
+   {
+    "id": "SZLHOLDINGS/frontier-showcase",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:16.000Z",
+    "github_repo": "frontier-showcase",
+    "name_match_repo": "frontier-showcase"
+   },
+   {
+    "id": "SZLHOLDINGS/living-anatomy",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:15.000Z",
+    "github_repo": "living-anatomy",
+    "name_match_repo": "living-anatomy"
+   },
+   {
+    "id": "SZLHOLDINGS/measured-honesty-census",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:14.000Z",
+    "github_repo": "measured-honesty-census",
+    "name_match_repo": "measured-honesty-census"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-energy-hologram",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:13.000Z",
+    "github_repo": "szl-energy-hologram",
+    "name_match_repo": "szl-energy-hologram"
+   },
+   {
+    "id": "SZLHOLDINGS/szlholdings-si",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:13.000Z",
+    "github_repo": "szlholdings-si",
+    "name_match_repo": "szlholdings-si"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-frontier-deck",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:12.000Z",
+    "github_repo": "szl-frontier-deck",
+    "name_match_repo": "szl-frontier-deck"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-second-brain",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:11.000Z",
+    "github_repo": "szl-second-brain",
+    "name_match_repo": "szl-second-brain"
+   },
+   {
+    "id": "SZLHOLDINGS/newton-trust-upgrade",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:11.000Z",
+    "github_repo": "newton-trust-upgrade",
+    "name_match_repo": "newton-trust-upgrade"
+   },
+   {
+    "id": "SZLHOLDINGS/curation-atlas",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:10.000Z",
+    "github_repo": "curation-atlas",
+    "name_match_repo": "curation-atlas"
+   },
+   {
+    "id": "SZLHOLDINGS/agents-studio",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:09.000Z",
+    "github_repo": "agents-studio",
+    "name_match_repo": "agents-studio"
+   },
+   {
+    "id": "SZLHOLDINGS/nexus",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:08.000Z",
+    "github_repo": "nexus",
+    "name_match_repo": "nexus"
+   },
+   {
+    "id": "SZLHOLDINGS/governed-agent-bench",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:08.000Z",
+    "github_repo": "governed-agent-bench",
+    "name_match_repo": "governed-agent-bench"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-seismic-review",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:07.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-seismic-review"
+   },
+   {
+    "id": "SZLHOLDINGS/governed-receipt-verifier",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:06.000Z",
+    "github_repo": "governed-receipt-verifier",
+    "name_match_repo": "governed-receipt-verifier"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-brand-campaign",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:05.000Z",
+    "github_repo": "szl-brand-campaign",
+    "name_match_repo": "szl-brand-campaign"
+   },
+   {
+    "id": "SZLHOLDINGS/foundation-confirmation-v2",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:05.000Z",
+    "github_repo": "foundation-confirmation-v2",
+    "name_match_repo": "foundation-confirmation-v2"
+   },
+   {
+    "id": "SZLHOLDINGS/gdw-frontier",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:04.000Z",
+    "github_repo": "gdw-frontier",
+    "name_match_repo": "gdw-frontier"
+   },
+   {
+    "id": "SZLHOLDINGS/prove-it",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:03.000Z",
+    "github_repo": "prove-it",
+    "name_match_repo": "prove-it"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-marketing-1-1",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:02.000Z",
+    "github_repo": "szl-marketing-1-1",
+    "name_match_repo": "szl-marketing-1-1"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-typesafe-triage",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:01.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-typesafe-triage"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-foundation-confirmation",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:01.000Z",
+    "github_repo": "szl-foundation-confirmation",
+    "name_match_repo": "szl-foundation-confirmation"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-bench-suite",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:20:00.000Z",
+    "github_repo": "szl-bench-suite",
+    "name_match_repo": "szl-bench-suite"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-forge-lab",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:59.000Z",
+    "github_repo": "szl-forge-lab",
+    "name_match_repo": "szl-forge-lab"
+   },
+   {
+    "id": "SZLHOLDINGS/oac-system-health-lab",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:59.000Z",
+    "github_repo": "oac-system-health-lab",
+    "name_match_repo": "oac-system-health-lab"
+   },
+   {
+    "id": "SZLHOLDINGS/the-grid",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:58.000Z",
+    "github_repo": "the-grid",
+    "name_match_repo": "the-grid"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-constellation-staging",
+    "kind": "spaces",
+    "private": true,
+    "updated": "2026-12-12T16:19:57.000Z",
+    "github_repo": "szl-constellation-staging",
+    "name_match_repo": "szl-constellation-staging"
+   },
+   {
+    "id": "SZLHOLDINGS/llm-router-live",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:56.000Z",
+    "github_repo": "llm-router-live",
+    "name_match_repo": "llm-router-live"
+   },
+   {
+    "id": "SZLHOLDINGS/holographic-unify",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:55.000Z",
+    "github_repo": null,
+    "name_match_repo": "holographic-unify"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-atelier",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:54.000Z",
+    "github_repo": "szl-atelier",
+    "name_match_repo": "szl-atelier"
+   },
+   {
+    "id": "SZLHOLDINGS/a11oy-factory",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:54.000Z",
+    "github_repo": null,
+    "name_match_repo": "a11oy-factory"
+   },
+   {
+    "id": "SZLHOLDINGS/ayllu",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:53.000Z",
+    "github_repo": "ayllu",
+    "name_match_repo": "ayllu"
+   },
+   {
+    "id": "SZLHOLDINGS/immune-lattice",
+    "kind": "spaces",
+    "private": true,
+    "updated": "2026-12-12T16:19:52.000Z",
+    "github_repo": null,
+    "name_match_repo": "immune-lattice"
+   },
+   {
+    "id": "SZLHOLDINGS/immune",
+    "kind": "spaces",
+    "private": true,
+    "updated": "2026-12-12T16:19:52.000Z",
+    "github_repo": null,
+    "name_match_repo": "immune"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-model-inference-lab",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:51.000Z",
+    "github_repo": "szl-model-inference-lab",
+    "name_match_repo": "szl-model-inference-lab"
+   },
+   {
+    "id": "SZLHOLDINGS/counsel-assurance",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:50.000Z",
+    "github_repo": "counsel-assurance",
+    "name_match_repo": "counsel-assurance"
+   },
+   {
+    "id": "SZLHOLDINGS/terra-assurance",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:49.000Z",
+    "github_repo": "terra-assurance",
+    "name_match_repo": "terra-assurance"
+   },
+   {
+    "id": "SZLHOLDINGS/puriq-markets",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:49.000Z",
+    "github_repo": "puriq-markets",
+    "name_match_repo": "puriq-markets"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-constellation",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:48.000Z",
+    "github_repo": "szl-constellation",
+    "name_match_repo": "szl-constellation"
+   },
+   {
+    "id": "SZLHOLDINGS/david-leads",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:47.000Z",
+    "github_repo": "david-leads",
+    "name_match_repo": "david-leads"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-command-lab",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:46.000Z",
+    "github_repo": "szl-command-lab",
+    "name_match_repo": "szl-command-lab"
+   },
+   {
+    "id": "SZLHOLDINGS/vertical-services",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:45.000Z",
+    "github_repo": "vertical-services",
+    "name_match_repo": "vertical-services"
+   },
+   {
+    "id": "SZLHOLDINGS/sentra",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:42.000Z",
+    "github_repo": "sentra",
+    "name_match_repo": "sentra"
+   },
+   {
+    "id": "SZLHOLDINGS/README",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T16:19:39.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-khipu",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T11:36:27.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-khipu"
+   },
+   {
+    "id": "SZLHOLDINGS/estate-ops-dashboard",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T00:55:31.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/estate-release-heatmap",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T00:55:29.000Z",
+    "github_repo": null,
+    "name_match_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-cosmos",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T00:55:28.000Z",
+    "github_repo": "szl-cosmos",
+    "name_match_repo": "szl-cosmos"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-science-gate-studio",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T00:55:24.000Z",
+    "github_repo": "szl-science-gate-studio",
+    "name_match_repo": "szl-science-gate-studio"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-router-control",
+    "kind": "spaces",
+    "private": false,
+    "updated": "2026-12-12T00:55:23.000Z",
+    "github_repo": "szl-router-control",
+    "name_match_repo": "szl-router-control"
+   },
+   {
+    "id": "SZLHOLDINGS/szl-safe-stack",
+    "kind": "spaces",
+    "private": true,
+    "updated": "2026-12-12T00:55:20.000Z",
+    "github_repo": null,
+    "name_match_repo": "szl-safe-stack"
+   }
+  ],
+  "kernels": [
+   {
+    "id": "SZLHOLDINGS/szl-govsign",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-kernels",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-lambda-gate",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-governed-norm",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/governed-inference-meter",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-blocked",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-provctl",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-invariants",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-ouroboros",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-formulas",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-maskmod",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-block-kv",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/szl-rec\neipt-attn",
+    "kind": "kernels",
+    "github_repo": null
+   },
+   {
+    "id": "SZLHOLDINGS/YARQA-ATTN",
+    "kind": "kernels",
+    "github_repo": null
+   }
+  ]
+ },
+ "alignment": {
+  "repos_with_specific_hf_target": 91,
+  "repos_with_org_level_target": 26,
+  "repos_without_homepage": 13,
+  "unreferenced_public_models": 120,
+  "unreferenced_public_datasets": 170,
+  "unreferenced_spaces": 7
+ },
+ "unreferenced_public_models": [
+  "kimi-estate-ops",
+  "szl-frontier-20261213",
+  "wave-logs",
+  "A11OY-MINI",
+  "salad-chaski-frontier-9b-op1-r40",
+  "cosmos3-nano-vlm-forge-run2",
+  "salad-chaski-frontier-9b-op1-r39dpo",
+  "salad-chaski-frontier-9b-op1-r39",
+  "salad-chaski-frontier-9b-op1-r38rs",
+  "salad-chaski-frontier-9b-op1-r35cei",
+  "salad-chaski-frontier-9b-op1-r34",
+  "salad-chaski-frontier-9b-op1-r35",
+  "salad-chaski-frontier-9b-op1-r37opc",
+  "salad-frontier-r37opc-challenger-lora",
+  "salad-frontier-r33-challenger-lora",
+  "salad-chaski-frontier-9b-op1-r36",
+  "nemotron-evolved-r1-lora",
+  "salad-frontier-9b-champion-r20shrink25-lora",
+  "SZL-Nemotron-Mini-4B-Estate-v3",
+  "salad-chaski-frontier-9b-op1-r19",
+  "salad-flagship55-v2",
+  "szl-receiptagent-qwen35-0.8b-v3-GGUF",
+  "szl-receiptagent-qwen35-0.8b-v2-merged-GGUF",
+  "SZL-Forge-1.5B-ReceiptAgent-GGUF",
+  "khipu-abstain-retrain-1.5b-r2-GGUF",
+  "khipu-r3-GGUF",
+  "chaski-r2-GGUF",
+  "chaski-5050-GGUF",
+  "chaski-GGUF",
+  "brain-navigator-r2-GGUF",
+  "willay-r1-GGUF",
+  "WILLAY-estate-sft-v1",
+  "SZL-Qwen2.5-7B-Instruct-GGUF",
+  "SZL-Nemotron-Mini-4B-Estate-DPO-v2",
+  "SZL-Nemotron-Mini-4B-Estate-v1",
+  "SZL-Nemotron-Mini-4B-Doctrine-v1",
+  "SZL-Nemotron-Mini-4B-Estate-DPO-v1",
+  "SZL-Khipu-1.5B-estate-sft-v1",
+  "SZL-Khipu-1.5B-sft-v2",
+  "SZL-Forge-1.5B-ReceiptAgent-estate-sft-v1",
+  "Nemotron-Mini-4B-Instruct-st",
+  "KHIPU-R2-estate-sft-v1",
+  "finance-r2",
+  "counsel-r2",
+  "sentra-r2",
+  "lyte-r2",
+  "killinchu-r2",
+  "a11oy-r2",
+  "terra-r2",
+  "szl-khipu-kernels",
+  "a11oy-v19-substrate",
+  "WILLAY",
+  "ReceiptAgent-Nano",
+  "TinyKhipu-Nano",
+  "MiniEmbed-Nano",
+  "Moons-Nano",
+  "KHIPU-R2",
+  "SZL-Triage-0.8B",
+  "SZL-MiniEmbed-0.8B",
+  "SZL-Measurement-Honesty-1.7B",
+  "SZL-Puzzle-Reasoner-1.7B",
+  "SZL-Acoustic-Governance-1.7B",
+  "SZL-Lean-Invariants-1.7B",
+  "SZL-Creative-1.7B",
+  "SZL-ScienceQA-1.7B",
+  "SZL-Paper-Reader-1.7B",
+  "SZL-Ouroboros-Auditor-1.7B",
+  "SZL-Doctrine-Abstain-1.7B",
+  "SZL-Math-Honesty-1.7B",
+  "SZL-Quant-Research-1.7B",
+  "counsel-r1",
+  "lyte-r1",
+  "finance-r1",
+  "sentra-r1",
+  "terra-r1",
+  "killinchu-r1",
+  "a11oy-r1",
+  "salad-chaski-frontier-4b-narrow1",
+  "salad-chaski-frontier-9b-narrow1",
+  "salad-best-khipu-r4",
+  "salad-chaski-frontier-9b-op1-r9",
+  "salad-khipu-scholar-4b-v2",
+  "salad-governed-distill-27b-qlora-r1",
+  "salad-chaski-frontier-4b-op1",
+  "salad-ring-v3",
+  "salad-ring-serve-mistral1",
+  "salad-ring-v2",
+  "salad-ring-serve-llama1",
+  "salad-ring-v1",
+  "salad-ring-v1b",
+  "salad-axiom-invariants-r2",
+  "a11oy-code-r1-candidate",
+  "salad-x402-frontier-v1",
+  "szl-receiptagent-qwen35-0.8b-v3-nemo-candidate",
+  "szl-receiptagent-qwen25-1.5b-experimental-20261104",
+  "szl-receiptagent-qwen35-0.8b-v3-candidate",
+  "chaski-r4",
+  "khipu-r3",
+  "szl-receiptagent-qwen35-0.8b-v3",
+  "brain-navigator-r2",
+  "chaski-r2",
+  "chaski-5050",
+  "SZL-Khipu-1.5B-abstain",
+  "chaski",
+  "willay-r1",
+  "khipu-abstain-retrain-1.5b-r2",
+  "szl-receiptagent-qwen35-0.8b-v2",
+  "SZL-Khipu-1.5B-GGUF",
+  "SZL-Forge-1.5B-ReceiptAgent",
+  "storage-probe-public",
+  "szl-train-puzzles-7b-v1",
+  "oac-ops-health-v2",
+  "oac-system-health-v1",
+  "anatomy-tutor-r1",
+  "szl-triage-qwen3.5-0.8b-lora-study5",
+  "szl-triage-qwen3.5-0.8b-lora",
+  "salad-chaski-r4-mix1",
+  "salad-flagship54-v2",
+  "szl-infra-bins",
+  "szl-receiptagent-qwen35-0.8b-v2-merged"
+ ],
+ "unreferenced_public_datasets": [
+  "wink-observatory-data",
+  "killinchu-osint-corpus",
+  "commander-bridge",
+  "readiness-runs",
+  "szl-frontier-covenant",
+  "szl-frontier-receipts-holo",
+  "szl-evidence-schemas",
+  "frontier-negative-results-2026-12",
+  "ai-mindmeld-study",
+  "szl-second-brain-holo-card",
+  "estate-receipts-index",
+  "khipu-scholars-sft-v2",
+  "stack400-runs",
+  "szl-agentic-reflex-v1",
+  "rag-corpus-v2",
+  "governed-grounded-sft-v1",
+  "szl-distill-v4-calib",
+  "szl-frontier-openprob-mix-v1",
+  "szl-open-problems-v1",
+  "szl-distill-abstention-v3-calib",
+  "cram-sudoku-extreme-sft-v1",
+  "distill-runs",
+  "khipu-yachay-research-v0",
+  "training-ledger",
+  "khipu-heritage-eval-v1",
+  "proving-ground-54h-mesh",
+  "materials-frontier-sft-v1",
+  "frontier-54-v2-receipts",
+  "szl-distill-abstention-v2-sft",
+  "frontier-rewards",
+  "w29-runs",
+  "cram-sudoku-extreme",
+  "certified-puzzles-frontier-bank-v1",
+  "flagship55-sft-v1",
+  "ring-curriculum-v3",
+  "frontier-mix-v6-rebalanced",
+  "vgl-sft-certified-puzzles-v1",
+  "ring-ouro-curriculum-v1",
+  "khipu-scholar-eval-v1",
+  "khipu-structure-eval-v1",
+  "khipu-structure-sft-v2",
+  "muhu-methodology-sft-v3",
+  "lutar-axioms-sft-v1",
+  "khipu-structure-sft-v1",
+  "khipu-scholars-sft-v1",
+  "khipu-scholars-corpus-v1",
+  "khipu-scholar-runs",
+  "khipu-v2-abstention-curriculum",
+  "muhu-methodology-sft-v2",
+  "axiom-invariant-corpus-v2",
+  "axiom-invariants-sft-v2",
+  "ring-curriculum-v2",
+  "estate-telemetry",
+  "ring-curriculum-v1",
+  "szl-distill-abstention-v1-sft",
+  "vgl-triang-20261116",
+  "unified-corpus-v2",
+  "szl-distill-abstention-v1",
+  "lean-math-sft-v2",
+  "vgl-sweep-cd-20261116",
+  "vgl-repro-cd-20261116",
+  "vgl-sweep-ga-20261116",
+  "vgl-repro-ga-20261116",
+  "unified-corpus-v1",
+  "absrl-reward-pool-v2-1",
+  "absrl-doubt-claude-v1",
+  "world-science-sft-api-v1",
+  "acoustic-governance-sft-api-v1",
+  "estate-release-cards",
+  "axiom-invariants-sft-v1",
+  "absrl-reward-pool-v2",
+  "killinchu-osint-sft-api-v1",
+  "creativity-sft-api-v2",
+  "axiom-invariant-corpus-v1",
+  "physics-tutor-sft-api-v1",
+  "clinical-abstention-sft-api-v1",
+  "clinical-abstention-sft-api-v2",
+  "x402-protocol-sft-v1",
+  "provenance-native-corpus-v1",
+  "frontier-mix-v5-all-estates",
+  "absrl-reward-squad2-v1",
+  "lean-math-sft-v1",
+  "szl-x402-seller-card",
+  "receipt-of-doubt-math-unanswerables-v1",
+  "clinical-abstention-corpus-v1",
+  "sorry-discharge-challenges-v1",
+  "lean-proof-corpus-v1",
+  "szl-frontier-sft-mix-v4",
+  "measurement-honesty-v1",
+  "quant-curriculum-v1",
+  "mesh-liveness",
+  "physics-curriculum-train",
+  "abstention-curriculum-v2",
+  "brain-synthesized-corpus",
+  "physics-bench-micro",
+  "prime-principle",
+  "creativity-sft-v1",
+  "kamachikuna",
+  "papers-sft-v1",
+  "world-science-sft-v1",
+  "formula-proving-ground",
+  "verticals-sft-v1",
+  "lean-invariants-sft-v1",
+  "a11oy-code-sft-v1",
+  "estate-graph",
+  "cookie-dpo-v1",
+  "abstention-doctrine-sft-v1",
+  "governed-distill-4b-sft-v3-topup",
+  "szl-papers-sft-v1",
+  "governed-distill-4b-sft-v2",
+  "governed-distill-4b-sft-v3",
+  "governed-distill-4b-sft-v1",
+  "governed-distill-sft-v1",
+  "szl-frontier-sft-mix-v3",
+  "ancient-math-reasoning-sft-v1",
+  "reasoning-puzzles-sft-v1",
+  "free-energy-reasoning-sft-v1",
+  "high-value-systems-corpus-v1",
+  "specialized-domains-corpus-v1",
+  "anatomy-brain-datasets-corpus-v1",
+  "szl-quant-abstention-sft-v1",
+  "doctrine-abstention-dpo-v2",
+  "estate-knowledge-corpus-v1",
+  "model-eval-receipts",
+  "doctrine-corpus-v2",
+  "doctrine-abstention-dpo-v1",
+  "governed-sft-mix-v2",
+  "szl-frontier-sft-mix-v2",
+  "kernel-receipt-regression-attn-maskmod-blockkv-v1",
+  "szl-skills-ci-evidence",
+  "szl-second-brain-frontier-candidates",
+  "szl-marketing-factbase",
+  "szl-frontier-evaluation-receipts",
+  "oac-clinical-transport-observability-synthetic",
+  "szl-estate-graph",
+  "release-assets",
+  "model-bom",
+  "receipted-unsloth",
+  "szl-training-receipts",
+  "test-results",
+  "szl-second-brain-inrepo",
+  "szl-1-doctrine-sft",
+  "alloy-sovereign-eval-runs",
+  "energy-attested-runs",
+  "governed-receipts-bench",
+  "legacy-archive",
+  "a11oy-verifiable-corpus",
+  "uds-bundles-v1",
+  "k-verify-benchmark-v1",
+  "yuyay-v3-axis-labels-v1",
+  "doctrine-v10-v11",
+  "canonical-formulas-v1",
+  "thesis-corpus-v18",
+  "lean-proofs-v1",
+  "rag-corpus-v1",
+  "lean-theorem-tree",
+  "thesis-formula-index",
+  "anatomy-alive-harness",
+  "szl-artifacts",
+  "ouroboros-arxiv-preprint",
+  "why-we-lead",
+  "SZLHOLDINGS",
+  "szl-org-infra",
+  "uds-spans-receipts",
+  "uds-governance-receipts",
+  "thesis-v18-formal-verification",
+  "szl-eval-harness-contamination-fixtures",
+  "szl-armor-deterministic-null-fixtures",
+  "salad-lpb117-smoke",
+  "acoustic-governance-sft-v1"
+ ],
+ "unreferenced_spaces": [
+  "gate-replay",
+  "trace-receipts",
+  "commander-bridge",
+  "leanproof-heatmap",
+  "README",
+  "estate-ops-dashboard",
+  "estate-release-heatmap"
+ ]
+}
