@@ -1,0 +1,75 @@
+name: release-sign
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: release-sign-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Require version tag
+        run: '[[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.16"
+      - name: Build and gate both distributions twice
+        run: python .github/scripts/szl_reproducibility_gate.py
+      - name: Bind the matching main checks, SBOM and rollback plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/szl_release_policy.py draft
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-manifest
+          if-no-files-found: error
+          path: |
+            release-manifest.json
+            sbom.cdx.json
+
+  release:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unsigned-manifest
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: v2.6.6
+      - name: Sign and verify receipt
+        run: |
+          set -euo pipefail
+          cosign sign-blob --yes --output-signature release-manifest.json.sig \
+            --output-certificate release-manifest.json.crt release-manifest.json
+          cosign verify-blob --certificate release-manifest.json.crt \
+            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release-sign.yml@refs/tags/$GITHUB_REF_NAME" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --signature release-manifest.json.sig release-manifest.json
+      - name: Stage a new draft with all assets before immutability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --draft --target "$GITHUB_SHA" --title "$GITHUB_REF_NAME" \
+            --notes "Signed build for $GITHUB_SHA. Review the manifest, SBOM and rollback plan before publishing. Production remains on hold." \
+            release-manifest.json release-manifest.json.sig release-manifest.json.crt sbom.cdx.json

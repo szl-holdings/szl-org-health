@@ -1,0 +1,58 @@
+{
+  "schema": "szl.pypi-release-profile/v1",
+  "profile": "szl-frontier-owner-reviewed-v1",
+  "package": "szl-frontier-control-plane",
+  "repo": "szl-frontier",
+  "environment": "pypi",
+  "workflow": ".github/workflows/publish-pypi.yml",
+  "gate": ".github/scripts/szl_pypi_release_gate.py",
+  "source": {
+    "repo": "szl-holdings/szl-frontier",
+    "commit": "48c44405f976f4934dc8437ac772df1fa8963bfe",
+    "pull_requests": [
+      401,
+      402
+    ]
+  },
+  "controls": [
+    "reproducible two-environment build gate (szl_reproducibility_gate.py)",
+    "release-sign.yml: signed release manifest (cosign keyless) staged on a draft release before immutability",
+    "szl_release_policy.py: binds main checks, SBOM and rollback plan to the signed manifest",
+    "szl_owner_review.py: requires the repository owner's deployment approval on a fresh run and rechecks downloaded bytes",
+    "post-publish per-file PyPI provenance verification (szl_verify_pypi_provenance.py)"
+  ],
+  "files": {
+    ".github/workflows/publish-pypi.yml": {
+      "file": "publish-pypi.yml",
+      "sha256": "b837e0fbe56ebc11b5fed00c6577c15e352f4250a29eef2ce45456674fd3a086"
+    },
+    ".github/workflows/release-sign.yml": {
+      "file": "release-sign.yml",
+      "sha256": "4d9ee80725231e5c90770932504b4bc3a443e843f055c7ec8a4783b0b3d0b799"
+    },
+    ".github/scripts/szl_pypi_release_gate.py": {
+      "file": "szl_pypi_release_gate.py",
+      "sha256": "3ed39a8df4e761497a5cf24ae8acf91b33444e6b6f04ee18df0b9866cbc8510e"
+    },
+    ".github/scripts/szl_reproducibility_gate.py": {
+      "file": "szl_reproducibility_gate.py",
+      "sha256": "6a9dacdb1473ae3dae2a48463ffb1967f98990dee3af1db6cb38d26536eaa315"
+    },
+    ".github/scripts/szl_verify_pypi_provenance.py": {
+      "file": "szl_verify_pypi_provenance.py",
+      "sha256": "5596035cceea5e2313bbd3d0e723f5c9c47028f0f9dd2d20a327ee6de77b640b"
+    },
+    ".github/scripts/szl_release_policy.py": {
+      "file": "szl_release_policy.py",
+      "sha256": "591a2878c3859314951401b4231b7fb047fb4f61ac4a8552712d2f4545f22c8f"
+    },
+    ".github/scripts/szl_owner_review.py": {
+      "file": "szl_owner_review.py",
+      "sha256": "bbed13aefe0f6a8ab0db84f3e31a407d49c544d2a4310d7b46365872201e4733"
+    },
+    ".github/scripts/test_release_controls.py": {
+      "file": "test_release_controls.py",
+      "sha256": "1a5d2f15a3eeb3e816da468914dda81c2ad8cff6141ed24b8ce396cd2ca62b2e"
+    }
+  }
+}
