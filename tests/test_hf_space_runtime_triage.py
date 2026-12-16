@@ -123,6 +123,15 @@ class TriageTests(unittest.TestCase):
         self.assertEqual(r["counts"], {"UNAVAILABLE": 1})
         self.assertNotIn("private provider details", json.dumps(r))
 
+    def test_documented_starting_and_deleting_stages_preserved(self):
+        for stage in ("APP_STARTING", "DELETING"):
+            with self.subTest(stage=stage):
+                report = audit(fake([row()], {"SZLHOLDINGS/a11oy": (stage, None)}))
+                self.assertEqual(report["counts"], {stage: 1})
+                self.assertFalse(report["production_authorized"])
+                self.assertEqual(report["application_readiness"], "UNAVAILABLE")
+                self.assertEqual(report["source_binding"], "UNVERIFIED")
+
     def test_unknown_stage_denied(self):
         r = audit(fake([row()], {"SZLHOLDINGS/a11oy": ("MAGIC_READY", "a" * 40)}))
         self.assertEqual(r["counts"], {"UNAVAILABLE": 1})
