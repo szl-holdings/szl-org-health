@@ -6,7 +6,6 @@ against a fake HTTP layer; the default canonical audit for every other package m
 
 from __future__ import annotations
 
-import copy
 import io
 import json
 import re
@@ -16,7 +15,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from tools.pypi_release_path_audit import GH_API, RAW, audit_release_repo, load_release_profiles, norm, sha256
+from tools.pypi_release_path_audit import RAW, audit_release_repo, load_release_profiles, norm, sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 CANON = ROOT / "governance/pypi/canonical"
