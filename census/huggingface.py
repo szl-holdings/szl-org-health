@@ -231,7 +231,7 @@ def collect_hf_authentication() -> dict[str, Any]:
         if isinstance(global_permissions, list) and global_permissions
         else "UNAVAILABLE"
     )
-    known_read_permissions = {"repo.content.read", "readRepoContent"}
+    known_read_permissions = {"repo.content.read", "readRepoContent", "org.read"}
     org_scope_candidate_observed = False
     unknown_grants_observed = credential_class == "FINE_GRAINED" and not isinstance(
         scoped, list
@@ -257,6 +257,10 @@ def collect_hf_authentication() -> dict[str, Any]:
                 and entity.get("type") == "org"
                 and entity.get("_id") == target_organization.get("id")
                 and permission_set
+                and (
+                    "repo.content.read" in permission_set
+                    or "readRepoContent" in permission_set
+                )
                 and permission_set <= known_read_permissions
             ):
                 org_scope_candidate_observed = True
