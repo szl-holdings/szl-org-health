@@ -231,7 +231,7 @@ def collect_hf_authentication() -> dict[str, Any]:
         if isinstance(global_permissions, list) and global_permissions
         else "UNAVAILABLE"
     )
-    known_read_permissions = {"repo.content.read", "readRepoContent"}
+    known_read_permissions = {"repo.content.read", "readRepoContent", "org.read"}
     org_scope_candidate_observed = False
     unknown_grants_observed = credential_class == "FINE_GRAINED" and not isinstance(
         scoped, list
