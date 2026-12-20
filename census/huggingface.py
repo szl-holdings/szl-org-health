@@ -257,6 +257,10 @@ def collect_hf_authentication() -> dict[str, Any]:
                 and entity.get("type") == "org"
                 and entity.get("_id") == target_organization.get("id")
                 and permission_set
+                and (
+                    "repo.content.read" in permission_set
+                    or "readRepoContent" in permission_set
+                )
                 and permission_set <= known_read_permissions
             ):
                 org_scope_candidate_observed = True
