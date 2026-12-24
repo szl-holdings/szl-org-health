@@ -241,6 +241,40 @@ class ValidatedReaderTests(unittest.TestCase):
         )
         self.assertEqual(reader.source, "ORG_REPO_WORKFLOW_TOKEN")
 
+    def test_mismatch_rejection_logs_bounded_counts_only(self) -> None:
+        def requester(url: str, token: str):
+            if "/orgs/szl-holdings/repos?" not in url:
+                if token == "first":
+                    return {"public_repos": 120, "owned_private_repos": 36}
+                return {"public_repos": 120, "total_private_repos": 3}
+            page = int(parse_qs(urlparse(url).query)["page"][0])
+            values = _repositories(123)
+            start = (page - 1) * 100
+            return values[start : start + 100]
+
+        log = io.StringIO()
+        reader = subject.select_github_reader(
+            {
+                "GITHUB_READER_APP_TOKEN": "first",
+                "SZL_GITHUB_TOKEN": "second",
+            },
+            org="szl-holdings",
+            minimum_repositories=123,
+            request_json=requester,
+            log=log,
+        )
+        self.assertEqual(reader.source, "SZL_GITHUB_TOKEN")
+        logged = log.getvalue()
+        # The rejection line must let a triager distinguish a metadata-shape
+        # gap from an installation-coverage gap without exposing secrets.
+        self.assertIn(
+            "state=REJECTED reason=INVENTORY_TOTAL_MISMATCH "
+            "repositories=123 authoritative_total=156",
+            logged,
+        )
+        self.assertNotIn("first", logged)
+        self.assertNotIn("second", logged)
+
     def test_authoritative_private_total_is_required(self) -> None:
         requester = FixtureRequester({"token": "no-authority"})
         with self.assertRaises(subject.ProbeError) as raised:

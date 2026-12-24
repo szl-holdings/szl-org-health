@@ -52,9 +52,13 @@ CANDIDATE_ENV_NAMES = (
 class ProbeError(RuntimeError):
     """A credential could not prove the required bounded authority."""
 
-    def __init__(self, code: str) -> None:
+    def __init__(self, code: str, detail: str | None = None) -> None:
         super().__init__(code)
         self.code = code
+        # Optional bounded, non-secret diagnostics (integer counts only) so a
+        # rejection distinguishes a metadata-shape gap from an installation
+        # coverage gap without exposing any credential material.
+        self.detail = detail
 
 
 class SelectionError(RuntimeError):
@@ -209,7 +213,13 @@ def validate_github_reader(
     if len(identities) != len(set(identities)):
         raise ProbeError("DUPLICATE_REPOSITORY_IDENTITY")
     if len(repositories) != authoritative_total:
-        raise ProbeError("INVENTORY_TOTAL_MISMATCH")
+        raise ProbeError(
+            "INVENTORY_TOTAL_MISMATCH",
+            (
+                f"repositories={len(repositories)} "
+                f"authoritative_total={authoritative_total}"
+            ),
+        )
     if len(repositories) < minimum_repositories:
         raise ProbeError("INVENTORY_BELOW_FLOOR")
 
@@ -269,8 +279,9 @@ def select_github_reader(
                 request_json=request_json,
             )
         except ProbeError as exc:
+            detail = f" {exc.detail}" if exc.detail else ""
             print(
-                f"github-reader source={source} state=REJECTED reason={exc.code}",
+                f"github-reader source={source} state=REJECTED reason={exc.code}{detail}",
                 file=log,
             )
             continue
