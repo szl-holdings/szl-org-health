@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import hashlib
 import io
 import json
 import unittest
@@ -98,6 +99,17 @@ def ruleset_detail(*, include: list[str] | None = None) -> dict:
     }
 
 
+CANONICAL_COMMIT = "b" * 40
+CANONICAL_REF = f"{GITHUB}/git/ref/heads/main"
+
+
+def contents_payload(path: str, body: bytes) -> dict:
+    blob = b"blob " + str(len(body)).encode("ascii") + b"\0" + body
+    return {"type": "file", "path": path, "encoding": "base64",
+            "content": base64.b64encode(body).decode("ascii"), "size": len(body),
+            "sha": hashlib.sha1(blob, usedforsecurity=False).hexdigest()}
+
+
 class FakeHttp:
     def __init__(self, responses: dict[str, tuple[int, object]]):
         self.responses = responses
@@ -105,9 +117,19 @@ class FakeHttp:
 
     def get(self, url: str, accept: str | None = None, raw: bool = False):
         self.calls.append(url)
-        if url not in self.responses:
-            raise AssertionError(f"unexpected HTTP request: {url}")
-        return copy.deepcopy(self.responses[url])
+        if url in self.responses:
+            return copy.deepcopy(self.responses[url])
+        if url == GITHUB:
+            return 200, {"full_name": f"{ORG}/{REPO}", "default_branch": "main"}
+        if url == CANONICAL_REF:
+            return 200, {"ref": "refs/heads/main", "object": {"type": "commit", "sha": CANONICAL_COMMIT}}
+        prefix = f"{GITHUB}/contents/"
+        suffix = f"?ref={CANONICAL_COMMIT}"
+        if url.startswith(prefix) and url.endswith(suffix):
+            rel = url[len(prefix):-len(suffix)]
+            st, body = self.responses[f"{RAW}/{ORG}/{REPO}/HEAD/{rel}"]
+            return st, contents_payload(rel, body) if st == 200 else None
+        raise AssertionError(f"unexpected HTTP request: {url}")
 
 
 def fixture() -> dict[str, tuple[int, object]]:
@@ -173,6 +195,67 @@ def audit(responses: dict[str, tuple[int, object]], *, tag_pattern: str = "v<ver
 
 
 class PyPIReleasePathAuditTests(unittest.TestCase):
+    def test_private_canonical_files_use_pinned_authenticated_contents(self):
+        responses = fixture()
+        for rel, body in ((".github/workflows/publish-pypi.yml", WORKFLOW),
+                          (".github/scripts/szl_pypi_release_gate.py", GATE)):
+            responses[f"{RAW}/{ORG}/{REPO}/HEAD/{rel}"] = (404, None)
+            responses[f"{GITHUB}/contents/{rel}?ref={CANONICAL_COMMIT}"] = (200, contents_payload(rel, body))
+        results, http = audit(responses)
+        for check in ("canonical:workflow", "canonical:gate", "canonical:workflow-environment"):
+            self.assertEqual(results[check]["status"], "PASS")
+        self.assertIn(CANONICAL_COMMIT, results["canonical:gate"]["detail"])
+        self.assertEqual(http.calls.count(CANONICAL_REF), 1)
+        self.assertIn(f"{GITHUB}/contents/.github/workflows/publish-pypi.yml?ref={CANONICAL_COMMIT}", http.calls)
+        self.assertIn(f"{GITHUB}/contents/.github/scripts/szl_pypi_release_gate.py?ref={CANONICAL_COMMIT}", http.calls)
+        # A separate unreadable workflow token scan is still not a policy pass.
+        self.assertEqual(results["github:no-token-secrets"]["status"], "UNKNOWN")
+
+    def test_canonical_contents_denied_hidden_or_tampered_remain_unknown(self):
+        rel = ".github/scripts/szl_pypi_release_gate.py"
+        exact = f"{GITHUB}/contents/{rel}?ref={CANONICAL_COMMIT}"
+        bad_blob = contents_payload(rel, GATE)
+        bad_blob["sha"] = "f" * 40
+        for status, payload in ((403, None), (404, None), (200, bad_blob),
+                                (200, contents_payload("other.py", GATE))):
+            with self.subTest(status=status, payload=payload):
+                responses = fixture()  # anonymous raw would claim success
+                responses[exact] = (status, payload)
+                results, _ = audit(responses)
+                self.assertEqual(results["canonical:gate"]["status"], "UNKNOWN")
+
+    def test_unresolved_ref_never_falls_back_to_mutable_raw(self):
+        responses = fixture()
+        responses[CANONICAL_REF] = (404, None)
+        results, http = audit(responses)
+        for check in ("canonical:workflow", "canonical:gate", "canonical:workflow-environment"):
+            self.assertEqual(results[check]["status"], "UNKNOWN")
+        self.assertFalse(any("?ref=" in url for url in http.calls))
+
+    def test_aliases_reuse_the_first_resolved_commit(self):
+        responses = fixture()
+        http = FakeHttp(responses)
+        results, cache = [], {}
+        canonical = {"render": lambda spec: f'SZL_PACKAGES: "{spec}"\n', "gate_sha256": sha256(GATE)}
+        manifest = {"name": PACKAGE, "repo": REPO, "status": "published"}
+        with redirect_stdout(io.StringIO()):
+            audit_release_repo(http, ORG, manifest, canonical, results, cache)
+            responses[CANONICAL_REF] = (200, {"ref": "refs/heads/main",
+                                             "object": {"type": "commit", "sha": "c" * 40}})
+            audit_release_repo(http, ORG, manifest, canonical, results, cache)
+        self.assertEqual(http.calls.count(CANONICAL_REF), 1)
+        gates = [row for row in results if row["check"] == "canonical:gate"]
+        self.assertEqual(len(gates), 2)
+        self.assertTrue(all(row["status"] == "PASS" and CANONICAL_COMMIT in row["detail"] for row in gates))
+        self.assertFalse(any("?ref=" + "c" * 40 in url for url in http.calls))
+
+    def test_valid_content_with_different_bytes_fails_parity(self):
+        responses = fixture()
+        rel = ".github/scripts/szl_pypi_release_gate.py"
+        responses[f"{GITHUB}/contents/{rel}?ref={CANONICAL_COMMIT}"] = (200, contents_payload(rel, GATE + b"# drift"))
+        results, _ = audit(responses)
+        self.assertEqual(results["canonical:gate"]["status"], "FAIL")
+
     def test_complete_release_metadata_is_bound_but_signatures_unverified(self):
         results, http = audit(fixture())
 
