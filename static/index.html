@@ -144,6 +144,13 @@ function assetSection(title,asset,renderer){
   if(!items.length){return html+'<div class="note">Measured zero assets in this class.</div></details></div>'}
   html+=items.map(renderer).join('')+'</details></div>';return html;
 }
+const STALE_HOURS=26;
+function measuredAgeHours(value){
+  const parsed=Date.parse(value);
+  if(!Number.isFinite(parsed))return null;
+  const hours=(Date.now()-parsed)/3600000;
+  return hours>=0?hours:null;
+}
 const countKnown=n=>Number.isSafeInteger(n)&&n>=0;
 function countClass(observed,total){
   if(!countKnown(observed)||!countKnown(total)||observed>total||total===0)return 'unk';
@@ -173,7 +180,7 @@ function activeCiChart(summary){
   return title+scope+`<div class="ci-bar" aria-hidden="true">${bars}</div><ul aria-label="Repository counts by CI status">${legend}</ul><p>Latest observed run per workflow within the sampled push history.</p></figure>`;
 }
 function governanceClass(value){if(value==='PASS')return'ok';if(value==='FAIL')return'bad';if(value==='NOT_APPLICABLE')return'info';return'unk'}
-function governanceSection(governance){
+function governanceSection(governance,staleness){
   const allowed=['PASS','FAIL','UNKNOWN','NOT_APPLICABLE'];
   const controls=Array.isArray(governance&&governance.controls)?governance.controls:[];
   if(!controls.length){
@@ -187,11 +194,14 @@ function governanceSection(governance){
     else{counts.UNKNOWN+=1;unrecognized.push(control&&control.id?control.id:'unnamed control')}
   });
   const overall=counts.FAIL?'bad':(counts.UNKNOWN||unrecognized.length)?'warn':'ok';
+  const verdict=staleness?'warn':overall;
   const summary=chip(`${counts.PASS} PASS`,'ok')+chip(`${counts.FAIL} FAIL`,counts.FAIL?'bad':'ok')+
     chip(`${counts.UNKNOWN} UNKNOWN`,counts.UNKNOWN?'warn':'ok')+
     (counts.NOT_APPLICABLE?chip(`${counts.NOT_APPLICABLE} not applicable`,'info'):'')+
     (unrecognized.length?chip(`${unrecognized.length} unrecognized state`,'bad'):'');
-  let html=`<div class="card wide"><h2>${dot(overall)}Governance controls · ${controls.length}</h2><div class="chips governance-summary">${summary}</div>`;
+  let html=`<div class="card wide"><h2>${dot(verdict)}Governance controls · ${controls.length}</h2>`;
+  if(staleness)html+=`<div class="err">STALE EVIDENCE — ${esc(staleness)}. These control verdicts are historical and are not a current reading.</div>`;
+  html+=`<div class="chips governance-summary">${summary}</div>`;
   controls.slice().sort((a,b)=>String((a&&a.id)||'').localeCompare(String((b&&b.id)||''))).forEach(control=>{
     const status=control&&typeof control.status==='string'?control.status:'UNKNOWN';
     const frameworks=control&&Array.isArray(control.frameworks)?control.frameworks.filter(Boolean).join(', '):'';
@@ -223,7 +233,9 @@ function render(data){
   html+=metric('HF buckets',hf&&hf.summary?hf.summary.buckets:null);
   html+='</div><div class="grid">';
 
-  html+=governanceSection(data.governance);
+  const ageHours=measuredAgeHours(data.generated_at);
+  const staleness=ageHours===null?'the payload carries no usable measurement time':(ageHours>STALE_HOURS?`measured ${Math.floor(ageHours)} hours ago`:null);
+  html+=governanceSection(data.governance,staleness);
 
   html+=`<div class="card"><h2>${dot(publicSubset?'warn':gh?'ok':'unk')}GitHub control plane</h2>`;
   if(gh){
