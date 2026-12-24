@@ -332,14 +332,36 @@ def audit_release_repo(http: Http, org: str, m: dict, canon: dict[str, str], res
     profile = (canon.get("profiles") or {}).get(norm(pkg))
     if profile is not None and profile["repo"] != repo:
         profile = None
+    # Resolve once per repository, including aliases. A mutable HEAD or an
+    # anonymous raw URL cannot establish a coherent private-repository profile.
+    source = repo_cache.get(repo, {}).get("canonical_source")
+    if source is None:
+        source = private_source_commit(http, org, repo)
+    branch, commit, source_error = source
+
+    def canonical_file(rel: str) -> tuple[bytes | None, str]:
+        if commit is None:
+            return None, f"{rel}; {source_error}"
+        endpoint = (
+            f"{GH_API}/repos/{urllib.parse.quote(org, safe='')}/"
+            f"{urllib.parse.quote(repo, safe='')}/contents/"
+            f"{urllib.parse.quote(rel, safe='/')}?ref={commit}"
+        )
+        st, payload = http.get(endpoint)
+        body = contents_file_bytes(payload, rel) if st == 200 else None
+        origin = f"{rel} default_branch={branch} commit={commit}"
+        if body is None:
+            suffix = "; file response missing, malformed, inconsistent, or oversized" if st == 200 else ""
+            return None, f"{origin}; Contents API HTTP {st}{suffix}"
+        return body, f"{origin} blob={payload['sha']}"
+
     # --- canonical workflow + gate bytes
     for rel, key in ((".github/workflows/publish-pypi.yml", "workflow"), (".github/scripts/szl_pypi_release_gate.py", "gate")):
-        st, body = http.get(f"{RAW}/{org}/{repo}/HEAD/{rel}", raw=True)
-        if st != 200:
-            check(results, pkg, f"canonical:{key}", "UNKNOWN",
-                  f"{rel} HTTP {st}; unauthenticated raw URL cannot verify repository content")
+        body, evidence = canonical_file(rel)
+        if body is None:
+            check(results, pkg, f"canonical:{key}", "UNKNOWN", evidence)
             if key == "workflow":
-                check(results, pkg, "canonical:workflow-environment", "UNKNOWN", f"{rel} HTTP {st}")
+                check(results, pkg, "canonical:workflow-environment", "UNKNOWN", evidence)
             continue
         if key == "workflow" and profile is not None:
             text = body.decode("utf-8", "replace")
@@ -358,7 +380,7 @@ def audit_release_repo(http: Http, org: str, m: dict, canon: dict[str, str], res
             # the canonical generator must reproduce the repository's file byte-for-byte from its own SZL_PACKAGES line
             text = body.decode("utf-8", "replace")
             spec = re.search(r'SZL_PACKAGES: "([^"]*)"', text)
-            ok = bool(spec) and canon["render"](spec.group(1)) == text
+            ok = bool(spec) and canon["render"](spec.group(1)).encode("utf-8") == body
             declared = [s.split("=")[0] for s in spec.group(1).split(";")] if spec else []
             if norm(pkg) not in [norm(d) for d in declared]:
                 check(results, pkg, "canonical:workflow-declares-package", "FAIL", f"SZL_PACKAGES={declared}")
@@ -384,21 +406,22 @@ def audit_release_repo(http: Http, org: str, m: dict, canon: dict[str, str], res
             ok = sha256(body) == (profile["files"][rel]["sha256"] if profile is not None else canon["gate_sha256"])
         if profile is not None:
             check(results, pkg, f"canonical:{key}", "PASS" if ok else "FAIL",
-                  f"byte-identical to profile {profile['profile']}" if ok else f"drift from profile {profile['profile']}")
+                  (f"byte-identical to profile {profile['profile']}" if ok else f"drift from profile {profile['profile']}") + f"; {evidence}")
         else:
-            check(results, pkg, f"canonical:{key}", "PASS" if ok else "FAIL", "byte-identical" if ok else "drift from canonical")
+            check(results, pkg, f"canonical:{key}", "PASS" if ok else "FAIL",
+                  ("byte-identical" if ok else "drift from canonical") + f"; {evidence}")
     # --- the rest of an owner-reviewed profile (release signing, owner review, release policy, gates, tests)
     for rel, entry in (profile["files"].items() if profile is not None else ()):
         if rel in (".github/workflows/publish-pypi.yml", ".github/scripts/szl_pypi_release_gate.py"):
             continue  # compared above
-        st, body = http.get(f"{RAW}/{org}/{repo}/HEAD/{rel}", raw=True)
+        body, evidence = canonical_file(rel)
         label = f"canonical:profile-file:{rel}"
-        if st != 200:
-            check(results, pkg, label, "UNKNOWN", f"{rel} HTTP {st}; unauthenticated raw URL cannot verify repository content")
+        if body is None:
+            check(results, pkg, label, "UNKNOWN", evidence)
         else:
             ok = sha256(body) == entry["sha256"]
             check(results, pkg, label, "PASS" if ok else "FAIL",
-                  f"byte-identical to profile {profile['profile']}" if ok else f"drift from profile {profile['profile']}")
+                  (f"byte-identical to profile {profile['profile']}" if ok else f"drift from profile {profile['profile']}") + f"; {evidence}")
     # --- no token secrets in any workflow
     if repo not in repo_cache:
         st, tree = http.get(f"{GH_API}/repos/{org}/{repo}/contents/.github/workflows")
@@ -445,6 +468,7 @@ def audit_release_repo(http: Http, org: str, m: dict, canon: dict[str, str], res
         repo_cache[repo]["tag_rulesets_status"] = st
         repo_cache[repo]["tag_rulesets"] = rs if st == 200 else None
     rc = repo_cache[repo]
+    rc["canonical_source"] = source
     if rc["workflows"] is None:
         check(results, pkg, "github:no-token-secrets", "UNKNOWN",
               f"workflows list HTTP {rc['workflows_status']}; access or existence unverified")
