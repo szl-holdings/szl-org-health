@@ -172,6 +172,36 @@ function activeCiChart(summary){
   const legend=states.map((state,i)=>`<li><span class="swatch ${state}" aria-hidden="true"></span>${labels[i]} ${counts[state]}</li>`).join('');
   return title+scope+`<div class="ci-bar" aria-hidden="true">${bars}</div><ul aria-label="Repository counts by CI status">${legend}</ul><p>Latest observed run per workflow within the sampled push history.</p></figure>`;
 }
+function governanceClass(value){if(value==='PASS')return'ok';if(value==='FAIL')return'bad';if(value==='NOT_APPLICABLE')return'info';return'unk'}
+function governanceSection(governance){
+  const allowed=['PASS','FAIL','UNKNOWN','NOT_APPLICABLE'];
+  const controls=Array.isArray(governance&&governance.controls)?governance.controls:[];
+  if(!controls.length){
+    return `<div class="card wide"><h2>${dot('unk')}Governance controls</h2><div class="err">UNKNOWN — this snapshot carries no governance control block, so no control state is claimed.</div></div>`;
+  }
+  const counts={PASS:0,FAIL:0,UNKNOWN:0,NOT_APPLICABLE:0};
+  const unrecognized=[];
+  controls.forEach(control=>{
+    const status=control&&typeof control.status==='string'?control.status:'UNKNOWN';
+    if(allowed.includes(status))counts[status]+=1;
+    else{counts.UNKNOWN+=1;unrecognized.push(control&&control.id?control.id:'unnamed control')}
+  });
+  const overall=counts.FAIL?'bad':(counts.UNKNOWN||unrecognized.length)?'warn':'ok';
+  const summary=chip(`${counts.PASS} PASS`,'ok')+chip(`${counts.FAIL} FAIL`,counts.FAIL?'bad':'ok')+
+    chip(`${counts.UNKNOWN} UNKNOWN`,counts.UNKNOWN?'warn':'ok')+
+    (counts.NOT_APPLICABLE?chip(`${counts.NOT_APPLICABLE} not applicable`,'info'):'')+
+    (unrecognized.length?chip(`${unrecognized.length} unrecognized state`,'bad'):'');
+  let html=`<div class="card wide"><h2>${dot(overall)}Governance controls · ${controls.length}</h2><div class="chips governance-summary">${summary}</div>`;
+  controls.slice().sort((a,b)=>String((a&&a.id)||'').localeCompare(String((b&&b.id)||''))).forEach(control=>{
+    const status=control&&typeof control.status==='string'?control.status:'UNKNOWN';
+    const frameworks=control&&Array.isArray(control.frameworks)?control.frameworks.filter(Boolean).join(', '):'';
+    const secondary=[control&&control.summary?control.summary:'',frameworks].filter(Boolean).join(' · ');
+    const statusChip=allowed.includes(status)?chip(status,governanceClass(status)):chip('UNRECOGNIZED','bad');
+    const severityChip=control&&control.severity?chip(`severity ${control.severity}`,control.severity==='HIGH'||control.severity==='CRITICAL'?'warn':'info'):'';
+    html+=itemRow(control&&control.id?control.id:'unnamed control',secondary,statusChip+severityChip);
+  });
+  return html+'</div>';
+}
 function render(data){
   lastData=data;tsEl.textContent=`measured ${data.generated_at||'UNKNOWN'} | schema ${data.schema_version||1}`;
   const S=data.sources||{};const github=S.github;
@@ -192,6 +222,8 @@ function render(data){
   html+=metric('HF collections',hf&&hf.summary?hf.summary.collections:null);
   html+=metric('HF buckets',hf&&hf.summary?hf.summary.buckets:null);
   html+='</div><div class="grid">';
+
+  html+=governanceSection(data.governance);
 
   html+=`<div class="card"><h2>${dot(publicSubset?'warn':gh?'ok':'unk')}GitHub control plane</h2>`;
   if(gh){
