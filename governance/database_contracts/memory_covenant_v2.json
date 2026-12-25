@@ -4,7 +4,7 @@
   "source_binding": {
     "repository": "szl-holdings/a11oy",
     "path": "migrations/20260820_memory_covenant_v2_postmerge_hardening.sql",
-    "git_blob_sha1": "18050de00db455da9b6db67244bd5d2f6fb8ee56"
+    "git_blob_sha1": "b110ead6590ec949e645ee39964c7fbdc09fe839"
   },
   "max_age_seconds": 86400,
   "required_tables": [
