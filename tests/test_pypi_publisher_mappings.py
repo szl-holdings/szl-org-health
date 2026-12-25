@@ -60,7 +60,8 @@ from tests.test_pypi_canonical_generator import (
     publish_job_id,
     release_contract_errors,
 )
-from tools.pypi_release_path_audit import GH_API, RAW, audit_release_repo, release_tag_family, sha256
+from tests.test_pypi_release_path_audit import CANONICAL_COMMIT, contents_payload
+from tools.pypi_release_path_audit import GH_API, audit_release_repo, release_tag_family, sha256
 
 
 MANIFEST = json.loads((ROOT / "governance" / "pypi" / "pypi-packages.v1.json").read_text(encoding="utf-8"))
@@ -222,11 +223,15 @@ class ReadbackHttp:
 
     def get(self, url: str, accept: str | None = None, raw: bool = False):
         self.calls.append(url)
-        base = f"{RAW}/{ORG}/{self.repo}/HEAD/"
-        if url == base + ".github/workflows/publish-pypi.yml":
-            return 200, self.workflow
-        if url == base + ".github/scripts/szl_pypi_release_gate.py":
-            return 200, GATE_BYTES
+        base = f"{GH_API}/repos/{ORG}/{self.repo}"
+        if url == base:
+            return 200, {"full_name": f"{ORG}/{self.repo}", "default_branch": "main"}
+        if url == f"{base}/git/ref/heads/main":
+            return 200, {"ref": "refs/heads/main", "object": {"type": "commit", "sha": CANONICAL_COMMIT}}
+        for rel, body in ((".github/workflows/publish-pypi.yml", self.workflow),
+                          (".github/scripts/szl_pypi_release_gate.py", GATE_BYTES)):
+            if url == f"{base}/contents/{rel}?ref={CANONICAL_COMMIT}":
+                return 200, contents_payload(rel, body)
         if url.startswith(f"{GH_API}/repos/{ORG}/{self.repo}/"):
             return 503, None
         if re.fullmatch(r"https://pypi\.org/pypi/[a-z0-9-]+/json", url):
