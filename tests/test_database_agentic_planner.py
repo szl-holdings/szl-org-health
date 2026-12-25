@@ -94,7 +94,15 @@ class AgenticDatabaseTests(TestCase):
         validate_policy(deepcopy(POLICY), SOURCE_POLICY)
         self.assertEqual(POLICY["schema"], POLICY_SCHEMA)
         self.assertEqual(POLICY["source_binding"]["git_blob_sha1"],
-                         "18050de00db455da9b6db67244bd5d2f6fb8ee56")
+                         "b110ead6590ec949e645ee39964c7fbdc09fe839")
+
+    def test_all_three_database_contracts_bind_the_same_corrective_migration(self):
+        path = ROOT / "governance/database_contracts/memory_causal_frontier_v1.json"
+        frontier_policy = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(frontier_policy["contract_id"], POLICY["frontier_contract_id"])
+        for contract in (SOURCE_POLICY, frontier_policy):
+            with self.subTest(contract=contract["contract_id"]):
+                self.assertEqual(contract["source_binding"], POLICY["source_binding"])
 
     def test_actual_known_drift_produces_inert_prioritized_plan(self):
         p = plan()
