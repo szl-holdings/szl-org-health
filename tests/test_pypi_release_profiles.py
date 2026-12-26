@@ -1,6 +1,9 @@
 """Canonical consumer security controls survive regeneration; no network or publishing."""
 import importlib.util
+import os
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -64,9 +67,75 @@ class ReleaseProfileTests(unittest.TestCase):
             self.assertIn('--require-hashes', gen.render('  ' + name + ' = . : pypi ; '))
 
     def test_profile_requires_admitted_layout_and_environment(self):
-        for spec in ('szl-provctl=other:pypi', 'szl-provctl=.:other', 'szl-provctl=.:pypi;other=.:pypi', 'szl-evidence-mandate=other:pypi'):
-            with self.subTest(spec=spec), self.assertRaises(ValueError):
-                gen.render(spec)
+        for name in ('szl-provctl', 'szl-evidence-mandate', 'szl-blocked'):
+            for suffix in ('=other:pypi', '=.:other', '=.:pypi;other=.:pypi'):
+                spec = name + suffix
+                with self.subTest(spec=spec), self.assertRaises(ValueError):
+                    gen.render(spec)
+
+    def test_blocked_preserves_source_filters_ancestry_and_locked_tools(self):
+        from tests.test_pypi_canonical_generator import release_contract_errors
+        text = gen.render('szl-blocked=.:pypi')
+        self.assertEqual(release_contract_errors(text, 'szl-blocked=.:pypi', [('szl-blocked', 'pypi')]), [])
+        for path in ('src/**', 'torch-ext/**', '**/*.py', 'requirements/ci/pypi-release.in', 'requirements/ci/pypi-release.txt'):
+            self.assertEqual(text.count('      - "' + path + '"\n'), 2, path)
+        self.assertIn('--require-hashes -r requirements/ci/pypi-release.txt', text)
+        self.assertIn('fetch-depth: 0', text)
+        self.assertIn('git merge-base --is-ancestor "$GITHUB_SHA" origin/main', text)
+        self.assertLess(text.index('Verify protected-main ancestry'), text.index('Install build tooling'))
+        self.assertNotIn('continue-on-error', text)
+        self.assertNotIn('--upgrade', text)
+
+    def test_blocked_template_guard_anchor_changes_fail_generation(self):
+        plain = gen.render('PACKAGE=.:pypi')
+        for old, new in (
+            ('      - "src/**"\n', ''),
+            ('\nenv:\n', '\nchanged-env:\n'),
+            ('          persist-credentials: false\n', '          persist-credentials: true\n'),
+            ('      - name: Install build tooling\n', '      - name: Renamed build tooling\n'),
+        ):
+            with self.subTest(anchor=old), self.assertRaisesRegex(ValueError, 'szl-blocked .* anchor changed'):
+                gen.apply_release_profile(plain.replace(old, new, 1), gen.parse('szl-blocked=.:pypi'))
+
+    def test_blocked_ancestry_step_rejects_unmerged_and_missing_objects(self):
+        text = gen.render('szl-blocked=.:pypi')
+        step = text.split('      - name: Verify protected-main ancestry (release only)\n', 1)[1]
+        step = step.split('      - name: Install build tooling\n', 1)[0]
+        script = step.split('        run: |\n', 1)[1]
+        script = '\n'.join(line[10:] for line in script.splitlines()) + '\n'
+        with tempfile.TemporaryDirectory(prefix='blocked-ancestry-') as directory:
+            root = Path(directory)
+
+            def git(*args):
+                return subprocess.run(
+                    ['git', '-c', 'user.name=Release Workflow Fixture', '-c',
+                     'user.email=workflow-fixture@example.invalid', *args],
+                    cwd=root, check=True, text=True, capture_output=True, timeout=10,
+                ).stdout.strip()
+
+            git('init', '-q')
+            fixture = root / 'fixture.txt'
+            fixture.write_text('common ancestor\n', encoding='utf-8')
+            git('add', 'fixture.txt')
+            git('commit', '-q', '-m', 'common fixture')
+            ancestor = git('rev-parse', 'HEAD')
+            fixture.write_text('protected main\n', encoding='utf-8')
+            git('commit', '-q', '-am', 'protected fixture')
+            main = git('rev-parse', 'HEAD')
+            git('update-ref', 'refs/remotes/origin/main', main)
+            git('checkout', '-q', '--detach', ancestor)
+            fixture.write_text('unmerged source\n', encoding='utf-8')
+            git('commit', '-q', '-am', 'unmerged fixture')
+            unmerged = git('rev-parse', 'HEAD')
+            for sha, expected in ((main, 0), (ancestor, 0), (unmerged, 1), ('0' * 40, 1)):
+                with self.subTest(source=sha, expected=expected):
+                    result = subprocess.run(
+                        ['bash', '-c', script], cwd=root, env={**os.environ, 'GITHUB_SHA': sha},
+                        text=True, capture_output=True, timeout=10,
+                    )
+                    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                    if expected:
+                        self.assertIn('refusing to build or publish', result.stdout)
 
     def test_changed_install_anchor_fails_generation(self):
         plain = gen.render('PACKAGE=.:pypi').replace('"build>=1.2"', '"build>=99"')
@@ -85,6 +154,21 @@ class ReleaseProfileTests(unittest.TestCase):
 
 
 class ProfileContractNegativeTests(unittest.TestCase):
+    def test_blocked_guard_removal_and_bypass_are_rejected(self):
+        from tests.test_pypi_canonical_generator import release_contract_errors
+        spec = 'szl-blocked=.:pypi'
+        text = gen.render(spec)
+        for old, new in (
+            ('          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then', '          if false; then'),
+            ('          fetch-depth: 0   # protected-main ancestry check needs origin/main\n', ''),
+            ('      - "torch-ext/**"\n', ''),
+            ('--require-hashes ', ''),
+        ):
+            with self.subTest(guard=old):
+                drifted = text.replace(old, new, 1)
+                self.assertNotEqual(drifted, text)
+                self.assertTrue(release_contract_errors(drifted, spec, [('szl-blocked', 'pypi')]))
+
     def test_missing_sbom_upload_is_rejected_by_cross_consumer_pin_contract(self):
         from tests.test_pypi_canonical_generator import pin_contract_errors
         text = gen.render('szl-evidence-mandate=.:pypi')
