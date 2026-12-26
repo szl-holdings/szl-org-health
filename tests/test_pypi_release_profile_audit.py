@@ -6,14 +6,19 @@ against a fake HTTP layer; the default canonical audit for every other package m
 
 from __future__ import annotations
 
+import copy
+import hashlib
 import io
+import os
 import json
 import re
 import shutil
 import tempfile
+import textwrap
 import unittest
-from contextlib import redirect_stdout
+from contextlib import chdir, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.pypi_release_path_audit import RAW, audit_release_repo, load_release_profiles, norm, sha256
 
@@ -71,7 +76,9 @@ class ProfileLoadingTests(unittest.TestCase):
     def test_real_profile_is_pinned_and_scoped(self):
         self.assertEqual(list(REAL_PROFILES), [norm(PACKAGE)])
         self.assertEqual((PROFILE["package"], PROFILE["repo"], PROFILE["environment"]), (PACKAGE, REPO, "pypi"))
-        self.assertEqual(PROFILE["source"]["commit"], "48c44405f976f4934dc8437ac772df1fa8963bfe")
+        self.assertEqual(PROFILE["profile"], "szl-frontier-owner-reviewed-v2")
+        self.assertEqual(PROFILE["source"]["commit"], "f6f69c90559e2c17fa3333fafb235ace4a1b580e")
+        self.assertEqual(PROFILE["source"]["pull_requests"], [401, 402, 424])
         self.assertEqual(
             sorted(PROFILE["files"]),
             sorted([
@@ -295,6 +302,188 @@ class ProfileContractTests(unittest.TestCase):
         self.assertIn("reproducibility-receipt", build)
         self.assertIn("release-gate-receipt", build)
         self.assertIn("test_release_controls.py", build)
+
+
+class ProfileDistributionBindingTests(unittest.TestCase):
+    """Exercise the admitted inline guards with synthetic files and mocked HTTP."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        self.workflow = profile_bytes()[WORKFLOW].decode("utf-8")
+        self.bodies = {
+            "example-1.0.0-py3-none-any.whl": b"synthetic wheel bytes\n",
+            "example-1.0.0.tar.gz": b"synthetic source bytes\n",
+        }
+        self.expected = {name: hashlib.sha256(body).hexdigest() for name, body in self.bodies.items()}
+        self.sizes = {name: {"sha256": self.expected[name], "size": len(body)}
+                      for name, body in self.bodies.items()}
+        (self.directory / "dist").mkdir()
+        (self.directory / "gate").mkdir()
+        for name, body in self.bodies.items():
+            (self.directory / "dist" / name).write_bytes(body)
+        self.write_json("release-gate.json", [{"files": self.expected}])
+        self.write_json("gate/release-gate.json", [{"files": self.expected, "file_sizes": self.sizes}])
+        self.write_json("pypi-provenance.json", {"schema": "synthetic-verified-provenance/v1"})
+
+    def write_json(self, path, value):
+        (self.directory / path).write_text(json.dumps(value), encoding="utf-8")
+
+    def step(self, name):
+        marker = f"      - name: {name}\n"
+        self.assertEqual(self.workflow.count(marker), 1, name)
+        return self.workflow.split(marker, 1)[1].split("\n      - ", 1)[0]
+
+    def run_python_step(self, name):
+        block = self.step(name)
+        match = re.search(r"^          python -I - <<'PY'\n(.*?)^          PY$", block, re.M | re.S)
+        self.assertIsNotNone(match, name)
+        code = compile(textwrap.dedent(match.group(1)), f"<admitted profile: {name}>", "exec")
+        with chdir(self.directory), redirect_stdout(io.StringIO()), patch.dict(
+            os.environ, {"EXPECTED_FILES": json.dumps(self.expected), "VERSION": "1.0.0"}, clear=True
+        ):
+            exec(code, {"__name__": "__main__"})
+
+    def test_staged_receipt_binds_every_distribution_digest_and_size(self):
+        self.run_python_step("Bind byte size of each staged distribution")
+        receipt, = json.loads((self.directory / "release-gate.json").read_bytes())
+        self.assertEqual(receipt["files"], self.expected)
+        self.assertEqual(receipt["file_sizes"], self.sizes)
+
+    def test_staged_receipt_rejects_changed_missing_or_extra_artifact(self):
+        name = next(iter(self.bodies))
+        path = self.directory / "dist" / name
+        for case in ("changed", "missing", "extra"):
+            with self.subTest(case=case):
+                path.write_bytes(self.bodies[name])
+                extra = self.directory / "dist" / "unexpected.whl"
+                extra.unlink(missing_ok=True)
+                if case == "changed":
+                    path.write_bytes(b"changed")
+                elif case == "missing":
+                    path.unlink()
+                else:
+                    extra.write_bytes(b"extra")
+                with self.assertRaises((SystemExit, FileNotFoundError)):
+                    self.run_python_step("Bind byte size of each staged distribution")
+
+    def test_publish_recheck_accepts_exact_downloaded_bytes(self):
+        self.run_python_step("Recheck downloaded distribution SHA-256 and byte size")
+
+    def test_publish_recheck_rejects_incomplete_or_untyped_size_receipt(self):
+        name = next(iter(self.bodies))
+        cases = [
+            None, {}, {name: self.sizes[name]}, {**self.sizes, "extra.whl": self.sizes[name]},
+        ]
+        for bad_size in (True, 1.0, "21", -1, self.sizes[name]["size"] + 1, None):
+            changed = copy.deepcopy(self.sizes)
+            changed[name]["size"] = bad_size
+            cases.append(changed)
+        changed = copy.deepcopy(self.sizes)
+        changed[name]["sha256"] = "0" * 64
+        cases.append(changed)
+        for index, sizes in enumerate(cases):
+            with self.subTest(case=index):
+                self.write_json("gate/release-gate.json", [{"files": self.expected, "file_sizes": sizes}])
+                with self.assertRaises(SystemExit):
+                    self.run_python_step("Recheck downloaded distribution SHA-256 and byte size")
+
+    def test_publish_recheck_rejects_changed_missing_or_extra_download(self):
+        name = next(iter(self.bodies))
+        path = self.directory / "dist" / name
+        for case in ("changed", "missing", "extra"):
+            with self.subTest(case=case):
+                path.write_bytes(self.bodies[name])
+                extra = self.directory / "dist" / "unexpected.whl"
+                extra.unlink(missing_ok=True)
+                if case == "changed":
+                    path.write_bytes(b"changed")
+                elif case == "missing":
+                    path.unlink()
+                else:
+                    extra.write_bytes(b"extra")
+                with self.assertRaises(SystemExit):
+                    self.run_python_step("Recheck downloaded distribution SHA-256 and byte size")
+
+    def run_readback(self, *, meta=None, bundles=True, status=200):
+        if meta is None:
+            meta = {"urls": [{"filename": name, "digests": {"sha256": entry["sha256"]}, "size": entry["size"]}
+                             for name, entry in self.sizes.items()]}
+        project_url = "https://pypi.org/pypi/szl-frontier-control-plane/1.0.0/json"
+        expected_urls = {
+            f"https://pypi.org/integrity/szl-frontier-control-plane/1.0.0/{name}/provenance"
+            for name in self.sizes
+        }
+        calls = []
+
+        def urlopen(url, timeout):
+            self.assertEqual(timeout, 30)
+            self.assertIn(url, expected_urls | {project_url})
+            calls.append(url)
+            payload = meta if url == project_url else {"attestation_bundles": [{"synthetic": True}] if bundles else []}
+            response = unittest.mock.MagicMock()
+            response.status = 200 if url == project_url else status
+            response.read.return_value = json.dumps(payload).encode("utf-8")
+            response.__enter__.return_value = response
+            return response
+
+        with patch("urllib.request.urlopen", side_effect=urlopen):
+            self.run_python_step("Read back PEP 740 provenance and match published byte size")
+        return calls, expected_urls | {project_url}
+
+    def test_readback_records_both_matching_published_artifacts(self):
+        calls, expected_urls = self.run_readback()
+        self.assertEqual(set(calls), expected_urls)
+        self.assertEqual(len(calls), len(expected_urls))
+        result = json.loads((self.directory / "pypi-provenance-readback.json").read_bytes())
+        self.assertEqual(result["schema"], "szl.pypi-provenance-readback/v1")
+        self.assertEqual(result["package"], PACKAGE)
+        self.assertEqual(result["source_provenance_receipt_schema"], "synthetic-verified-provenance/v1")
+        self.assertEqual({row["filename"]: {"sha256": row["sha256"], "size": row["size"]}
+                          for row in result["files"]}, self.sizes)
+
+    def test_readback_rejects_missing_duplicate_or_different_published_bytes(self):
+        original = {"urls": [{"filename": name, "digests": {"sha256": entry["sha256"]}, "size": entry["size"]}
+                             for name, entry in self.sizes.items()]}
+        for case in ("missing", "duplicate", "sha256", "size", "bundles", "http"):
+            with self.subTest(case=case):
+                meta = copy.deepcopy(original)
+                if case == "missing":
+                    meta["urls"].pop()
+                elif case == "duplicate":
+                    meta["urls"].append(copy.deepcopy(meta["urls"][0]))
+                elif case == "sha256":
+                    meta["urls"][0]["digests"]["sha256"] = "0" * 64
+                elif case == "size":
+                    meta["urls"][0]["size"] += 1
+                with self.assertRaises(SystemExit):
+                    self.run_readback(meta=meta, bundles=case != "bundles", status=503 if case == "http" else 200)
+                self.assertFalse((self.directory / "pypi-provenance-readback.json").exists())
+
+    def test_new_controls_are_ordered_before_existing_release_boundaries(self):
+        build = self.workflow.split("\n  build:\n", 1)[1].split("\n  publish:\n", 1)[0]
+        publish = self.workflow.split("\n  publish:\n", 1)[1].split("\n  verify_pypi_provenance:\n", 1)[0]
+        verify = self.workflow.split("\n  verify_pypi_provenance:\n", 1)[1]
+        self.assertLess(build.index("Bind byte size"), build.index("Upload release-gate receipt"))
+        self.assertLess(build.index("Clean-install the staged sdist"), build.index("Upload distributions"))
+        clean = self.step("Clean-install the staged sdist")
+        self.assertIn('python -m venv "$RUNNER_TEMP/sdist-clean"', clean)
+        self.assertIn('-I -m pip install --disable-pip-version-check -q dist/*.tar.gz', clean)
+        self.assertIn('-I -m pip check', clean)
+        self.assertIn("importlib.import_module('szl_frontier')", clean)
+        self.assertLess(publish.index("Recheck downloaded distribution SHA-256 and byte size"),
+                        publish.index("Require the owner's deployment approval"))
+        self.assertLess(publish.index("Require the owner's deployment approval"), publish.index("Publish to PyPI"))
+        self.assertLess(verify.index("szl_verify_pypi_provenance.py"), verify.index("Read back PEP 740"))
+        self.assertLess(verify.index("Read back PEP 740"), verify.index("Upload PEP 740 readback receipt"))
+        for name in ("Bind byte size of each staged distribution", "Clean-install the staged sdist",
+                     "Recheck downloaded distribution SHA-256 and byte size",
+                     "Read back PEP 740 provenance and match published byte size"):
+            with self.subTest(step=name):
+                step = self.step(name)
+                self.assertIn("set -euo pipefail", step)
+                self.assertNotRegex(step, r"(?m)^\s+(?:if|continue-on-error):|\|\|\s*true")
 
 
 if __name__ == "__main__":

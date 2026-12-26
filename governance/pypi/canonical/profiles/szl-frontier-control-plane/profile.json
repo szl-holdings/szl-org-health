@@ -1,6 +1,6 @@
 {
   "schema": "szl.pypi-release-profile/v1",
-  "profile": "szl-frontier-owner-reviewed-v1",
+  "profile": "szl-frontier-owner-reviewed-v2",
   "package": "szl-frontier-control-plane",
   "repo": "szl-frontier",
   "environment": "pypi",
@@ -8,10 +8,11 @@
   "gate": ".github/scripts/szl_pypi_release_gate.py",
   "source": {
     "repo": "szl-holdings/szl-frontier",
-    "commit": "48c44405f976f4934dc8437ac772df1fa8963bfe",
+    "commit": "f6f69c90559e2c17fa3333fafb235ace4a1b580e",
     "pull_requests": [
       401,
-      402
+      402,
+      424
     ]
   },
   "controls": [
@@ -19,12 +20,15 @@
     "release-sign.yml: signed release manifest (cosign keyless) staged on a draft release before immutability",
     "szl_release_policy.py: binds main checks, SBOM and rollback plan to the signed manifest",
     "szl_owner_review.py: requires the repository owner's deployment approval on a fresh run and rechecks downloaded bytes",
-    "post-publish per-file PyPI provenance verification (szl_verify_pypi_provenance.py)"
+    "post-publish per-file PyPI provenance verification (szl_verify_pypi_provenance.py)",
+    "staged distribution SHA-256 and byte-size binding, rechecked before owner approval and publication",
+    "clean sdist install in an isolated virtual environment, pip check and package import before distribution upload",
+    "post-publish per-file PEP 740 bundle readback and published SHA-256/byte-size comparison"
   ],
   "files": {
     ".github/workflows/publish-pypi.yml": {
       "file": "publish-pypi.yml",
-      "sha256": "b837e0fbe56ebc11b5fed00c6577c15e352f4250a29eef2ce45456674fd3a086"
+      "sha256": "a39a93f88e6ecc6b7538d3156becbcaf23f34e7968c6580045e2600c6a8a0ef3"
     },
     ".github/workflows/release-sign.yml": {
       "file": "release-sign.yml",
