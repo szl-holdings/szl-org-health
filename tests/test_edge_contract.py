@@ -203,6 +203,15 @@ class _Stub(http.server.ThreadingHTTPServer):
         return f"127.0.0.1:{self.server_address[1]}"
 
 
+def method_denial() -> dict:
+    return {
+        "status": 405,
+        "headers": [("x-szl-guard", "deny:method"), ("allow", "POST, OPTIONS"),
+                    ("cache-control", "no-store"), ("content-type", "application/json")],
+        "body": b'{"error":{"message":"method not allowed","code":405}}',
+    }
+
+
 def intended_edge(contract) -> dict:
     """Routes that answer every check the way the contract says the edge should."""
     special = {
@@ -216,7 +225,7 @@ def intended_edge(contract) -> dict:
     for check in contract.checks:
         for method in check.methods:
             if check.cls == "paid":
-                spec = paywall(check.url)
+                spec = method_denial() if method in check.denied_methods else paywall(check.url)
             elif check.cls == "internal":
                 spec = edge_block()
             else:
@@ -363,6 +372,7 @@ class ContractFileTests(unittest.TestCase):
                 check = self.by_id[check_id]
                 self.assertEqual((check.cls, check.host, check.path), ("paid", "inference.a-11-oy.com", path))
                 self.assertEqual(check.methods, ("GET", "POST"))
+                self.assertEqual(check.denied_methods, ("GET",))
                 self.assertEqual((check.rule_id, check.price_atomic), (rule, 20000))
         self.assertEqual(
             (self.contract.terms.scheme, self.contract.terms.network, self.contract.terms.x402_version),
@@ -697,6 +707,68 @@ class PaymentHeaderTests(unittest.TestCase):
                 parse_connect_to(value)
 
 
+class MethodDenialTests(unittest.TestCase):
+    def setUp(self):
+        self.contract = load_contract(CONTRACT)
+        self.check = next(c for c in self.contract.checks if c.id == "inference-completions")
+
+    def observe(self, spec):
+        headers = {}
+        for name, value in spec.get("headers", []):
+            headers.setdefault(name.lower(), []).append(value)
+        return Observation(spec["status"], headers, spec.get("body", b""))
+
+    def test_requires_exact_method_denial_and_keeps_post_paid(self):
+        spec = method_denial()
+        get = evaluate(self.check, "GET", self.observe(spec), self.contract.terms)
+        self.assertEqual((get["verdict"], get["outcome"]), ("PASS", "method-denied"))
+        self.assertEqual(get["observed"]["x-szl-guard"], "deny:method")
+        self.assertEqual(get["expected"]["accept"], ["method-denied"])
+        self.assertEqual(evaluate(self.check, "POST", self.observe(spec), self.contract.terms)["verdict"], "FAIL")
+        self.assertEqual(evaluate(self.check, "POST", self.observe(paywall(self.check.url)), self.contract.terms)["verdict"], "PASS")
+        self.assertEqual(evaluate(self.check, "GET", self.observe(paywall(self.check.url)), self.contract.terms)["verdict"], "FAIL")
+
+    def test_rejects_bare_405_success_challenge_and_ambiguous_evidence(self):
+        variants = [
+            {"status": 405, "headers": [], "body": b""},
+            ok("unexpected"), challenge(), paywall(self.check.url),
+            {**method_denial(), "body": b'{"error":{"message":"method not allowed","code":405.0}}'},
+            {**method_denial(), "body": b'{"error":{"message":"wrong","message":"method not allowed","code":405}}'},
+        ]
+        for name, value in (("x-szl-guard", "deny:unknown"), ("allow", "GET, POST"), ("cache-control", "public"),
+                            ("content-type", "text/html")):
+            spec = method_denial()
+            spec["headers"] = [(k, value if k == name else v) for k,v in spec["headers"]]
+            variants.append(spec)
+        for k,v in (("cf-mitigated", "challenge"), ("x-szl-guard", "deny:method"), ("payment-required", "unexpected")):
+            spec = method_denial()
+            spec["headers"].append((k,v))
+            variants.append(spec)
+        for spec in variants:
+            with self.subTest(spec=spec["status"]):
+                self.assertEqual(evaluate(self.check, "GET", self.observe(spec), self.contract.terms)["verdict"], "FAIL")
+
+    def test_loader_rejects_post_denial_or_missing_paid_post(self):
+        text = CONTRACT.read_text(encoding="utf-8")
+        choices = (
+            text.replace("denied_methods: [GET]", "denied_methods: [POST]", 1),
+            text.replace("methods: [GET, POST]\n    denied_methods: [GET]", "methods: [GET]\n    denied_methods: [GET]", 1),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for n, bad in enumerate(choices):
+                path = Path(tmp) / f"bad-{n}.yaml"
+                path.write_text(bad, encoding="utf-8")
+                with self.assertRaises(ContractError):
+                    load_contract(path)
+
+    def test_legacy_paid_contract_cannot_accept_method_denial(self):
+        from dataclasses import replace
+        regular = replace(self.check, denied_methods=())
+        self.assertEqual(evaluate(regular, "GET", self.observe(method_denial()), self.contract.terms)["verdict"], "FAIL")
+        malformed = replace(self.check, denied_methods=("POST",))
+        self.assertEqual(evaluate(malformed, "POST", self.observe(method_denial()), self.contract.terms)["verdict"], "FAIL")
+
+
 class LiveShapeRunTests(_ContractRun):
     def test_an_edge_that_honours_the_contract_passes_every_request(self) -> None:
         code, receipt, stub, output = self.run_checker(intended_edge(self.contract))
@@ -721,8 +793,9 @@ class LiveShapeRunTests(_ContractRun):
         paid = self.rows(receipt, "inference-completions")
         self.assertEqual(set(paid), {"GET", "POST"})
         self.assertIn("amount 20000 = rule 6babfd10032746f7863cda066d95125d price", paid["POST"]["message"])
-        self.assertEqual(paid["GET"]["observed"]["x402"]["offers"][0]["amount"], 20000)
-        self.assertEqual(paid["GET"]["observed"]["cf_origin_ms"], 0.0)
+        self.assertEqual(paid["POST"]["observed"]["x402"]["offers"][0]["amount"], 20000)
+        self.assertEqual(paid["GET"]["outcome"], "method-denied")
+        self.assertEqual(paid["POST"]["observed"]["cf_origin_ms"], 0.0)
         sidecar = Path(str(self.receipt_path) + ".sha256").read_text(encoding="ascii")
         digest = hashlib.sha256(self.receipt_path.read_bytes()).hexdigest()
         self.assertEqual(sidecar, f"{digest}  receipt.json\n")
@@ -740,7 +813,7 @@ class LiveShapeRunTests(_ContractRun):
             rows = self.rows(receipt, check_id)
             self.assertEqual(rows["GET"]["verdict"], "PASS")
             self.assertEqual(rows["POST"]["verdict"], "FAIL")
-            self.assertIn("POST reached the origin unpaid (HTTP 422)", rows["POST"]["message"])
+            self.assertIn("POST returned HTTP 422 without a verified paywall", rows["POST"]["message"])
         self.assertIn("FAIL  paid", output)
 
     def test_free_surface_charged_again_is_a_402_paywall_violation(self) -> None:
@@ -765,14 +838,14 @@ class LiveShapeRunTests(_ContractRun):
         for name, (spec, fragment) in variants.items():
             with self.subTest(name):
                 routes = intended_edge(self.contract)
-                routes[("inference.a-11-oy.com", "GET", "/v1/completions")] = spec
+                routes[("inference.a-11-oy.com", "POST", "/v1/completions")] = spec
                 code, receipt, _, _ = self.run_checker(routes, "--only", "inference-completions")
                 self.assertEqual(code, 1)
                 self.assertEqual(receipt["selection"], "subset")
-                row = self.rows(receipt, "inference-completions")["GET"]
+                row = self.rows(receipt, "inference-completions")["POST"]
                 self.assertEqual(row["verdict"], "FAIL")
                 self.assertIn(fragment, row["message"])
-                self.assertEqual(self.rows(receipt, "inference-completions")["POST"]["verdict"], "PASS")
+                self.assertEqual(self.rows(receipt, "inference-completions")["GET"]["verdict"], "PASS")
 
     def test_challenges_are_named_and_never_pass(self) -> None:
         routes = intended_edge(self.contract)
@@ -783,7 +856,7 @@ class LiveShapeRunTests(_ContractRun):
         self.assertEqual(code, 1)
         self.assertEqual(receipt["summary"]["failed_by_label"], {"403-challenge": 3})
         self.assertIn("bot protection, not the paywall", self.rows(receipt, "proof-root")["GET"]["message"])
-        self.assertIn("instead of answering 402", self.rows(receipt, "inference-responses")["GET"]["message"])
+        self.assertIn("expected marked 405 method refusal", self.rows(receipt, "inference-responses")["GET"]["message"])
         self.assertIn("a managed challenge is not a block", self.rows(receipt, "inference-metrics")["GET"]["message"])
 
     def test_internal_paths_must_be_refused(self) -> None:

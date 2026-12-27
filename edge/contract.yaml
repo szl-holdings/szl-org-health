@@ -7,8 +7,10 @@
 # are documented in docs/EDGE_CONTRACT.md.
 #
 #   free      2xx, 3xx, or an origin authentication refusal (401/403). Never 402.
-#   paid      402 with an x402 v2 PAYMENT-REQUIRED header whose decoded amount,
+#   paid      chargeable POST returns a 402 with an x402 v2 PAYMENT-REQUIRED header whose decoded amount,
 #             scheme, network, asset, payTo and resource URL equal the live rule.
+#             For explicit denied_methods: [GET], require marked 405, no-store,
+#             exact allow list and method-error JSON; bare 405 remains FAIL.
 #   internal  403 that is not a bot challenge.
 #
 # Seeded on 2026-11-06 from the coordinator's read-only evidence:
@@ -249,25 +251,28 @@ checks:
     host: inference.a-11-oy.com
     path: /v1/completions
     methods: [GET, POST]
+    denied_methods: [GET]
     rule_id: "6babfd10032746f7863cda066d95125d"
     price_atomic: 20000
-    evidence: "run4.log GET 402; decoded amount 20000 (scan ab7465a9). POST is unverified: the rules carry no method list and the Gateway charges GET by default (MONETIZATION_AUDIT G-09; THREAD_AUDIT D-20)."
+    evidence: "2026-12-27 run 52070727777 observed GET 405 and POST 402 with matching terms. Annotated guard source at 45e86ee requires deny:method, POST/OPTIONS, and no-store; old receipt omitted marker, so GET refusal remains unverified."
   - id: inference-responses
     class: paid
     host: inference.a-11-oy.com
     path: /v1/responses
     methods: [GET, POST]
+    denied_methods: [GET]
     rule_id: "6babfd10032746f7863cda066d95125d"
     price_atomic: 20000
-    evidence: "Same rule as /v1/completions (path starts with /v1/responses). Not yet observed live."
+    evidence: "2026-12-27 run 52070727777 observed GET 405 and POST 402; require exact guard refusal response, not merely status."
   - id: inference-chat
     class: paid
     host: inference.a-11-oy.com
     path: /v1/chat/completions
     methods: [GET, POST]
+    denied_methods: [GET]
     rule_id: "41cee0f88822411baf864bb54e8b4727"
     price_atomic: 20000
-    evidence: "Rule 41cee0f8 charges /v1/chat/ for everyone. Not yet observed live."
+    evidence: "2026-12-27 run 52070727777 observed GET 405 and POST 402; require exact guard refusal response, not merely status."
 
   # ---------------------------------------------------------------- internal
   - id: inference-metrics

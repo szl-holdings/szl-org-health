@@ -18,13 +18,13 @@ secrets.
 | Class | An unpaid client must receive | Accepted outcomes |
 |---|---|---|
 | `free` | The surface, a redirect, or an origin authentication refusal. Never a 402. | `2xx`, `3xx`, `401/403-origin-auth` |
-| `paid` | A 402 whose `PAYMENT-REQUIRED` header decodes (x402 v2) to the live rule: `amount` equal to the rule price in atomic units, plus `scheme`, `network`, `asset`, `payTo`, `x402Version` and `resource.url` equal to the probed URL. | `402-paywall` with matching terms only |
+| `paid` | A 402 whose `PAYMENT-REQUIRED` header decodes (x402 v2) to the live rule: `amount` equal to the rule price in atomic units, plus `scheme`, `network`, `asset`, `payTo`, `x402Version` and `resource.url` equal to the probed URL. | `402-paywall` for chargeable methods; explicitly declared GET denial requires `405-method-denied` |
 | `internal` | A 403 that is not a bot challenge. | `403-edge-block`, `403-access`, `403-origin-auth` |
 
 A check may narrow its accepted outcomes with `accept:`. Naming an outcome
 outside that class's default is a contract error, so a free or internal check
 cannot accept a 402 (`paywall` or `payment-unparsed`) or a `challenge`. A paid
-check always requires the exact terms and cannot set `accept`.
+check cannot set `accept`. Chargeable methods always require exact payment terms. An explicit `denied_methods: [GET]` is allowed only on a paid GET+POST check; POST remains chargeable.
 
 ## Outcome labels
 
@@ -136,9 +136,7 @@ No historical publisher may be revived to bypass this gate.
 
 ## Requests
 
-- One request per declared method. GET everywhere; POST as well on the paid
-  endpoints, because the products are POST and the Gateway charges GET by
-  default (MONETIZATION_AUDIT G-09).
+- One request per declared method. For the three paid inference generation routes, GET is a negative method-refusal probe and POST is the payment challenge probe.
 - POST sends the body `{}` with `Content-Type: application/json`. It fails the
   OpenAI-compatible request validators, so a POST that leaks past the paywall
   is rejected by the origin instead of starting a generation.
@@ -234,11 +232,7 @@ why.
 These are possibilities, not observations; this repository has no live run
 yet.
 
-- **POST on the paid endpoints may fail** with "POST reached the origin
-  unpaid". The live rules carry no method list, and the Gateway charges GET by
-  default. That is the unverified claim THREAD_AUDIT D-20 needs settled, and a
-  failure is a Cloudflare rule change for the owner (add POST to the rule), not
-  a contract change.
+- **POST on paid endpoints must still return the exact 402 challenge.** A different response fails; status alone cannot establish that a request reached the origin.
 - **Surfaces without a bot-challenge skip may fail with `403-challenge`.**
   Both zones send a managed challenge to traffic Cloudflare scores as
   definitely automated (`sbfm_definitely_automated: managed_challenge`). On
@@ -313,3 +307,20 @@ changes. Do not relax an expectation to make a run green.
 3. Run `python -I -B edge/check_contract.py --validate-only` and
    `python -m unittest tests.test_edge_contract -v`.
 4. Open a PR. After merge, dispatch the workflow and read the receipt.
+
+
+### Method-specific inference admission (2026-12-27 source candidate)
+
+The three generation endpoints declare `denied_methods: [GET]` only alongside
+GET and POST. A GET passes only with HTTP 405, exact `x-szl-guard: deny:method`,
+single `Allow: POST, OPTIONS` list (order-independent), `Cache-Control: no-store`,
+JSON content type, and the fixed method-not-allowed JSON error with integer 405.
+Duplicate/incorrect headers, payment challenge, bot challenge, other HTTP status,
+ambiguous or malformed JSON, and bare 405 all fail. POST cannot use this
+exception. This receipt records response evidence only, not cryptographic proof
+of Worker execution or that the origin was never reached.
+
+The observed Dec 27 run 52070727777 returned 405 on GET and matching 402 terms
+on POST. Its earlier receipt did not retain the guard marker, Allow or
+Cache-Control, so the three GET denials remain unverified. The candidate does
+not retroactively mark them green or change the deployed Worker or payment rule.
