@@ -92,9 +92,13 @@ def _paged_json(url: str, headers: Optional[Dict[str, str]] = None) -> List[Any]
 def _text(url: str, headers: Optional[Dict[str, str]] = None) -> str:
     try:
         body, _ = _get(url, headers)
-        return body.decode("utf-8", "replace")[:200_000]
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
-        return ""
+        return body.decode("utf-8")
+    except urllib.error.HTTPError as error:
+        # A repository may have no README. Transport failures and access
+        # denials cannot be interpreted as empty evidence.
+        if error.code == 404:
+            return ""
+        raise
 
 
 def fetch_inputs() -> Dict[str, Any]:
@@ -103,7 +107,7 @@ def fetch_inputs() -> Dict[str, Any]:
     if token:
         gh_headers["Authorization"] = "Bearer " + token
     repos = _paged_json(f"https://api.github.com/orgs/{GH_ORG}/repos?per_page=100&type=public", gh_headers)
-    repos = [r for r in repos if not r.get("private")]
+    repos = [r for r in repos if r.get("private") is False]
     raw_hdr = {**gh_headers, "Accept": "application/vnd.github.raw"}
 
     def readme(r: Dict[str, Any]) -> str:
@@ -114,7 +118,7 @@ def fetch_inputs() -> Dict[str, Any]:
     gh = [
         {
             "name": r["name"],
-            "archived": bool(r.get("archived")),
+            "archived": r.get("archived"),
             "description": r.get("description"),
             "homepage": r.get("homepage"),
             "readme": rd,
@@ -124,16 +128,20 @@ def fetch_inputs() -> Dict[str, Any]:
     items: List[Tuple[str, Dict[str, Any]]] = []
     for kind in ("models", "datasets", "spaces"):
         listing = _paged_json(f"https://huggingface.co/api/{kind}?author={HF_ORG}&limit=1000&full=true")
-        items.extend((kind, i) for i in listing if not i.get("private"))
+        items.extend((kind, i) for i in listing if i.get("private") is False)
     prefix = {"models": "", "datasets": "datasets/", "spaces": "spaces/"}
 
     def card(it: Tuple[str, Dict[str, Any]]) -> str:
-        return _text(f"https://huggingface.co/{prefix[it[0]]}{it[1]['id']}/raw/main/README.md")
+        kind, item = it
+        revision = item.get("sha")
+        if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise ValueError("missing or invalid Hub card revision")
+        return _text(f"https://huggingface.co/{prefix[kind]}{item['id']}/raw/{revision}/README.md")
 
     with ThreadPoolExecutor(8) as ex:
         cards = list(ex.map(card, items))
     hf = [
-        {"kind": k, "id": i["id"], "downloads": i.get("downloads") or 0, "likes": i.get("likes") or 0, "card": c}
+        {"kind": k, "id": i["id"], "sha": i["sha"], "downloads": i.get("downloads") or 0, "likes": i.get("likes") or 0, "card": c}
         for (k, i), c in zip(items, cards)
     ]
     return {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "github": gh, "huggingface": hf}
@@ -235,11 +243,17 @@ def analyze(github: List[Dict[str, Any]], huggingface: List[Dict[str, Any]], gen
         ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
         best, best_score = ranked[0] if ranked else (None, 0)
         conf = "high" if best_score >= HIGH else "medium" if best_score >= MEDIUM else "low" if best_score > 0 else "none"
+        # Keep historical links and scores. Only explicitly active repositories
+        # qualify for new source-repository suggestions.
+        target = specific_links[0] if specific_links else best
+        archived = repos[target].get("archived") if target else None
+        if type(archived) is not bool:
+            archived = None
         if specific_links:
             status = "linked"
-        elif conf in ("high", "medium"):
+        elif conf in ("high", "medium") and archived is False:
             status = "proposed"
-        elif conf == "low":
+        elif best_score > 0:
             status = "candidate"
         else:
             status = "unmapped"
@@ -257,7 +271,8 @@ def analyze(github: List[Dict[str, Any]], huggingface: List[Dict[str, Any]], gen
                 "score": best_score if mapped else None,
                 "evidence": why.get(best, []) if (mapped and best) else [],
                 "alternatives": [{"repo": r, "score": s} for r, s in ranked[1:4]] if mapped else [],
-                "repo_archived": bool(best and repos[best]["archived"]) if mapped else None,
+                "repo_archived": archived,
+                "card_revision": a.get("sha"),
             }
         )
     counts = Counter((e["kind"], e["status"]) for e in entries)
@@ -270,7 +285,7 @@ def analyze(github: List[Dict[str, Any]], huggingface: List[Dict[str, Any]], gen
         "generated_utc": generated_utc,
         "method": (
             "evidence-only; no artifact is mapped without at least one forward link, name-affinity match or "
-            "card mention. Low-confidence rows are candidates for review, never proposed edits."
+            "card mention. Only explicitly active repositories are eligible for proposed edits."
         ),
         "weights": {
             "fwd_homepage": W_FWD_HOMEPAGE,
@@ -290,7 +305,10 @@ def analyze(github: List[Dict[str, Any]], huggingface: List[Dict[str, Any]], gen
 
 
 def proposed_card_edits(registry: Dict[str, Any], limit: int = 20) -> List[Dict[str, Any]]:
-    rows = [e for e in registry["entries"] if e["status"] == "proposed"]
+    rows = [
+        e for e in registry["entries"]
+        if e["status"] == "proposed" and e.get("repo_archived") is False
+    ]
     rows.sort(key=lambda e: (-e["downloads"], e["artifact"]))
     return [
         {
@@ -320,7 +338,7 @@ def render_markdown(registry: Dict[str, Any], stamp: str) -> str:
         "",
         "## Summary (public artifacts only)",
         "",
-        "| kind | already linked to a specific repo | proposed (high/medium evidence) | candidate (low evidence, review) | unmapped (no evidence) |",
+        "| kind | already linked to a specific repo | proposed (high/medium evidence) | candidate (review needed) | unmapped (no evidence) |",
         "|---|---:|---:|---:|---:|",
     ]
     for kind in ("models", "datasets", "spaces"):
@@ -341,7 +359,7 @@ def render_markdown(registry: Dict[str, Any], stamp: str) -> str:
         )
     lines += [
         "",
-        "## Candidates needing a human eye (low evidence, top 25 by downloads)",
+        "## Candidates needing review (low evidence, archived or unknown status, top 25 by downloads)",
         "",
         "| artifact | kind | downloads | best guess | evidence |",
         "|---|---|---:|---|---|",
