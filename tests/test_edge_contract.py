@@ -750,16 +750,26 @@ class MethodDenialTests(unittest.TestCase):
 
     def test_loader_rejects_post_denial_or_missing_paid_post(self):
         text = CONTRACT.read_text(encoding="utf-8")
+        marker = "\n    methods: [GET, POST]\n    denied_methods: [GET]\n"
+        self.assertEqual(text.count(marker), 3)
         choices = (
-            text.replace("denied_methods: [GET]", "denied_methods: [POST]", 1),
-            text.replace("methods: [GET, POST]\n    denied_methods: [GET]", "methods: [GET]\n    denied_methods: [GET]", 1),
+            text.replace(marker, "\n    methods: [GET, POST]\n    denied_methods: [POST]\n", 1),
+            text.replace(marker, "\n    methods: [GET]\n    denied_methods: [GET]\n", 1),
         )
         with tempfile.TemporaryDirectory() as tmp:
             for n, bad in enumerate(choices):
-                path = Path(tmp) / f"bad-{n}.yaml"
-                path.write_text(bad, encoding="utf-8")
-                with self.assertRaises(ContractError):
-                    load_contract(path)
+                with self.subTest(case=n):
+                    self.assertNotEqual(bad, text)
+                    self.assertEqual(bad.count(marker), 2)
+                    path = Path(tmp) / f"bad-{n}.yaml"
+                    # Exact LF bytes on every platform: reject the semantic mutation,
+                    # not a platform-specific line-ending conversion or a comment.
+                    path.write_bytes(bad.encode("utf-8"))
+                    self.assertNotIn(b"\r\n", path.read_bytes())
+                    with self.assertRaisesRegex(
+                        ContractError, "denied_methods may specify GET only on a paid GET\\+POST check"
+                    ):
+                        load_contract(path)
 
     def test_legacy_paid_contract_cannot_accept_method_denial(self):
         from dataclasses import replace
