@@ -9,7 +9,7 @@ import urllib.parse
 from typing import Any
 
 from .common import paginate_json, request_json, token_header
-from .github_inventory import discover_repositories
+from .github_inventory import discover_repositories, reconcile_owned_inventory
 from .github_ci import CI_SCOPE, MAX_CI_RUN_PAGES, MAX_CI_RUNS, RUN_WINDOW
 from .head_ci import classify_head_push_runs, witness, SHA40
 
@@ -1162,7 +1162,17 @@ def collect_github(
         ORG, headers=github_headers(), timeout=request_timeout, retries=retries,
         max_pages=MAX_PAGES,
     )
-    discovery_complete = discovered is not None
+    listing_observed = discovered is not None
+    inventory_reconciliation = reconcile_owned_inventory(
+        organization, len(discovered) if listing_observed else None,
+    )
+    discovery_complete = listing_observed and inventory_reconciliation["state"] == "MATCHED"
+    if listing_observed and not discovery_complete:
+        discovery_error = (
+            "organization owned repository total mismatch"
+            if inventory_reconciliation["state"] == "MISMATCH"
+            else "organization owned repository total unavailable"
+        )
     if discovered is None:
         discovered = [
             {"name": name, "full_name": f"{ORG}/{name}", "default_branch": "main"}
@@ -1244,8 +1254,9 @@ def collect_github(
     return {
         "discovery": {
             "complete": discovery_complete,
-            "scope": "organization-api" if discovery_complete else "fallback-subset",
+            "scope": "organization-api" if listing_observed else "fallback-subset",
             "error": discovery_error,
+            "inventory_reconciliation": inventory_reconciliation,
         },
         "summary": {
             "total": len(repos),
