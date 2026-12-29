@@ -222,8 +222,9 @@ def release_contract_errors(text: str, spec: str, packages: list[tuple[str, str]
     expect(f'\n  SZL_PACKAGES: "{spec}"\n' in text, "SZL_PACKAGES line is not the declared spec")
     # These accepted profiles are independent test expectations, not inferred
     # from the generated output or RELEASE_PROFILES under test.
-    locked_profile = packages in ([("szl-provctl", "pypi")], [("szl-evidence-mandate", "pypi")])
+    locked_profile = packages in ([("szl-provctl", "pypi")], [("szl-evidence-mandate", "pypi")], [("szl-blocked", "pypi")])
     sbom_profile = packages == [("szl-evidence-mandate", "pypi")]
+    blocked_profile = packages == [("szl-blocked", "pypi")]
     triggers = TRIGGERS
     if locked_profile:
         anchor = '      - ".github/scripts/szl_pypi_release_gate.py"\n'
@@ -235,6 +236,25 @@ def release_contract_errors(text: str, spec: str, packages: list[tuple[str, str]
         expect("--require-hashes -r requirements/ci/pypi-release.txt" in text,
                "profile requires hash-locked release tooling")
         expect('--upgrade "build>=1.2"' not in text, "profile has unbounded release tooling")
+    if blocked_profile:
+        triggers = triggers.replace(
+            '      - "src/**"\n      - "**/*.py"',
+            '      - "src/**"\n      - "torch-ext/**"\n      - "**/*.py"',
+        )
+        triggers += ('      - "src/**"\n'
+                     '      - "torch-ext/**"\n'
+                     '      - "**/*.py"\n')
+        ancestry = '''      - name: Verify protected-main ancestry (release only)
+        if: github.event_name == 'release'
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Release tag points at a commit outside protected main; refusing to build or publish"
+            exit 1
+          fi
+'''
+        expect(ancestry in text, "blocked profile requires fail-closed release ancestry")
+        expect('          fetch-depth: 0   # protected-main ancestry check needs origin/main\n' in text,
+               "blocked profile requires complete checkout history")
     expect("\n" + triggers + "\n" in text, "triggers changed")
     for forbidden in ("workflow_dispatch", "schedule:", "workflow_run", "pull_request_target"):
         expect(forbidden not in text, f"unexpected trigger {forbidden}")
@@ -249,6 +269,8 @@ def release_contract_errors(text: str, spec: str, packages: list[tuple[str, str]
 
     conditions = [line for line in text.split("\n") if line.lstrip().startswith("if: ")]
     expected_conditions = [f"        if: {RELEASE_ONLY}"]
+    if blocked_profile:
+        expected_conditions.insert(0, f"        if: {RELEASE_ONLY}")
     for name, _ in packages:
         condition = RELEASE_ONLY + (f" && needs.build.outputs.package == '{name}'" if multi else "")
         expected_conditions.append(f"    if: {condition}")

@@ -16,7 +16,7 @@ class OrganizationInventoryTests(unittest.TestCase):
         )
 
     def test_two_pages_cover_public_and_private_repositories(self):
-        rows = [{"full_name": f"szl-holdings/repo-{i}", "private": i >= 117}
+        rows = [{"id": i + 1, "full_name": f"szl-holdings/repo-{i}", "private": i >= 117}
                 for i in range(124)]
         url = "https://api.github.com/organizations/273360816/repos?page=2"
         with patch.object(inventory, "request_json", return_value=(self.metadata, {}, None)), \
@@ -47,9 +47,29 @@ class OrganizationInventoryTests(unittest.TestCase):
                 pages.assert_not_called()
 
     def test_foreign_or_duplicate_repository_is_rejected(self):
-        for rows in ([{"full_name": "foreign/repo"}],
-                     [{"full_name": "szl-holdings/a"}, {"full_name": "SZL-HOLDINGS/A"}]):
+        for rows in ([{"id": 1, "full_name": "foreign/repo"}],
+                     [{"id": 1, "full_name": "szl-holdings/a"},
+                      {"id": 2, "full_name": "SZL-HOLDINGS/A"}]):
             with self.subTest(rows=rows), \
+                 patch.object(inventory, "request_json", return_value=(self.metadata, {}, None)), \
+                 patch.object(inventory, "paginate_json", return_value=(rows, None)):
+                result, _, error = self.collect()
+                self.assertIsNone(result)
+                self.assertIn("identity", error)
+
+    def test_duplicate_id_under_changed_name_cannot_inflate_count(self):
+        rows = [{"id": 1, "full_name": "szl-holdings/old-name"},
+                {"id": 1, "full_name": "szl-holdings/new-name"}]
+        with patch.object(inventory, "request_json", return_value=(self.metadata, {}, None)), \
+             patch.object(inventory, "paginate_json", return_value=(rows, None)):
+            result, _, error = self.collect()
+        self.assertIsNone(result)
+        self.assertIn("identity", error)
+
+    def test_missing_or_malformed_repository_id_is_rejected(self):
+        for identifier in (None, True, False, 0, -1, "1", 1.0):
+            rows = [{"id": identifier, "full_name": "szl-holdings/a"}]
+            with self.subTest(identifier=identifier), \
                  patch.object(inventory, "request_json", return_value=(self.metadata, {}, None)), \
                  patch.object(inventory, "paginate_json", return_value=(rows, None)):
                 result, _, error = self.collect()

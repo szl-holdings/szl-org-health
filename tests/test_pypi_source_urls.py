@@ -11,6 +11,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 
+from tests.test_pypi_release_path_audit import CANONICAL_COMMIT, contents_payload
+
+
 ROOT = Path(__file__).resolve().parents[1]
 ORG = "szl-holdings"
 REPO = "sample-repo"
@@ -62,10 +65,15 @@ class FakeHttp:
 
     def get(self, url, accept=None, raw=False):
         self.calls.append(url)
-        if url.endswith("/.github/workflows/publish-pypi.yml"):
-            return 200, f'SZL_PACKAGES: "{PACKAGE}=.:pypi"\n'.encode()
-        if url.endswith("/.github/scripts/szl_pypi_release_gate.py"):
-            return 200, b"canonical fixture gate\n"
+        base = f"https://api.github.com/repos/{ORG}/{REPO}"
+        if url == base:
+            return 200, {"full_name": f"{ORG}/{REPO}", "default_branch": "main"}
+        if url == f"{base}/git/ref/heads/main":
+            return 200, {"ref": "refs/heads/main", "object": {"type": "commit", "sha": CANONICAL_COMMIT}}
+        for rel, body in ((".github/workflows/publish-pypi.yml", f'SZL_PACKAGES: "{PACKAGE}=.:pypi"\n'.encode()),
+                          (".github/scripts/szl_pypi_release_gate.py", b"canonical fixture gate\n")):
+            if url == f"{base}/contents/{rel}?ref={CANONICAL_COMMIT}":
+                return 200, contents_payload(rel, body)
         if url == f"https://pypi.org/pypi/{PACKAGE}/json":
             return 200, {"info": {"version": "1.0.0", "project_urls": {self.key: self.source}}, "urls": []}
         if url == f"https://pypi.org/simple/{PACKAGE}/":
@@ -133,7 +141,7 @@ class PyPISourceUrlTests(unittest.TestCase):
             audit.audit_release_repo(http, ORG, {"name": PACKAGE, "repo": REPO, "status": "published"}, canon, results, cache)
         source_result = [r for r in results if r["check"] == "pypi:source-url"]
         self.assertEqual(len(source_result), 1)
-        self.assertEqual(len(http.calls), 4)
+        self.assertEqual(len(http.calls), 6)
         self.assertEqual([r["status"] for r in results if r["check"] == "pypi:provenance"], ["UNKNOWN"])
         return source_result[0]["status"]
 
