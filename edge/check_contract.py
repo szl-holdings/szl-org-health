@@ -62,7 +62,8 @@ MAX_OFFERS = 16
 MIN_PRICE_ATOMIC = 1_000
 MAX_PRICE_ATOMIC = 100_000_000
 
-CLASSES = ("free", "paid", "internal")
+CLASSES = ("free", "paid", "internal", "unavailable")
+EXCLUDED_POSTS = {"/v1/completions", "/v1/responses"}
 METHODS = ("GET", "POST")
 OUTCOMES = (
     "ok",
@@ -82,6 +83,7 @@ OUTCOMES = (
 DEFAULT_ACCEPT = {
     "free": ("ok", "redirect", "origin-auth"),
     "paid": ("paywall",),
+    "unavailable": ("route-unavailable",),
     "internal": ("edge-block", "access-denied", "origin-auth"),
 }
 
@@ -112,7 +114,7 @@ CLIENT_KEYS = frozenset(
 )
 TERMS_KEYS = frozenset({"x402_version", "scheme", "network", "asset", "pay_to"})
 CHECK_KEYS = frozenset(
-    {"id", "class", "host", "path", "methods", "evidence", "rule_id", "price_atomic", "accept", "note"}
+    {"id", "class", "host", "path", "methods", "evidence", "rule_id", "price_atomic", "accept", "note", "denied_methods"}
 )
 REQUIRED_CHECK_KEYS = frozenset({"id", "class", "host", "path", "methods", "evidence"})
 INVENTORY_KEYS = frozenset({"zone", "rule_id", "description", "price_atomic", "audience", "scope"})
@@ -454,6 +456,7 @@ class Check:
     accept: tuple[str, ...]
     rule_id: str | None = None
     price_atomic: int | None = None
+    denied_methods: tuple[str, ...] = ()
 
     @property
     def url(self) -> str:
@@ -563,6 +566,22 @@ def _validate_check(raw: Any, index: int) -> Check:
     for method in methods:
         if method not in METHODS:
             raise ContractError(f"{where}: method {method!r} is not one of {', '.join(METHODS)}")
+    denied_methods: tuple[str, ...] = ()
+    if "denied_methods" in data:
+        denied_methods = _require_str_list(data["denied_methods"], f"{where}.denied_methods")
+        if cls != "paid" or denied_methods != ("GET",) or set(methods) != {"GET", "POST"}:
+            raise ContractError(f"{where}: denied_methods may specify GET only on a paid GET+POST check")
+    if cls == "unavailable" and (
+        host != "inference.a-11-oy.com" or path not in EXCLUDED_POSTS
+        or set(methods) != {"GET", "POST"} or "accept" in data
+    ):
+        raise ContractError(f"{where}: unavailable requires both methods on an excluded route")
+    if host == "inference.a-11-oy.com" and path in EXCLUDED_POSTS and cls != "unavailable":
+        raise ContractError(f"{where}: excluded routes must require marked refusal")
+    if host == "inference.a-11-oy.com" and path == "/v1/chat/completions" and (
+        cls != "paid" or denied_methods != ("GET",)
+    ):
+        raise ContractError(f"{where}: chat requires a marked GET refusal and a paid POST")
     evidence = _require_str(data["evidence"], f"{where}.evidence")
     if "note" in data:
         _require_str(data["note"], f"{where}.note")
@@ -572,7 +591,7 @@ def _validate_check(raw: Any, index: int) -> Check:
         rule_id = _require_str(rule_id, f"{where}.rule_id", pattern=RULE_ID_RE)
         price = _require_int(price, f"{where}.price_atomic", MIN_PRICE_ATOMIC, MAX_PRICE_ATOMIC)
         if "accept" in data:
-            raise ContractError(f"{where}: a paid check accepts exactly 402-paywall; remove 'accept'")
+            raise ContractError(f"{where}: a paid chargeable method accepts exactly 402-paywall; remove 'accept'")
         accept = DEFAULT_ACCEPT["paid"]
     else:
         if rule_id is not None or price is not None:
@@ -603,6 +622,7 @@ def _validate_check(raw: Any, index: int) -> Check:
         accept=tuple(accept),
         rule_id=rule_id,
         price_atomic=price,
+        denied_methods=denied_methods,
     )
 
 
@@ -1067,6 +1087,42 @@ def _hatun_readiness_claim(body: bytes) -> tuple[bool, str]:
     return True, "RUNTIME_READINESS_SELF_REPORT_ADMISSIBLE"
 
 
+def _refusal_evidence(observation: Observation, outcome: str, *, excluded_post: bool) -> bool:
+    expected = (404, "not-found", "deny:origin_route_unavailable", "not found") if excluded_post else (
+        405, "client-error", "deny:method", "method not allowed"
+    )
+    code, kind, marker, message = expected
+    # Response markers prove only the received contract, not internal origin routing.
+    if (outcome != kind or observation.status != code
+            or observation.header("payment-required")
+            or observation.header("x-szl-guard") != [marker]
+            or observation.header("cache-control") != ["no-store"]):
+        return False
+    allow = observation.header("allow")
+    methods = [method.strip() for method in allow[0].split(",")] if len(allow) == 1 else []
+    if excluded_post:
+        if allow:
+            return False
+    elif len(methods) != 2 or set(methods) != {"POST", "OPTIONS"}:
+        return False
+    content_type = observation.header("content-type")
+    if len(content_type) != 1 or content_type[0].split(";", 1)[0].strip().lower() != "application/json":
+        return False
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate JSON member")
+            obj[key] = value
+        return obj
+    try:
+        body = json.loads(observation.body.decode("utf-8"), object_pairs_hook=unique)
+    except (UnicodeDecodeError, ValueError, RecursionError):
+        return False
+    return (body == {"error": {"message": message, "code": code}}
+            and type(body["error"]["code"]) is int)
+
+
 def evaluate(check: Check, method: str, observation: Observation, terms: PaymentTerms) -> dict[str, Any]:
     """Apply the contract to one observation. Returns a receipt result row."""
     outcome, evidence = classify(observation)
@@ -1076,6 +1132,14 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
     if outcome == "paywall":
         decoded, _ = decode_payment_required(observation.header("payment-required"))
     verdict = "FAIL"
+    excluded = (check.cls == "unavailable" and check.host == "inference.a-11-oy.com"
+                and check.path in EXCLUDED_POSTS and set(check.methods) == {"GET", "POST"}
+                and check.rule_id is None and check.price_atomic is None
+                and not check.denied_methods and check.accept == DEFAULT_ACCEPT["unavailable"])
+    method_denial_required = method == "GET" and (
+        excluded or (check.cls == "paid" and check.denied_methods == ("GET",)
+                     and set(check.methods) == {"GET", "POST"})
+    )
     # A per-check accept list can only drop defaults. Outcomes outside the class
     # default (a 402 or a challenge on a free or internal check) never pass,
     # even if a caller built the Check without the loader.
@@ -1101,6 +1165,25 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
             message = f"transport-error: {evidence}"
         else:
             message = f"{label}: HTTP {status} is not an accepted free-surface response ({', '.join(check.accept)})"
+    elif method_denial_required:
+        if _refusal_evidence(observation, outcome, excluded_post=False):
+            verdict = "PASS"
+            outcome, label = "method-denied", "405-method-denied"
+            evidence = "guard refusal, allow list, no-store and exact JSON error match"
+            message = "405-method-denied: GET refusal contract observed; origin attribution not established"
+        else:
+            message = (
+                f"{label}: expected marked 405 method refusal, observed HTTP {status}; "
+                "origin attribution not established"
+            )
+    elif check.cls == "unavailable":
+        if excluded and method == "POST" and _refusal_evidence(observation, outcome, excluded_post=True):
+            verdict = "PASS"
+            outcome, label = "route-unavailable", "404-route-unavailable"
+            evidence = "guard marker, no-store and exact JSON error match"
+            message = "404-route-unavailable: excluded POST refused without a payment challenge"
+        else:
+            message = f"{label}: expected marked 404 refusal without a payment challenge"
     elif check.cls == "paid":
         if outcome == "paywall" and decoded is not None:
             problems = _paid_problems(decoded, check, terms)
@@ -1129,8 +1212,7 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
             message = f"{label}: Cloudflare Access refused the request ({evidence}) instead of answering 402"
         else:
             message = (
-                f"{label}: {method} reached the origin unpaid (HTTP {status}); the paywall rule did not "
-                f"charge this {method} request"
+                f"{label}: {method} returned HTTP {status} without a verified paywall; origin attribution not established"
             )
     else:  # internal
         if outcome in permitted and status == 403:
@@ -1179,12 +1261,12 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
         "classification_evidence": evidence,
         "elapsed_ms": observation.elapsed_ms,
         "expected": {
-            "accept": list(check.accept),
+            "accept": ["method-denied"] if method_denial_required else list(check.accept),
             **({"rule_id": check.rule_id, "price_atomic": check.price_atomic} if check.cls == "paid" else {}),
         },
     }
     observed: dict[str, Any] = {}
-    for name in ("location", "content-type", "cf-ray", "cf-mitigated", "server"):
+    for name in ("location", "content-type", "cf-ray", "cf-mitigated", "server", "x-szl-guard", "allow", "cache-control"):
         values = observation.header(name)
         if values:
             observed[name] = values[0][:200]
