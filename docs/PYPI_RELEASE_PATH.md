@@ -78,6 +78,16 @@ changes still require reviewed propagation to each consumer; the audit continues
 - The gate forbids empty wheels, leaked test packages, and unverified source URLs — the three defects
   the 2026-09-30 audit found in the queued set.
 
+## Router installed-wheel check
+
+For the single root package `szl-router`, the generated build job compares the
+staged wheel and sdist with the canonical gate receipt, installs that wheel in
+a fresh environment without network dependency resolution, and runs the pinned
+Router attempt-reader checker before artifact upload. The checker exercises the
+public JSONL command with a synthetic latency budget. Its reviewed SHA-256 is
+in the generator. A checker change requires updating that pin. Regenerate the
+consumer workflow from this source after the checker lands in Router.
+
 ## Known holds (owner decisions)
 
 See `reason` fields in the manifest: `szl-forge-inference` (layout),

@@ -829,6 +829,18 @@ def audit_private_marker(http: Http, org: str, m: dict, results: list, published
               f"PyPI project absence could not be established: HTTP {st}")
 
 
+def audit_renderer(render):
+    """Treat an unsupported remote spec as drift without stopping the estate audit."""
+    def expected_workflow(spec):
+        try:
+            return render(spec)
+        except ValueError:
+            # Parity only compares workflows that contain an SZL_PACKAGES declaration.
+            # Such a body can never equal the empty string.
+            return ""
+    return expected_workflow
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="governance/pypi/pypi-packages.v1.json")
@@ -853,7 +865,7 @@ def main() -> int:
         print("::error::canonical publish-pypi.yml does not match its generator; regenerate before auditing")
         return 1
     canon = {
-        "render": render,
+        "render": audit_renderer(render),
         "generator_sha256": sha256((canon_dir / "gen_publish_workflow.py").read_bytes()),
         "gate_sha256": sha256((canon_dir / "szl_pypi_release_gate.py").read_bytes()),
         "profiles": load_release_profiles(canon_dir),

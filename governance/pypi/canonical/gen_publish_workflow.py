@@ -5,6 +5,7 @@ Usage: gen_workflow.py "name=dir[:env];name2=dir2[:env]"  -> prints YAML
        gen_workflow.py --transport-probe  -> prints szl-org-health's own
        .github/workflows/pypi-artifact-transport.yml (same PINS, never publishes)
 """
+import re
 import sys
 
 # SHA pins: the ONLY definition of every action reference in the workflow. Each
@@ -103,6 +104,77 @@ def apply_release_profile(workflow: str, packages: list[dict]) -> str:
 """
         workflow = workflow.replace(marker, steps + marker, 1)
     return workflow
+
+
+def apply_router_wheel_check(workflow: str, packages: list[dict]) -> str:
+    """Check Router's staged wheel in the read-only build job; keep the generic gate."""
+    if not any(re.sub(r"[-_.]+", "-", pkg["name"]).lower() == "szl-router" for pkg in packages):
+        return workflow
+    if len(packages) != 1 or packages[0]["dir"] != "." or packages[0]["environment"] != "pypi":
+        raise ValueError("Router wheel check requires one root package in pypi")
+    gate_end = "          --outdir dist\n"
+    upload = use("upload", 6, "Upload release-gate receipt")
+    anchor = gate_end + upload
+    if workflow.count(anchor) != 1:
+        raise ValueError("canonical release-gate receipt upload anchor changed")
+    step = """      - name: Verify the Router reader from the staged distribution
+        run: |
+          python -I - <<'PYVERIFY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import tempfile
+
+          def digest(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+
+          event = os.environ["GITHUB_EVENT_NAME"]
+          if event not in ("release", "push", "pull_request"):
+              raise ValueError("unexpected Router publisher event")
+          output = Path("dist" if event == "release" else "dist/szl-router").resolve()
+          receipt_file = Path("release-gate.json")
+          receipt_bytes = receipt_file.read_bytes()
+          receipt, = json.loads(receipt_bytes)
+          if (re.sub(r"[-_.]+", "-", receipt["package"]).lower() != "szl-router"
+                  or receipt["repository"] != "szl-holdings/szl-router"
+                  or receipt["source_sha"] != os.environ["GITHUB_SHA"]
+                  or receipt["run_id"] != os.environ["GITHUB_RUN_ID"]
+                  or receipt["event"] != event or receipt["environment"] != "pypi"
+                  or receipt["ref"] != os.environ["GITHUB_REF_TYPE"] + ":" + os.environ["GITHUB_REF_NAME"]):
+              raise ValueError("the Router release receipt does not match this run")
+
+          def check_staged_files():
+              wheel, = output.glob("*.whl")
+              sdist, = output.glob("*.tar.gz")
+              files = (wheel, sdist)
+              if any(path.is_symlink() or not path.is_file() for path in files):
+                  raise ValueError("expected regular staged Router distributions")
+              if {path.name: digest(path) for path in files} != receipt["files"]:
+                  raise ValueError("staged Router distributions differ from the gate receipt")
+              return wheel
+
+          wheel = check_staged_files()
+          checker = Path("scripts/check_installed_attempt_reader.py").resolve()
+          if digest(checker) != "1fd29a0eca66372cb44f9787ca63cad871d2a4b2d8cd47ca0d776c305e401106":
+              raise ValueError("the Router wheel checker differs from its reviewed bytes")
+          with tempfile.TemporaryDirectory() as scratch:
+              env = Path(scratch) / "venv"
+              subprocess.run([sys.executable, "-I", "-m", "venv", str(env)], cwd=scratch, check=True)
+              python = str(env / "bin" / "python")
+              subprocess.run([python, "-I", "-m", "pip", "--isolated", "install", "--no-index",
+                              "--no-deps", "--no-cache-dir", str(wheel)], cwd=scratch, check=True)
+              subprocess.run([python, "-I", str(checker)], cwd=scratch, check=True, timeout=30)
+          if receipt_file.read_bytes() != receipt_bytes:
+              raise ValueError("Router gate receipt changed during the installed check")
+          check_staged_files()
+          PYVERIFY
+"""
+    return workflow.replace(anchor, gate_end + step + upload, 1)
 
 
 def render(spec: str) -> str:
@@ -235,7 +307,8 @@ jobs:
           skip-existing: false   # a duplicate version is a release error, never a silent skip
           print-hash: true
 """)
-    return apply_release_profile(head + "".join(jobs), pkgs)
+    workflow = apply_release_profile(head + "".join(jobs), pkgs)
+    return apply_router_wheel_check(workflow, pkgs)
 
 
 TRANSPORT_PROBE_PATH = ".github/workflows/pypi-artifact-transport.yml"
