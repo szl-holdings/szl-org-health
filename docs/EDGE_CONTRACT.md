@@ -18,6 +18,7 @@ secrets.
 | Class | An unpaid client must receive | Accepted outcomes |
 |---|---|---|
 | `free` | The surface, a redirect, or an origin authentication refusal. Never a 402. | `2xx`, `3xx`, `401/403-origin-auth` |
+| `unavailable` | Both probes require the declared guard markers and no payment challenge. | `405-method-denied` for GET and `404-route-unavailable` for POST |
 | `paid` | A 402 whose `PAYMENT-REQUIRED` header decodes (x402 v2) to the live rule: `amount` equal to the rule price in atomic units, plus `scheme`, `network`, `asset`, `payTo`, `x402Version` and `resource.url` equal to the probed URL. | `402-paywall` for chargeable methods; explicitly declared GET denial requires `405-method-denied` |
 | `internal` | A 403 that is not a bot challenge. | `403-edge-block`, `403-access`, `403-origin-auth` |
 
@@ -136,7 +137,7 @@ No historical publisher may be revived to bypass this gate.
 
 ## Requests
 
-- One request per declared method. For the three paid inference generation routes, GET is a negative method-refusal probe and POST is the payment challenge probe.
+- One request per declared method. All three inference paths check GET refusal. Only chat checks a payment challenge on POST.
 - POST sends the body `{}` with `Content-Type: application/json`. It fails the
   OpenAI-compatible request validators, so a POST that leaks past the paywall
   is rejected by the origin instead of starting a generation.
@@ -223,7 +224,7 @@ The loader also checks the contract against itself. Every rule in
 - **Internal paths.** The WAF custom rule "Block vLLM internals on inference
   host (/metrics /docs /openapi.json /redoc) except HQ Vigil", action `block`.
 
-The seed is 29 checks and 32 requests: 22 free, 3 paid (GET and POST each),
+The original seed was 29 checks and 32 requests: 22 free, 3 paid (GET and POST each),
 4 internal. `not_covered` lists the hosts and paths deliberately left out and
 why.
 
@@ -308,19 +309,20 @@ changes. Do not relax an expectation to make a run green.
    `python -m unittest tests.test_edge_contract -v`.
 4. Open a PR. After merge, dispatch the workflow and read the receipt.
 
+### Inference routes on 30 December 2026
 
-### Method-specific inference admission (2026-12-27 source candidate)
+[The approved pricing snapshot](https://github.com/szl-holdings/szl-gov/blob/be902cbd61d947b3803788a1857076361f2d08c0/pricing/snapshots/monetization-rules-2026-12-30.redacted.json)
+has one active rule. Its predicate selects only query-free POST to
+`https://inference.a-11-oy.com/v1/chat/completions`. The old description
+still mentions completions and responses. Match the predicate and rule ID.
+Chat POST must return the exact 20,000 atomic USDC challenge.
 
-The three generation endpoints declare `denied_methods: [GET]` only alongside
-GET and POST. A GET passes only with HTTP 405, exact `x-szl-guard: deny:method`,
-single `Allow: POST, OPTIONS` list (order-independent), `Cache-Control: no-store`,
-JSON content type, and the fixed method-not-allowed JSON error with integer 405.
-Duplicate/incorrect headers, payment challenge, bot challenge, other HTTP status,
-ambiguous or malformed JSON, and bare 405 all fail. POST cannot use this
-exception. This receipt records response evidence only, not cryptographic proof
-of Worker execution or that the origin was never reached.
-
-The observed Dec 27 run 52070727777 returned 405 on GET and matching 402 terms
-on POST. Its earlier receipt did not retain the guard marker, Allow or
-Cache-Control, so the three GET denials remain unverified. The candidate does
-not retroactively mark them green or change the deployed Worker or payment rule.
+The [gateway contract](https://github.com/szl-holdings/szl-ops-runbook/pull/51)
+excludes POST on `/v1/completions` and `/v1/responses`. Both require HTTP 404,
+`x-szl-guard: deny:origin_route_unavailable`, no Allow header and the exact
+JSON error "not found" with integer code 404. GET on all three paths requires
+HTTP 405, `x-szl-guard: deny:method`, an Allow list containing only POST and
+OPTIONS, and the exact JSON error "method not allowed" with integer code 405.
+Both refusals require a single JSON content type, no-store and no payment
+challenge. A generic 404 or 405 fails. These probes establish response
+behavior only. They do not verify settlement or model execution.

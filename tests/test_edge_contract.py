@@ -203,6 +203,15 @@ class _Stub(http.server.ThreadingHTTPServer):
         return f"127.0.0.1:{self.server_address[1]}"
 
 
+def unavailable_post() -> dict:
+    return {
+        "status": 404,
+        "headers": [("x-szl-guard", "deny:origin_route_unavailable"),
+                    ("cache-control", "no-store"), ("content-type", "application/json")],
+        "body": b'{"error":{"message":"not found","code":404}}',
+    }
+
+
 def method_denial() -> dict:
     return {
         "status": 405,
@@ -226,6 +235,8 @@ def intended_edge(contract) -> dict:
         for method in check.methods:
             if check.cls == "paid":
                 spec = method_denial() if method in check.denied_methods else paywall(check.url)
+            elif check.cls == "unavailable":
+                spec = method_denial() if method == "GET" else unavailable_post()
             elif check.cls == "internal":
                 spec = edge_block()
             else:
@@ -363,17 +374,19 @@ class ContractFileTests(unittest.TestCase):
         self.by_id = {check.id: check for check in self.contract.checks}
 
     def test_paid_inference_endpoints_match_the_live_rule(self) -> None:
-        for check_id, path, rule in (
-            ("inference-completions", "/v1/completions", "6babfd10032746f7863cda066d95125d"),
-            ("inference-responses", "/v1/responses", "6babfd10032746f7863cda066d95125d"),
-            ("inference-chat", "/v1/chat/completions", "41cee0f88822411baf864bb54e8b4727"),
-        ):
-            with self.subTest(check_id):
-                check = self.by_id[check_id]
-                self.assertEqual((check.cls, check.host, check.path), ("paid", "inference.a-11-oy.com", path))
-                self.assertEqual(check.methods, ("GET", "POST"))
-                self.assertEqual(check.denied_methods, ("GET",))
-                self.assertEqual((check.rule_id, check.price_atomic), (rule, 20000))
+        check = self.by_id["inference-chat"]
+        self.assertEqual((check.cls, check.host, check.path),
+                         ("paid", "inference.a-11-oy.com", "/v1/chat/completions"))
+        self.assertEqual(check.methods, ("GET", "POST"))
+        self.assertEqual(check.denied_methods, ("GET",))
+        self.assertEqual((check.rule_id, check.price_atomic), ("6babfd10032746f7863cda066d95125d", 20000))
+        for suffix in ("completions", "responses"):
+            excluded = self.by_id["inference-" + suffix]
+            self.assertEqual((excluded.cls, excluded.host, excluded.path),
+                             ("unavailable", "inference.a-11-oy.com", "/v1/" + suffix))
+            self.assertEqual(excluded.methods, ("GET", "POST"))
+            self.assertIsNone(excluded.rule_id)
+            self.assertIsNone(excluded.price_atomic)
         self.assertEqual(
             (self.contract.terms.scheme, self.contract.terms.network, self.contract.terms.x402_version),
             ("exact", "eip155:8453", 2),
@@ -460,36 +473,42 @@ class ContractValidationTests(unittest.TestCase):
     def test_paid_check_without_rule_or_with_a_wrong_price_is_rejected(self) -> None:
         self.assert_invalid(
             self.replace_once(
-                '    rule_id: "41cee0f88822411baf864bb54e8b4727"\n    price_atomic: 20000\n',
-                '    rule_id: "41cee0f88822411baf864bb54e8b4727"\n    price_atomic: 30000\n',
+                '    rule_id: "6babfd10032746f7863cda066d95125d"\n    price_atomic: 20000\n',
+                '    rule_id: "6babfd10032746f7863cda066d95125d"\n    price_atomic: 30000\n',
             ),
             "differs from the inventory price 20000",
         )
         self.assert_invalid(
             self.replace_once(
-                '    rule_id: "41cee0f88822411baf864bb54e8b4727"\n    price_atomic: 20000\n', ""
+                '    rule_id: "6babfd10032746f7863cda066d95125d"\n    price_atomic: 20000\n', ""
             ),
             "rule_id must be a non-empty string",
         )
 
     def test_verified_bot_rules_cannot_back_a_paid_probe(self) -> None:
-        self.assert_invalid(
-            self.replace_once(
-                '    rule_id: "41cee0f88822411baf864bb54e8b4727"\n    price_atomic: 20000\n',
-                '    rule_id: "b8026fdb4f0d42c6ba734ddd77e75644"\n    price_atomic: 25000\n',
-            ),
-            "charges verified bots only",
-        )
+        self.assert_invalid(self.replace_once("    audience: everyone", "    audience: verified-bots"),
+                            "charges verified bots only")
 
     def test_every_enabled_rule_is_probed_or_explained(self) -> None:
-        self.assert_invalid(
-            self.replace_once(
-                '  - rule_id: "b8026fdb4f0d42c6ba734ddd77e75644"\n'
-                '    reason: "Charges verified bots only (cf.client.bot); not observable from an unverified runner."\n',
-                "",
-            ),
-            "neither probed by a paid check nor listed in unprobed_rules",
-        )
+        extra = """  - zone: a-11-oy.com
+    rule_id: "b8026fdb4f0d42c6ba734ddd77e75644"
+    description: "Uncovered test rule"
+    price_atomic: 25000
+    audience: verified-bots
+    scope: "test"
+"""
+        self.assert_invalid(self.replace_once("rules_inventory:\n", "rules_inventory:\n" + extra),
+                            "neither probed by a paid check nor listed in unprobed_rules")
+
+    def test_cannot_repurpose_unavailable(self):
+        self.assert_invalid(self.source.replace("class: unavailable", "class: free", 1),
+                            "excluded routes must require marked refusal")
+        self.assert_invalid(self.source.replace("class: paid", "class: unavailable", 1),
+                            "denied_methods")
+        self.assert_invalid(self.source.replace("path: /v1/responses", "path: /v1/other", 1),
+                            "unavailable requires")
+        self.assert_invalid(self.source.replace("class: unavailable", "class: unavailable\n    accept: [ok]", 1),
+                            "unavailable requires")
 
     def test_closed_schema_and_unique_ids(self) -> None:
         self.assert_invalid(self.source + "surprise: true\n", "unknown keys: surprise")
@@ -710,7 +729,7 @@ class PaymentHeaderTests(unittest.TestCase):
 class MethodDenialTests(unittest.TestCase):
     def setUp(self):
         self.contract = load_contract(CONTRACT)
-        self.check = next(c for c in self.contract.checks if c.id == "inference-completions")
+        self.check = next(c for c in self.contract.checks if c.id == "inference-chat")
 
     def observe(self, spec):
         headers = {}
@@ -727,6 +746,27 @@ class MethodDenialTests(unittest.TestCase):
         self.assertEqual(evaluate(self.check, "POST", self.observe(spec), self.contract.terms)["verdict"], "FAIL")
         self.assertEqual(evaluate(self.check, "POST", self.observe(paywall(self.check.url)), self.contract.terms)["verdict"], "PASS")
         self.assertEqual(evaluate(self.check, "GET", self.observe(paywall(self.check.url)), self.contract.terms)["verdict"], "FAIL")
+
+    def test_unavailable_post_requires_guard_and_exact_body_without_payment(self):
+        from dataclasses import replace
+        spec = unavailable_post()
+        terms = self.contract.terms
+        for route in [c for c in self.contract.checks if c.cls == "unavailable"]:
+            valid = self.observe(spec)
+            self.assertEqual(evaluate(route, "POST", valid, terms)["verdict"], "PASS")
+            self.assertEqual(evaluate(self.check, "POST", valid, terms)["verdict"], "FAIL")
+            self.assertEqual(evaluate(replace(route, path=self.check.path), "POST", valid, terms)["verdict"], "FAIL")
+            cases = [challenge(), paywall(route.url), ok("wrong"), method_denial(),
+                     {**spec, "headers": []}, {**spec, "status": 405},
+                     {**spec, "body": b'{"error":{"message":"not found","code":404.0}}'},
+                     {**spec, "body": b'{"error":{"message":"not found","code":404,"code":404}}'},
+                     {**spec, "body": b'[' * 1100 + b']' * 1100}]
+            for extra in [("payment-required", "bad"), ("allow", "POST"), *spec["headers"]]:
+                cases.append({**spec, "headers": spec["headers"] + [extra]})
+            for index in range(3):
+                cases.append({**spec, "headers": spec["headers"][:index] + spec["headers"][index + 1:]})
+            for changed in cases:
+                self.assertEqual(evaluate(route, "POST", self.observe(changed), terms)["verdict"], "FAIL")
 
     def test_rejects_bare_405_success_challenge_and_ambiguous_evidence(self):
         variants = [
@@ -751,7 +791,7 @@ class MethodDenialTests(unittest.TestCase):
     def test_loader_rejects_post_denial_or_missing_paid_post(self):
         text = CONTRACT.read_text(encoding="utf-8")
         marker = "\n    methods: [GET, POST]\n    denied_methods: [GET]\n"
-        self.assertEqual(text.count(marker), 3)
+        self.assertEqual(text.count(marker), 1)
         choices = (
             text.replace(marker, "\n    methods: [GET, POST]\n    denied_methods: [POST]\n", 1),
             text.replace(marker, "\n    methods: [GET]\n    denied_methods: [GET]\n", 1),
@@ -760,7 +800,7 @@ class MethodDenialTests(unittest.TestCase):
             for n, bad in enumerate(choices):
                 with self.subTest(case=n):
                     self.assertNotEqual(bad, text)
-                    self.assertEqual(bad.count(marker), 2)
+                    self.assertEqual(bad.count(marker), 0)
                     path = Path(tmp) / f"bad-{n}.yaml"
                     # Exact LF bytes on every platform: reject the semantic mutation,
                     # not a platform-specific line-ending conversion or a comment.
@@ -800,7 +840,7 @@ class LiveShapeRunTests(_ContractRun):
                 self.assertEqual(request["headers"].get("Content-Type"), "application/json")
         hosts = {request["host"] for request in stub.requests}
         self.assertEqual(hosts, {check.host for check in self.contract.checks})
-        paid = self.rows(receipt, "inference-completions")
+        paid = self.rows(receipt, "inference-chat")
         self.assertEqual(set(paid), {"GET", "POST"})
         self.assertIn("amount 20000 = rule 6babfd10032746f7863cda066d95125d price", paid["POST"]["message"])
         self.assertEqual(paid["POST"]["observed"]["x402"]["offers"][0]["amount"], 20000)
@@ -813,7 +853,7 @@ class LiveShapeRunTests(_ContractRun):
     def test_post_that_reaches_the_origin_unpaid_is_a_violation(self) -> None:
         routes = intended_edge(self.contract)
         for check in self.contract.checks:
-            if check.cls == "paid":
+            if check.cls in ("paid", "unavailable"):
                 routes[(check.host, "POST", check.path)] = validation_error()
         code, receipt, _, output = self.run_checker(routes)
         self.assertEqual(code, 1)
@@ -823,7 +863,8 @@ class LiveShapeRunTests(_ContractRun):
             rows = self.rows(receipt, check_id)
             self.assertEqual(rows["GET"]["verdict"], "PASS")
             self.assertEqual(rows["POST"]["verdict"], "FAIL")
-            self.assertIn("POST returned HTTP 422 without a verified paywall", rows["POST"]["message"])
+            message = "POST returned HTTP 422 without a verified paywall" if check_id == "inference-chat" else "expected marked 404 refusal"
+            self.assertIn(message, rows["POST"]["message"])
         self.assertIn("FAIL  paid", output)
 
     def test_free_surface_charged_again_is_a_402_paywall_violation(self) -> None:
@@ -836,26 +877,26 @@ class LiveShapeRunTests(_ContractRun):
         self.assertIn("charged 100000 atomic units", row["message"])
 
     def test_paid_terms_must_match_the_rule(self) -> None:
-        url = "https://inference.a-11-oy.com/v1/completions"
+        url = "https://inference.a-11-oy.com/v1/chat/completions"
         variants = {
             "amount": (paywall(url, amount=100000), "amount 100000 != rule 6babfd10032746f7863cda066d95125d price 20000"),
             "pay_to": (paywall(url, offer={"payTo": "0x" + "1" * 40}), "no offer with scheme exact"),
             "network": (paywall(url, offer={"network": "eip155:1"}), "no offer with scheme exact"),
-            "resource": (paywall(url, resource_url="https://evil.example/v1/completions"), "resource.url"),
+            "resource": (paywall(url, resource_url="https://evil.example/v1/chat/completions"), "resource.url"),
             "version": (paywall(url, version=1), "x402Version 1 != 2"),
             "no header": ({"status": 402, "headers": [], "body": b"pay"}, "402-unparsed"),
         }
         for name, (spec, fragment) in variants.items():
             with self.subTest(name):
                 routes = intended_edge(self.contract)
-                routes[("inference.a-11-oy.com", "POST", "/v1/completions")] = spec
-                code, receipt, _, _ = self.run_checker(routes, "--only", "inference-completions")
+                routes[("inference.a-11-oy.com", "POST", "/v1/chat/completions")] = spec
+                code, receipt, _, _ = self.run_checker(routes, "--only", "inference-chat")
                 self.assertEqual(code, 1)
                 self.assertEqual(receipt["selection"], "subset")
-                row = self.rows(receipt, "inference-completions")["POST"]
+                row = self.rows(receipt, "inference-chat")["POST"]
                 self.assertEqual(row["verdict"], "FAIL")
                 self.assertIn(fragment, row["message"])
-                self.assertEqual(self.rows(receipt, "inference-completions")["GET"]["verdict"], "PASS")
+                self.assertEqual(self.rows(receipt, "inference-chat")["GET"]["verdict"], "PASS")
 
     def test_challenges_are_named_and_never_pass(self) -> None:
         routes = intended_edge(self.contract)

@@ -62,7 +62,8 @@ MAX_OFFERS = 16
 MIN_PRICE_ATOMIC = 1_000
 MAX_PRICE_ATOMIC = 100_000_000
 
-CLASSES = ("free", "paid", "internal")
+CLASSES = ("free", "paid", "internal", "unavailable")
+EXCLUDED_POSTS = {"/v1/completions", "/v1/responses"}
 METHODS = ("GET", "POST")
 OUTCOMES = (
     "ok",
@@ -82,6 +83,7 @@ OUTCOMES = (
 DEFAULT_ACCEPT = {
     "free": ("ok", "redirect", "origin-auth"),
     "paid": ("paywall",),
+    "unavailable": ("route-unavailable",),
     "internal": ("edge-block", "access-denied", "origin-auth"),
 }
 
@@ -569,6 +571,17 @@ def _validate_check(raw: Any, index: int) -> Check:
         denied_methods = _require_str_list(data["denied_methods"], f"{where}.denied_methods")
         if cls != "paid" or denied_methods != ("GET",) or set(methods) != {"GET", "POST"}:
             raise ContractError(f"{where}: denied_methods may specify GET only on a paid GET+POST check")
+    if cls == "unavailable" and (
+        host != "inference.a-11-oy.com" or path not in EXCLUDED_POSTS
+        or set(methods) != {"GET", "POST"} or "accept" in data
+    ):
+        raise ContractError(f"{where}: unavailable requires both methods on an excluded route")
+    if host == "inference.a-11-oy.com" and path in EXCLUDED_POSTS and cls != "unavailable":
+        raise ContractError(f"{where}: excluded routes must require marked refusal")
+    if host == "inference.a-11-oy.com" and path == "/v1/chat/completions" and (
+        cls != "paid" or denied_methods != ("GET",)
+    ):
+        raise ContractError(f"{where}: chat requires a marked GET refusal and a paid POST")
     evidence = _require_str(data["evidence"], f"{where}.evidence")
     if "note" in data:
         _require_str(data["note"], f"{where}.note")
@@ -1074,16 +1087,23 @@ def _hatun_readiness_claim(body: bytes) -> tuple[bool, str]:
     return True, "RUNTIME_READINESS_SELF_REPORT_ADMISSIBLE"
 
 
-def _method_denial_evidence(observation: Observation, outcome: str) -> bool:
+def _refusal_evidence(observation: Observation, outcome: str, *, excluded_post: bool) -> bool:
+    expected = (404, "not-found", "deny:origin_route_unavailable", "not found") if excluded_post else (
+        405, "client-error", "deny:method", "method not allowed"
+    )
+    code, kind, marker, message = expected
     # Response markers prove only the received contract, not internal origin routing.
-    if (outcome != "client-error" or observation.status != 405
+    if (outcome != kind or observation.status != code
             or observation.header("payment-required")
-            or observation.header("x-szl-guard") != ["deny:method"]
+            or observation.header("x-szl-guard") != [marker]
             or observation.header("cache-control") != ["no-store"]):
         return False
     allow = observation.header("allow")
     methods = [method.strip() for method in allow[0].split(",")] if len(allow) == 1 else []
-    if len(methods) != 2 or set(methods) != {"POST", "OPTIONS"}:
+    if excluded_post:
+        if allow:
+            return False
+    elif len(methods) != 2 or set(methods) != {"POST", "OPTIONS"}:
         return False
     content_type = observation.header("content-type")
     if len(content_type) != 1 or content_type[0].split(";", 1)[0].strip().lower() != "application/json":
@@ -1097,9 +1117,9 @@ def _method_denial_evidence(observation: Observation, outcome: str) -> bool:
         return obj
     try:
         body = json.loads(observation.body.decode("utf-8"), object_pairs_hook=unique)
-    except (UnicodeDecodeError, ValueError):
+    except (UnicodeDecodeError, ValueError, RecursionError):
         return False
-    return (body == {"error": {"message": "method not allowed", "code": 405}}
+    return (body == {"error": {"message": message, "code": code}}
             and type(body["error"]["code"]) is int)
 
 
@@ -1112,9 +1132,14 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
     if outcome == "paywall":
         decoded, _ = decode_payment_required(observation.header("payment-required"))
     verdict = "FAIL"
-    method_denial_required = (check.cls == "paid" and method == "GET"
-                              and check.denied_methods == ("GET",)
-                              and set(check.methods) == {"GET", "POST"})
+    excluded = (check.cls == "unavailable" and check.host == "inference.a-11-oy.com"
+                and check.path in EXCLUDED_POSTS and set(check.methods) == {"GET", "POST"}
+                and check.rule_id is None and check.price_atomic is None
+                and not check.denied_methods and check.accept == DEFAULT_ACCEPT["unavailable"])
+    method_denial_required = method == "GET" and (
+        excluded or (check.cls == "paid" and check.denied_methods == ("GET",)
+                     and set(check.methods) == {"GET", "POST"})
+    )
     # A per-check accept list can only drop defaults. Outcomes outside the class
     # default (a 402 or a challenge on a free or internal check) never pass,
     # even if a caller built the Check without the loader.
@@ -1141,7 +1166,7 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
         else:
             message = f"{label}: HTTP {status} is not an accepted free-surface response ({', '.join(check.accept)})"
     elif method_denial_required:
-        if _method_denial_evidence(observation, outcome):
+        if _refusal_evidence(observation, outcome, excluded_post=False):
             verdict = "PASS"
             outcome, label = "method-denied", "405-method-denied"
             evidence = "guard refusal, allow list, no-store and exact JSON error match"
@@ -1151,6 +1176,14 @@ def evaluate(check: Check, method: str, observation: Observation, terms: Payment
                 f"{label}: expected marked 405 method refusal, observed HTTP {status}; "
                 "origin attribution not established"
             )
+    elif check.cls == "unavailable":
+        if excluded and method == "POST" and _refusal_evidence(observation, outcome, excluded_post=True):
+            verdict = "PASS"
+            outcome, label = "route-unavailable", "404-route-unavailable"
+            evidence = "guard marker, no-store and exact JSON error match"
+            message = "404-route-unavailable: excluded POST refused without a payment challenge"
+        else:
+            message = f"{label}: expected marked 404 refusal without a payment challenge"
     elif check.cls == "paid":
         if outcome == "paywall" and decoded is not None:
             problems = _paid_problems(decoded, check, terms)

@@ -11,6 +11,7 @@
 #             scheme, network, asset, payTo and resource URL equal the live rule.
 #             For explicit denied_methods: [GET], require marked 405, no-store,
 #             exact allow list and method-error JSON; bare 405 remains FAIL.
+#   unavailable  marked GET 405 and marked POST 404 on the two excluded paths.
 #   internal  403 that is not a bot challenge.
 #
 # Seeded on 2026-11-06 from the coordinator's read-only evidence:
@@ -26,11 +27,12 @@
 # hostname or integer.
 
 schema: szl.edge-contract/v1
-as_of: "2026-11-14"
+as_of: "2026-12-30"
 owner_decision: "2026-11-06 paywall decision: charge API/MCP hosts only; websites, /pricing, the proof site, health and /.well-known paths stay free."
 
 sources:
-  live_rules: "Monetization Gateway rules read at about 16:26Z (_cf/monetization_rules_1650.json), with the three 16:27Z disables (_cf/monetization_changes_1655.json) applied"
+  exact_chat: "szl-holdings/szl-gov@be902cbd61d947b3803788a1857076361f2d08c0 pricing/snapshots/monetization-rules-2026-12-30.redacted.json"
+  historical_rules: "Monetization Gateway rules read at about 16:26Z (_cf/monetization_rules_1650.json), with the three 16:27Z disables (_cf/monetization_changes_1655.json) applied"
   scans_before: "_cf/scans/run3.log (URL Scanner, before the 16:27Z change)"
   scans_after: "_cf/scans/run4.log (URL Scanner, after the 16:27Z change)"
   waf: "WAF custom rules in _cf/inspect_1610.json (16:10Z); redirect rules in _cf/cf_audit.json (15:06Z)"
@@ -57,52 +59,21 @@ unpaid_client:
   post_content_type: application/json
 
 payment_terms:
-  # Decoded PAYMENT-REQUIRED header of the live gateway 402 on
-  # GET https://inference.a-11-oy.com/v1/completions: x402Version 2,
-  # scheme exact, network eip155:8453 (Base), asset USDC, amount 20000.
-  # Since 2026-11-13 06:47Z every observed challenge offers the payTo below
-  # and a11oy #3409 aligned the GitHub-side x402 pricing to the same address;
-  # the 2026-11-06 seed address is superseded.
+  # Exact chat POST challenge verified on 2026-12-30.
   x402_version: 2
   scheme: exact
   network: "eip155:8453"
   asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
   pay_to: "0x7b133ef996852c223379d6d1245430300970291A"
 
-# Every rule that is enabled after the 16:27Z change. 13 rules are disabled
-# (10 were already disabled in the 16:26Z read, 3 were disabled at 16:27Z);
-# the szl-estate-os Cloudflare drift check watches their enabled flags.
+# Enabled rules in the December 30 snapshot. Match by predicate, not legacy name.
 rules_inventory:
   - zone: a-11-oy.com
     rule_id: "6babfd10032746f7863cda066d95125d"
     description: "Completions/Responses - Nemotron Estate flagship (everyone, x402) [2026-11-06 leak fix]"
     price_atomic: 20000
     audience: everyone
-    scope: "host inference.a-11-oy.com, path starts with /v1/completions or /v1/responses"
-  - zone: a-11-oy.com
-    rule_id: "41cee0f88822411baf864bb54e8b4727"
-    description: "Doctrine chat - Nemotron Estate flagship (everyone, x402)"
-    price_atomic: 20000
-    audience: everyone
-    scope: "any a-11-oy.com host (no host condition), path starts with /v1/chat/"
-  - zone: a-11-oy.com
-    rule_id: "94dc6d8169a84173bf0005bea66e50eb"
-    description: "Premium API mesh/frontier (bots)"
-    price_atomic: 50000
-    audience: verified-bots
-    scope: "path starts with /api/a11oy/v1/mesh/ or /api/a11oy/v1/frontier/, cf.client.bot"
-  - zone: a-11-oy.com
-    rule_id: "b8026fdb4f0d42c6ba734ddd77e75644"
-    description: "Premium attest/ledger APIs (bots)"
-    price_atomic: 25000
-    audience: verified-bots
-    scope: "path starts with /api/a11oy/v1/attest/ or /api/a11oy/v1/ledger, cf.client.bot"
-
-unprobed_rules:
-  - rule_id: "94dc6d8169a84173bf0005bea66e50eb"
-    reason: "Charges verified bots only (cf.client.bot). A GitHub-hosted runner is not a verified bot, so an unpaid probe cannot observe this charge (monetization_platform_a11oy C3: a runner got 200 where the scanner got 402)."
-  - rule_id: "b8026fdb4f0d42c6ba734ddd77e75644"
-    reason: "Charges verified bots only (cf.client.bot); not observable from an unverified runner."
+    scope: "exact POST on inference.a-11-oy.com/v1/chat/completions with empty query"
 
 checks:
   # ---------------------------------------------------------------- free
@@ -247,32 +218,26 @@ checks:
 
   # ---------------------------------------------------------------- paid
   - id: inference-completions
-    class: paid
+    class: unavailable
     host: inference.a-11-oy.com
     path: /v1/completions
     methods: [GET, POST]
-    denied_methods: [GET]
-    rule_id: "6babfd10032746f7863cda066d95125d"
-    price_atomic: 20000
-    evidence: "2026-12-27 run 52070727777 observed GET 405 and POST 402 with matching terms. Annotated guard source at 45e86ee requires deny:method, POST/OPTIONS, and no-store; old receipt omitted marker, so GET refusal remains unverified."
+    evidence: "szl-ops-runbook #51. On 2026-12-30 the guard returned marked 405 on GET and marked 404 on POST without a challenge."
   - id: inference-responses
-    class: paid
+    class: unavailable
     host: inference.a-11-oy.com
     path: /v1/responses
     methods: [GET, POST]
-    denied_methods: [GET]
-    rule_id: "6babfd10032746f7863cda066d95125d"
-    price_atomic: 20000
-    evidence: "2026-12-27 run 52070727777 observed GET 405 and POST 402; require exact guard refusal response, not merely status."
+    evidence: "szl-ops-runbook #51. On 2026-12-30 the guard returned marked 405 on GET and marked 404 on POST without a challenge."
   - id: inference-chat
     class: paid
     host: inference.a-11-oy.com
     path: /v1/chat/completions
     methods: [GET, POST]
     denied_methods: [GET]
-    rule_id: "41cee0f88822411baf864bb54e8b4727"
+    rule_id: "6babfd10032746f7863cda066d95125d"
     price_atomic: 20000
-    evidence: "2026-12-27 run 52070727777 observed GET 405 and POST 402; require exact guard refusal response, not merely status."
+    evidence: "szl-gov #66. On 2026-12-30 GET returned a marked 405 and POST returned the exact 402 terms."
 
   # ---------------------------------------------------------------- internal
   - id: inference-metrics
@@ -307,8 +272,6 @@ not_covered:
     reason: "Not covered by any owner decision. Latent exposure without an Access app (MONETIZATION_REPORT G-02; CLOUDFLARE_REPORT 17:05Z): gpu 502 and meter2 403 in run5.log."
   - target: "a-11-oy.com /llms.txt, /favicon.ico, /.well-known/x402-pricing.json, /.webmcp/bridge.js"
     reason: "Listed free in MONETIZATION_REPORT 4.5.1, but no evidence that the origin serves them; add each once a live run shows it is served."
-  - target: "/v1/chat/ on hosts other than inference."
-    reason: "Rule 41cee0f8 has no host condition, so it also charges /v1/chat/ on the apex website and every other a-11-oy.com host; the contract probes the inference host only (MONETIZATION_REPORT 4.3 R1 scopes the rule to inference)."
   - target: "verified-bot-only rules, enabled or disabled"
     reason: "An unverified runner is never charged by a cf.client.bot rule, so re-enabling one (for example the $0.10 catch-all 5303c2e1 or the a11oy.net $1.00 rule 56a20485) does not turn these checks red. The szl-estate-os Cloudflare drift check covers rule enabled flags."
   - target: "showcase.a-11-oy.com, dev.a-11-oy.com, szlholdings.com"
