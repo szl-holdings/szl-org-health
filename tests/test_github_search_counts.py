@@ -30,7 +30,8 @@ class GitHubSearchCountTests(unittest.TestCase):
             mock.patch.object(github, "github_headers", return_value={}),
             mock.patch.object(
                 github, "discover_repositories",
-                return_value=([], {"id": 273360816, "login": "szl-holdings"}, None),
+                return_value=([], {"id": 273360816, "login": "szl-holdings",
+                                   "public_repos": 0, "owned_private_repos": 0}, None),
             ),
             mock.patch.object(github, "_all_alerts", return_value=([], None)),
             mock.patch.object(github, "gh", side_effect=search) as requests,
