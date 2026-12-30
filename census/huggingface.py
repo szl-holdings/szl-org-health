@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import concurrent.futures as cf
 import hashlib
 import json
@@ -1310,6 +1311,128 @@ def _authenticate_github_claim(
     return "OBSERVED", None
 
 
+ATTESTATION_MAX_BYTES = 2 * 1024 * 1024
+_ATTESTATION_PAYLOAD_MAX = 512 * 1024
+
+
+def _declared_artifact_provenance(claims):
+    """Return the runtime's own statement about which manifest it serves.
+
+    A measured-byte comparison proves the Space serves the manifest's inventory.
+    It cannot prove the manifest itself came from the signed run, because a
+    manifest is only a file. The runtime therefore declares the subject digest
+    GitHub attested for it, and the census checks that declaration against the
+    bytes it read and against GitHub's own attestation index.
+    """
+    for claim in claims:
+        payload = claim.get("payload")
+        if not isinstance(payload, dict):
+            continue
+        containers = [payload]
+        deployment = payload.get("deployment")
+        if isinstance(deployment, dict):
+            containers.append(deployment)
+        for container in containers:
+            candidate = container.get("artifact_provenance")
+            if isinstance(candidate, dict):
+                return candidate
+    return None
+
+
+def _attestation_names_subject(entry: Any, digest: str) -> bool:
+    """Return True when this attestation statement names the manifest digest.
+
+    Asking GitHub by digest proves SOMETHING in the repository has that digest.
+    The statement itself is the stronger evidence: it lists subject names and
+    digests, so the census reads it and requires the served manifest digest to
+    appear as a subject. Anything unreadable is treated as "not proven".
+    """
+    if not isinstance(entry, dict):
+        return False
+    bundle = entry.get("bundle")
+    if not isinstance(bundle, dict):
+        return False
+    envelope = bundle.get("dsseEnvelope")
+    if not isinstance(envelope, dict):
+        return False
+    payload = envelope.get("payload")
+    if not isinstance(payload, str) or not payload or len(payload) > _ATTESTATION_PAYLOAD_MAX:
+        return False
+    try:
+        raw = base64.b64decode(payload, validate=True)
+        statement = json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeError):
+        return False
+    if not isinstance(statement, dict):
+        return False
+    subjects = statement.get("subject")
+    if not isinstance(subjects, list) or not subjects:
+        return False
+    for subject in subjects:
+        if not isinstance(subject, dict):
+            continue
+        digests = subject.get("digest")
+        if isinstance(digests, dict) and str(digests.get("sha256") or "").lower() == digest:
+            return True
+    return False
+
+
+def _measured_manifest_provenance(
+    manifest_url: str,
+    subject_sha256: str,
+    repository: str,
+    headers: dict[str, str],
+    headers_hf: dict[str, str],
+):
+    """Bind the served manifest bytes to a GitHub attestation for this repository.
+
+    Returns ``(state, error, measured_digest)``. The digest is reported either
+    way so an operator can reproduce the check by hand.
+    """
+    body, _, error = request_bytes(
+        manifest_url, headers=headers_hf, timeout=12, retries=0,
+        max_bytes=ATTESTATION_MAX_BYTES,
+    )
+    if error or body is None:
+        return "UNKNOWN", "served manifest bytes could not be measured", None
+    digest = hashlib.sha256(body).hexdigest()
+    if digest != subject_sha256:
+        return (
+            "INVALID",
+            "declared manifest subject digest contradicts the served manifest bytes",
+            digest,
+        )
+    attestation_url = (
+        f"{GITHUB_API}/repos/{urllib.parse.quote(repository, safe='/')}"
+        f"/attestations/{digest}"
+    )
+    payload, _, error = request_json(
+        attestation_url, headers=headers, timeout=20, retries=1
+    )
+    if error or not isinstance(payload, dict):
+        return (
+            "UNKNOWN",
+            f"GitHub attestation lookup for the served manifest failed: {error or 'invalid response'}",
+            digest,
+        )
+    attestations = payload.get("attestations")
+    if not isinstance(attestations, list) or not attestations:
+        return (
+            "INVALID",
+            "GitHub holds no attestation for the digest of the served manifest",
+            digest,
+        )
+    if not any(_attestation_names_subject(entry, digest) for entry in attestations):
+        return (
+            "INVALID",
+            "GitHub attestations do not name the served manifest digest as a "
+            "statement subject",
+            digest,
+        )
+    return "OBSERVED", None, digest
+
+
+
 def _resolve_v2_binding(claims, repo_id, repo_revision, runtime_revision):
     """Corroborate three v2 documents, immutable bytes, and signed source/run."""
     by_mode = {claim.get("mode"): claim for claim in claims}
@@ -1377,11 +1500,40 @@ def _resolve_v2_binding(claims, repo_id, repo_revision, runtime_revision):
         return "UNKNOWN", artifact_error, claim
     if github_state != "OBSERVED":
         return github_state, github_error, claim
-    return (
-        "UNKNOWN",
-        "v2 documents and immutable bytes agree, but artifact provenance linking the manifest to the signed GitHub run is unavailable",
-        claim,
+    provenance = _declared_artifact_provenance(claims)
+    if provenance is None:
+        return (
+            "UNKNOWN",
+            "artifact provenance linking the manifest to the signed GitHub run is "
+            "unavailable: the runtime declares no artifact_provenance subject",
+            claim,
+        )
+    subject = str(provenance.get("subject_sha256") or "").strip().lower()
+    if not SHA256.fullmatch(subject):
+        return (
+            "INVALID",
+            "declared artifact provenance subject is not a SHA-256 digest",
+            claim,
+        )
+    manifest_path = str(manifest.get("evidence") or "")
+    if not manifest_path:
+        return "UNKNOWN", "served manifest identity is unavailable", claim
+    manifest_url = (
+        f"{HF}/spaces/{urllib.parse.quote(repo_id, safe='/')}/resolve/"
+        f"{repo_revision}/{urllib.parse.quote(manifest_path, safe='/')}"
     )
+    state, error, measured = _measured_manifest_provenance(
+        manifest_url,
+        subject,
+        str(manifest.get("repository") or ""),
+        _github_headers(),
+        hf_headers(),
+    )
+    if measured is not None:
+        claim["manifest_subject_sha256"] = measured
+    if state != "OBSERVED":
+        return state, error, claim
+    return "OBSERVED", None, claim
 
 
 def _resolve_space_source_binding(

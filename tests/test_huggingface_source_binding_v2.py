@@ -1,5 +1,6 @@
 """Independent runtime, immutable artifact, and GitHub evidence for v2 Spaces."""
 
+import base64
 import copy
 import hashlib
 import json
@@ -25,6 +26,21 @@ MANIFEST_URL = (
 )
 ARTIFACT_URL = f"https://huggingface.co/spaces/{SPACE}/resolve/{HF_REVISION}/app.js"
 GITHUB_ROOT = f"https://api.github.com/repos/{REPOSITORY}"
+MANIFEST_BYTES = b'{"schema":"szl.hf-deploy-manifest/v2"}'
+MANIFEST_SUBJECT = hashlib.sha256(MANIFEST_BYTES).hexdigest()
+
+
+def attestation_for(digest: str, name: str = "hf-deploy-manifest.json") -> dict:
+    """Build the GitHub attestation entry a real lookup returns for that digest."""
+    statement = {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [{"name": name, "digest": {"sha256": digest}}],
+        "predicateType": "https://slsa.dev/provenance/v1",
+        "predicate": {},
+    }
+    encoded = base64.b64encode(json.dumps(statement).encode("utf-8")).decode("ascii")
+    return {"bundle": {"dsseEnvelope": {"payload": encoded, "payloadType": "application/vnd.in-toto+json"}}}
+
 
 
 def immune_bundle() -> dict:
@@ -116,6 +132,9 @@ class HuggingFaceSourceBindingV2Tests(unittest.TestCase):
         artifact_error=None,
         artifact_responses=None,
         github_error=None,
+        manifest_bytes=MANIFEST_BYTES,
+        attestation_payload=None,
+        attestation_error=None,
     ):
         bundle = copy.deepcopy(bundle if bundle is not None else immune_bundle())
         documents = {
@@ -128,6 +147,17 @@ class HuggingFaceSourceBindingV2Tests(unittest.TestCase):
         }
 
         def request(url, **kwargs):
+            if url.startswith(f"{GITHUB_ROOT}/attestations/"):
+                self.assertTrue(authenticated, "GitHub evidence requires credentials")
+                self.assertEqual(
+                    kwargs.get("headers", {}).get("Authorization"),
+                    "Bearer test-only-token",
+                )
+                if attestation_error:
+                    return None, {}, attestation_error
+                if attestation_payload is not None:
+                    return attestation_payload, {}, None
+                return {"attestations": [attestation_for(MANIFEST_SUBJECT)]}, {}, None
             self.assertIn(url, documents, f"unexpected JSON request: {url}")
             key = documents[url]
             if key in {"commit", "run"}:
@@ -141,6 +171,8 @@ class HuggingFaceSourceBindingV2Tests(unittest.TestCase):
             return (None, {}, "http404") if key in absent else (bundle[key], {}, None)
 
         def request_artifact(url, **_kwargs):
+            if url == MANIFEST_URL:
+                return manifest_bytes, {}, None
             if artifact_responses is not None:
                 self.assertIn(url, artifact_responses, f"unexpected artifact request: {url}")
                 body, error = artifact_responses[url]
@@ -482,6 +514,78 @@ class HuggingFaceSourceBindingV2Tests(unittest.TestCase):
             "v3 reference parsing must not fabricate authenticated source evidence",
         )
 
+    def bound_bundle(self, subject=None):
+        bundle = immune_bundle()
+        bundle["source"]["artifact_provenance"] = {
+            "subject_sha256": MANIFEST_SUBJECT if subject is None else subject,
+            "attestation_url": f"https://github.com/{REPOSITORY}/attestations/86864899",
+        }
+        return bundle
+
+    def test_measured_manifest_bytes_with_attested_subject_bind(self):
+        result, requests, artifacts = self.resolve(self.bound_bundle())
+
+        self.assertEqual(result["source_binding_state"], "OBSERVED", result)
+        self.assertEqual(result["operational_state"], "OPERATIONAL_SOURCE_BOUND")
+        self.assertIsNone(result["source_binding_error"])
+        self.assertEqual(result["source_hf_revision"], HF_REVISION)
+        self.assertEqual(
+            artifacts.call_args.args[0], MANIFEST_URL,
+            "the manifest bytes must be measured before any attestation is trusted",
+        )
+        self.assertEqual(artifacts.call_count, 2, "manifest bytes + one artifact")
+        self.assertTrue(
+            any(
+                call.args[0] == f"{GITHUB_ROOT}/attestations/{MANIFEST_SUBJECT}"
+                for call in requests.call_args_list
+            ),
+            "the attestation index must be addressed by the measured digest",
+        )
+
+    def test_declared_subject_contradicting_served_bytes_is_invalid(self):
+        result, _requests, _artifacts = self.resolve(self.bound_bundle(subject="c" * 64))
+        self.assert_unbound(result, "INVALID")
+        self.assertIn("contradicts the served manifest bytes", result["source_binding_error"])
+
+    def test_absent_attestation_for_measured_digest_is_invalid(self):
+        result, _requests, _artifacts = self.resolve(
+            self.bound_bundle(), attestation_payload={"attestations": []}
+        )
+        self.assert_unbound(result, "INVALID")
+        self.assertIn("holds no attestation", result["source_binding_error"])
+
+    def test_attestation_lookup_failure_stays_unknown(self):
+        result, _requests, _artifacts = self.resolve(
+            self.bound_bundle(), attestation_error="http500"
+        )
+        self.assert_unbound(result, "UNKNOWN")
+        self.assertIn("attestation lookup", result["source_binding_error"])
+
+    def test_declared_subject_must_be_a_sha256_digest(self):
+        result, _requests, artifacts = self.resolve(self.bound_bundle(subject="not-a-digest"))
+        self.assert_unbound(result, "INVALID")
+        self.assertIn("not a SHA-256 digest", result["source_binding_error"])
+        self.assertNotIn(
+            MANIFEST_URL,
+            [call.args[0] for call in artifacts.call_args_list],
+            "a malformed subject must be refused before the manifest is measured",
+        )
+
+    def test_unreadable_manifest_bytes_stay_unknown(self):
+        result, _requests, _artifacts = self.resolve(
+            self.bound_bundle(), manifest_bytes=None
+        )
+        self.assert_unbound(result, "UNKNOWN")
+        self.assertIn("could not be measured", result["source_binding_error"])
+
+
+    def test_attestation_naming_a_different_digest_is_invalid(self):
+        result, _requests, _artifacts = self.resolve(
+            self.bound_bundle(),
+            attestation_payload={"attestations": [attestation_for("d" * 64)]},
+        )
+        self.assert_unbound(result, "INVALID")
+        self.assertIn("do not name the served manifest digest", result["source_binding_error"])
 
 if __name__ == "__main__":
     unittest.main()
