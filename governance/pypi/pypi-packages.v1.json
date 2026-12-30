@@ -25,9 +25,9 @@
                    "hold":  5,
                    "published":  43,
                    "internal":  51,
-                   "never":  9,
+                   "never":  8,
                    "third-party":  1,
-                   "queued":  0
+                   "queued":  1
                },
     "packages":  [
                      {
@@ -568,8 +568,11 @@
                          "name":  "szl-blocked",
                          "repo":  "szl-blocked",
                          "path":  "pyproject.toml",
-                         "status":  "never",
-                         "reason":  "Hugging Face Kernel Hub / Space descriptor; the wheel would be empty",
+                         "status":  "queued",
+                         "reason":  "Owner publication decision ratified by merged szl-blocked#46 on 2026-12-06 (f6f5109fde3eaef9b59edfd9a171235077a01d06); PyPI project absent at 2026-12-26T23:44:42Z readback. Release HOLD: pending publisher registration unverified; GitHub pypi environment and protected tag governance unverified; the scoped canonical profile and consumer reconciliation await reviewed protected-main admission. No release or public projection authorized by this registry entry.",
+                         "github_environment":  "pypi",
+                         "workflow":  ".github/workflows/publish-pypi.yml",
+                         "tag_pattern":  "v\u003cversion\u003e",
                          "source":  "https://github.com/szl-holdings/szl-blocked"
                      },
                      {
@@ -1467,6 +1470,10 @@
                     {
                         "at":  "2026-12-02T02:28:22Z",
                         "event":  "szl-cram published 2026-12-02: promoted from queued (release-path audit drift fix: scheduled PyPI release evidence failing since >=2026-11-30 on pypi:not-yet-published while PyPI 0.1.0 was already live); measured on PyPI 0.1.0 (wheel szl_cram-0.1.0-py3-none-any.whl + sdist szl_cram-0.1.0.tar.gz uploaded 2026-11-24T21:00:24Z, PEP 740 provenance bundles present on both via pypi.org/integrity); GitHub Release v0.1.0 published 2026-11-24T20:59:35Z, tag refs/tags/v0.1.0 at 13a38eaff191629045988556732a3f31788eeeb4"
+                    },
+                    {
+                        "at":  "2026-12-26T23:45:46Z",
+                        "event":  "szl-blocked source publication decision reconciled from stale NEVER to queued lifecycle (release HOLD): merged szl-blocked#46 on 2026-12-06 ratified the owner-directed private-marker removal; 2026-12-26T23:44:42Z PyPI 404. Canonical profile and environment/tag/pending-publisher controls remain unqualified. No release, promotion or public projection."
                     }
                 ]
 }

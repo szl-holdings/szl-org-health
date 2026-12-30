@@ -1,16 +1,18 @@
 """Every PyPI publisher mapping, rendered by the REAL canonical generator.
 
-governance/pypi/pypi-packages.v1.json declares 43 releasable packages (43
+governance/pypi/pypi-packages.v1.json declares 44 releasable packages (43
 published: the 2026-11-15 release wave plus szl-atelier and szl-drift,
 measured live on PyPI on 2026-11-16; szl-cram queued 2026-11-17 then promoted
-published 2026-12-02 after its measured PyPI 0.1.0 release went live) in 42 repositories, each releasing through exactly one
+published 2026-12-02 after its measured PyPI 0.1.0 release went live;
+1 queued: szl-blocked, release held pending canonical/profile and control reconciliation) in 43 repositories, each releasing through exactly one
 `.github/workflows/publish-pypi.yml`. CONSUMER_SPECS is the exact SZL_PACKAGES
-line of each of those 42 committed workflows, read at each repository's HEAD (36 on
+line of each of those 43 committed workflows, read at each repository's HEAD (36 on
 2026-10-14, all then byte-identical to this renderer at org-health 9bf5447;
 szl-formulas and szl-provctl on 2026-11-16, both byte-identical to this renderer;
 szl-atelier and szl-drift on 2026-11-16, both byte-identical to this renderer;
 szl-cram on 2026-11-17, byte-identical to this renderer;
-szl-inference-gateway on 2026-11-19, byte-identical to this renderer). The table and the manifest are bound in both directions, so a package
+szl-inference-gateway on 2026-11-19, byte-identical to this renderer;
+szl-blocked on 2026-12-26, mapping confirmed but consumer admission remains HOLD). The table and the manifest are bound in both directions, so a package
 cannot be queued, published or moved without its workflow mapping being stated.
 
 For every mapping the shipped generator renders the workflow and the shipped
@@ -60,7 +62,8 @@ from tests.test_pypi_canonical_generator import (
     publish_job_id,
     release_contract_errors,
 )
-from tools.pypi_release_path_audit import GH_API, RAW, audit_release_repo, release_tag_family, sha256
+from tests.test_pypi_release_path_audit import CANONICAL_COMMIT, contents_payload
+from tools.pypi_release_path_audit import GH_API, audit_release_repo, release_tag_family, sha256
 
 
 MANIFEST = json.loads((ROOT / "governance" / "pypi" / "pypi-packages.v1.json").read_text(encoding="utf-8"))
@@ -77,6 +80,7 @@ CONSUMER_SPECS = {
     "khipu-x1": "khipu-x1=.:pypi",
     "lyte-services": "szl-lyte-enterprise=.:pypi",
     "szl-atelier": "szl-atelier=.:pypi",
+    "szl-blocked": "szl-blocked=.:pypi",
     "szl-calibration": "szl-calibration=.:pypi",
     "szl-ci-witness": "szl-ci-witness=.:pypi",
     "szl-cram": "szl-cram=.:pypi",
@@ -222,11 +226,15 @@ class ReadbackHttp:
 
     def get(self, url: str, accept: str | None = None, raw: bool = False):
         self.calls.append(url)
-        base = f"{RAW}/{ORG}/{self.repo}/HEAD/"
-        if url == base + ".github/workflows/publish-pypi.yml":
-            return 200, self.workflow
-        if url == base + ".github/scripts/szl_pypi_release_gate.py":
-            return 200, GATE_BYTES
+        base = f"{GH_API}/repos/{ORG}/{self.repo}"
+        if url == base:
+            return 200, {"full_name": f"{ORG}/{self.repo}", "default_branch": "main"}
+        if url == f"{base}/git/ref/heads/main":
+            return 200, {"ref": "refs/heads/main", "object": {"type": "commit", "sha": CANONICAL_COMMIT}}
+        for rel, body in ((".github/workflows/publish-pypi.yml", self.workflow),
+                          (".github/scripts/szl_pypi_release_gate.py", GATE_BYTES)):
+            if url == f"{base}/contents/{rel}?ref={CANONICAL_COMMIT}":
+                return 200, contents_payload(rel, body)
         if url.startswith(f"{GH_API}/repos/{ORG}/{self.repo}/"):
             return 503, None
         if re.fullmatch(r"https://pypi\.org/pypi/[a-z0-9-]+/json", url):
@@ -260,17 +268,25 @@ ALL_CANONICAL_PASS = {
 
 
 class PublisherMappingCensusTests(unittest.TestCase):
-    def test_manifest_declares_43_packages_in_42_workflows(self):
+    def test_manifest_declares_44_packages_in_43_workflows(self):
         packages = releasable()
-        self.assertEqual(len(packages), 43)
-        self.assertEqual(len({(m["repo"], m["workflow"]) for m in packages}), 42)
+        self.assertEqual(len(packages), 44)
+        self.assertEqual(len({(m["repo"], m["workflow"]) for m in packages}), 43)
         self.assertEqual(
             collections.Counter(m["status"] for m in packages),
-            {"published": 43},
+            {"published": 43, "queued": 1},
         )
         self.assertEqual({m["workflow"] for m in packages}, {WORKFLOW})
         self.assertEqual(WORKFLOW, ".github/workflows/publish-pypi.yml")
-        self.assertEqual(len({m["name"] for m in packages}), 43)
+        self.assertEqual(len({m["name"] for m in packages}), 44)
+
+    def test_blocked_registry_is_queued_not_published_or_qualified(self):
+        entry = manifest_entry("szl-blocked")
+        self.assertEqual(entry["status"], "queued")
+        self.assertIn("Release HOLD", entry["reason"])
+        self.assertNotIn("pypi_version", entry)
+        self.assertNotIn("pypi_latest_provenance", entry)
+        self.assertEqual(MANIFEST["counts"], dict(collections.Counter(row["status"] for row in MANIFEST["packages"])))
 
     def test_every_releasable_package_has_exactly_one_workflow_mapping(self):
         grouped = manifest_by_repo()
@@ -310,7 +326,7 @@ class PublisherMappingCensusTests(unittest.TestCase):
             self.assertLessEqual(len(parsed), 2, repo)
             shapes[shape].append(repo)
         self.assertEqual({shape: len(repos) for shape, repos in shapes.items()},
-                         {"root": 40, "subdirectory": 1, "dual": 1})
+                         {"root": 41, "subdirectory": 1, "dual": 1})
         self.assertEqual(shapes["subdirectory"], ["khipu-consensus"])
         self.assertEqual(shapes["dual"], ["szl-evidence-litellm"])
 
@@ -396,7 +412,7 @@ class ConsumerParityTests(unittest.TestCase):
                 checked[kind] += 1
         self.assertEqual(checked, expected)
         # The explicit evidence-mandate SBOM adds one shared-pin upload site.
-        self.assertEqual(checked, {"pin": 255, "comment": 255})
+        self.assertEqual(checked, {"pin": 261, "comment": 261})
 
     def test_one_byte_and_line_ending_drift_fail(self):
         for repo, spec in CONSUMER_SPECS.items():
@@ -591,10 +607,8 @@ class ReleaseGateIdentityTests(unittest.TestCase):
 
 class QueuedPublisherInertTests(unittest.TestCase):
     def test_queued_publishers_pass_only_while_pypi_has_no_project(self):
-        # szl-cram was queued on 2026-11-17 and promoted published on
-        # 2026-12-02 (measured PyPI 0.1.0 live), so the census no longer holds a
-        # real queued subject; a published entry is synthesized as queued so the
-        # fail-closed inertness contract stays covered regardless of census state.
+        # Exercise the real queued szl-blocked subject and a synthetic queued
+        # entry; canonical renderer fixtures do not qualify deployed workflows.
         queued = [m for m in releasable() if m["status"] == "queued"]
         queued += [dict(m, status="queued") for m in releasable() if m["status"] == "published"][:1]
         self.assertTrue(queued)

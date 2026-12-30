@@ -71,6 +71,35 @@ jobs:
       - name: Build twice and stage only the verified bytes
         id: gate
         run: python .github/scripts/szl_reproducibility_gate.py
+      - name: Bind byte size of each staged distribution
+        run: |
+          set -euo pipefail
+          python -I - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          receipt_path = Path("release-gate.json")
+          (receipt,) = json.loads(receipt_path.read_bytes())
+          sizes = {}
+          for name, digest in sorted(receipt["files"].items()):
+              data = (Path("dist") / name).read_bytes()
+              if hashlib.sha256(data).hexdigest() != digest:
+                  raise SystemExit(f"staged bytes differ from gate receipt: {name}")
+              sizes[name] = {"sha256": digest, "size": len(data)}
+          staged = sorted(p.name for p in Path("dist").iterdir())
+          if staged != sorted(sizes):
+              raise SystemExit(f"unexpected staged distributions: {staged}")
+          receipt["file_sizes"] = sizes
+          receipt_path.write_text(json.dumps([receipt], indent=2) + "\n")
+          print(json.dumps(sizes, sort_keys=True))
+          PY
+      - name: Clean-install the staged sdist
+        run: |
+          set -euo pipefail
+          test "$(ls dist/*.tar.gz | wc -l)" = "1"
+          python -m venv "$RUNNER_TEMP/sdist-clean"
+          "$RUNNER_TEMP/sdist-clean/bin/python" -I -m pip install --disable-pip-version-check -q dist/*.tar.gz
+          "$RUNNER_TEMP/sdist-clean/bin/python" -I -m pip check
+          "$RUNNER_TEMP/sdist-clean/bin/python" -I -c "import importlib, importlib.metadata as m; importlib.import_module('szl_frontier'); print(m.version('szl-frontier-control-plane'))"
       - name: Upload reproducibility receipt
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -140,6 +169,37 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
         with:
           cosign-release: v2.6.6
+      - name: Download release-gate receipt with byte sizes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-gate-receipt
+          path: gate/
+      - name: Recheck downloaded distribution SHA-256 and byte size
+        env:
+          EXPECTED_FILES: ${{ needs.build.outputs.files }}
+        run: |
+          set -euo pipefail
+          python -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          expected = json.loads(os.environ["EXPECTED_FILES"])
+          (receipt,) = json.loads(Path("gate/release-gate.json").read_bytes())
+          sizes = receipt.get("file_sizes")
+          if not isinstance(sizes, dict) or sorted(sizes) != sorted(expected):
+              raise SystemExit("release-gate receipt does not bind byte size for every distribution")
+          downloaded = sorted(p.name for p in Path("dist").iterdir())
+          if downloaded != sorted(expected):
+              raise SystemExit(f"downloaded distributions differ: {downloaded}")
+          for name, digest in sorted(expected.items()):
+              data = (Path("dist") / name).read_bytes()
+              entry = sizes[name]
+              if hashlib.sha256(data).hexdigest() != digest or entry.get("sha256") != digest:
+                  raise SystemExit(f"SHA-256 mismatch before publish: {name}")
+              size = entry.get("size")
+              if not isinstance(size, int) or isinstance(size, bool) or size != len(data):
+                  raise SystemExit(f"byte size mismatch before publish: {name}")
+          print("downloaded distributions match recorded SHA-256 and byte size")
+          PY
       - name: Require the owner's deployment approval and recheck downloaded bytes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -198,6 +258,65 @@ jobs:
         run: |
           python -m pip install "pypi-attestations==0.0.32" "sigstore==4.6.0"
           python .github/scripts/szl_verify_pypi_provenance.py
+      - name: Download release-gate receipt for PEP 740 readback
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-gate-receipt
+          path: gate/
+      - name: Read back PEP 740 provenance and match published byte size
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          python -I - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          project = "szl-frontier-control-plane"
+          version = os.environ["VERSION"]
+          (receipt,) = json.loads(Path("gate/release-gate.json").read_bytes())
+          sizes = receipt["file_sizes"]
+          provenance = json.loads(Path("pypi-provenance.json").read_bytes())
+          with urllib.request.urlopen(f"https://pypi.org/pypi/{project}/{version}/json", timeout=30) as response:
+              meta = json.loads(response.read())
+          checked = []
+          for name, entry in sorted(sizes.items()):
+              url = f"https://pypi.org/integrity/{project}/{version}/{name}/provenance"
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  if response.status != 200:
+                      raise SystemExit(f"PEP 740 provenance readback failed: {name} HTTP {response.status}")
+                  raw = response.read()
+              if not json.loads(raw).get("attestation_bundles"):
+                  raise SystemExit(f"PEP 740 provenance has no attestation bundles: {name}")
+              match = [u for u in meta["urls"] if u["filename"] == name]
+              if len(match) != 1:
+                  raise SystemExit(f"published file not found exactly once: {name}")
+              if match[0]["digests"]["sha256"] != entry["sha256"]:
+                  raise SystemExit(f"published SHA-256 differs from gated bytes: {name}")
+              if match[0]["size"] != entry["size"]:
+                  raise SystemExit(f"published byte size differs from gated bytes: {name}")
+              checked.append({
+                  "filename": name,
+                  "sha256": entry["sha256"],
+                  "size": entry["size"],
+                  "provenance_url": url,
+                  "provenance_sha256": hashlib.sha256(raw).hexdigest(),
+              })
+          out = {
+              "schema": "szl.pypi-provenance-readback/v1",
+              "package": project,
+              "version": version,
+              "source_provenance_receipt_schema": provenance.get("schema"),
+              "files": checked,
+          }
+          Path("pypi-provenance-readback.json").write_text(json.dumps(out, indent=2) + "\n")
+          print(json.dumps(out, sort_keys=True))
+          PY
+      - name: Upload PEP 740 readback receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pypi-provenance-readback
+          path: pypi-provenance-readback.json
+          if-no-files-found: error
       # actions/upload-artifact v7.0.2
       - name: Upload PyPI provenance receipt
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
