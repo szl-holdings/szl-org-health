@@ -52,11 +52,12 @@ def parse(spec):
 RELEASE_PROFILES = {
     "szl-provctl": {"build_lock": "requirements/ci/pypi-release.txt", "sbom": False},
     "szl-evidence-mandate": {"build_lock": "requirements/ci/pypi-release.txt", "sbom": True},
+    "szl-blocked": {"build_lock": "requirements/ci/pypi-release.txt", "sbom": False, "protected_main": True},
 }
 
 
 def apply_release_profile(workflow: str, packages: list[dict]) -> str:
-    """Preserve admitted release controls for the two explicit consumers.
+    """Preserve admitted release controls for the explicit consumers.
 
     No arbitrary shell/YAML extension is accepted. A recognized package in a
     different layout/environment or a changed template fails closed rather than
@@ -83,6 +84,47 @@ def apply_release_profile(workflow: str, packages: list[dict]) -> str:
     if profile["sbom"]:
         paths.append(".github/scripts/szl_pypi_sbom.py")
     workflow = workflow.replace(anchor, anchor + "".join(f'      - "{path}"\n' for path in paths))
+    if profile.get("protected_main"):
+        # szl-blocked#46 admitted these guards before registry reconciliation.
+        # Keep every guard when regenerating, and bind tooling to its full lock.
+        # Static anchors fail closed if the shared template changes shape.
+        replacements = (
+            (
+                '      - "src/**"\n      - "**/*.py"\n',
+                '      - "src/**"\n      - "torch-ext/**"\n      - "**/*.py"\n',
+                "pull-request source filters",
+            ),
+            (
+                '      - "requirements/ci/pypi-release.txt"\n\nenv:\n',
+                '      - "requirements/ci/pypi-release.txt"\n'
+                '      - "src/**"\n      - "torch-ext/**"\n      - "**/*.py"\n\nenv:\n',
+                "push source filters",
+            ),
+            (
+                '        with:\n          persist-credentials: false\n',
+                '        with:\n'
+                '          fetch-depth: 0   # protected-main ancestry check needs origin/main\n'
+                '          persist-credentials: false\n',
+                "checkout history",
+            ),
+            (
+                '      - name: Install build tooling\n',
+                '''      - name: Verify protected-main ancestry (release only)
+        if: github.event_name == 'release'
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Release tag points at a commit outside protected main; refusing to build or publish"
+            exit 1
+          fi
+      - name: Install build tooling
+''',
+                "release ancestry",
+            ),
+        )
+        for old, new, label in replacements:
+            if workflow.count(old) != 1:
+                raise ValueError(f"canonical szl-blocked {label} anchor changed")
+            workflow = workflow.replace(old, new, 1)
     if profile["sbom"]:
         marker = "\n  publish:\n"
         if workflow.count(marker) != 1:

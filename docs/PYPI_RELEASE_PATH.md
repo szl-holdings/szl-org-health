@@ -101,3 +101,13 @@ or environment fails generation rather than losing controls. Other consumers and
 the generic canonical copy render exactly as before. The release-path auditor
 already calls this renderer, so regenerated profiled consumers remain canonical.
 The profiles do not authorize a release or establish SBOM completeness.
+
+The `szl-blocked` root package also has an explicit profile in the `pypi`
+environment. It retains the source filters for `src/**`, `torch-ext/**`, and
+Python files on both pull requests and pushes, fetches the full source history,
+and refuses a release whose source is outside protected `main` before installing
+build tools. The build-tool lock preserves the previously admitted
+`build==1.2.2` and `twine==6.1.0` and binds their Linux CPython 3.12 wheel dependency
+closure with SHA-256 hashes. Its queued registry state records the merged source
+policy decision; the explicit release HOLD remains until consumer parity and
+the environment, tag, and pending-publisher controls have been verified.
