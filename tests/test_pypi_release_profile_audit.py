@@ -15,7 +15,8 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from tools.pypi_release_path_audit import RAW, audit_release_repo, load_release_profiles, norm, sha256
+from tests.test_pypi_release_path_audit import CANONICAL_COMMIT, contents_payload
+from tools.pypi_release_path_audit import GH_API, audit_release_repo, load_release_profiles, norm, sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 CANON = ROOT / "governance/pypi/canonical"
@@ -30,15 +31,24 @@ def profile_bytes() -> dict[str, bytes]:
     return {rel: (PROFILE_DIR / entry["file"]).read_bytes() for rel, entry in PROFILE["files"].items()}
 
 
-class RawOnlyHttp:
-    """Serves raw repository files; every other endpoint is simply not found."""
+class ContentsOnlyHttp:
+    """Serves immutable Contents responses; every other endpoint is not found."""
 
     def __init__(self, files: dict[str, bytes], repo: str = REPO):
-        self.files = {f"{RAW}/{ORG}/{repo}/HEAD/{rel}": body for rel, body in files.items()}
+        self.repo = repo
+        self.files = files
 
     def get(self, url: str, accept: str | None = None, raw: bool = False):
-        if url in self.files:
-            return 200, self.files[url]
+        base = f"{GH_API}/repos/{ORG}/{self.repo}"
+        if url == base:
+            return 200, {"full_name": f"{ORG}/{self.repo}", "default_branch": "main"}
+        if url == f"{base}/git/ref/heads/main":
+            return 200, {"ref": "refs/heads/main", "object": {"type": "commit", "sha": CANONICAL_COMMIT}}
+        prefix, suffix = f"{base}/contents/", f"?ref={CANONICAL_COMMIT}"
+        if url.startswith(prefix) and url.endswith(suffix):
+            path = url[len(prefix):-len(suffix)]
+            if path in self.files:
+                return 200, contents_payload(path, self.files[path])
         return 404, None
 
 
@@ -57,7 +67,7 @@ def audit(files: dict[str, bytes], canon: dict, *, name: str = PACKAGE, repo: st
     results: list[dict] = []
     with redirect_stdout(io.StringIO()):
         audit_release_repo(
-            RawOnlyHttp(files, repo), ORG,
+            ContentsOnlyHttp(files, repo), ORG,
             {"name": name, "repo": repo, "status": "published", "github_environment": "pypi"},
             canon, results, {},
         )
